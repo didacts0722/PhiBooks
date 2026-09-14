@@ -1386,9 +1386,13 @@ def build_font_css() -> str:
             suf = f.suffix.lower()
             if suf not in _FONT_MIME:
                 continue
-            m = re.search(r"(\d{3})(i?)", f.stem)
-            weight = int(m.group(1)) if m else 400
-            style = "italic" if (m and m.group(2)) else "normal"
+            stem = f.stem
+            low = stem.lower()
+            mw = re.search(r"(\d{3})", stem)
+            weight = int(mw.group(1)) if mw else 400
+            # 斜体识别兼容两种命名：SourceSerif4-400i-latin / source-serif-4-latin-400-italic
+            style = "italic" if ("italic" in low or "oblique" in low
+                                  or re.search(r"\d{3}i(?![a-z])", low)) else "normal"
             data = base64.b64encode(f.read_bytes()).decode("ascii")
             faces.append(
                 f'@font-face{{font-family:"Source Serif 4";font-style:{style};font-weight:{weight};'
