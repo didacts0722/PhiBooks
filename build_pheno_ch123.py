@@ -921,6 +921,39 @@ body.bm-open #theme-btn{right:calc(1rem + 230px)}
 body.bm-open #rh-toggle{right:calc(1rem + 230px)}
 body.bm-open #top-btn{right:calc(1.2rem + 230px)}
 body.bm-open #bm-toggle{right:calc(1rem + 230px)}
+/* ── P0：检索面板（原文/笔记）+ 页码直达 + 上下节 ── */
+#search-btn{top:8.2rem;z-index:88}
+#search-wrap{position:fixed;top:0;right:0;bottom:0;width:min(430px,92vw);z-index:82;display:flex;flex-direction:column;background:var(--sidebar-bg);border-left:1px solid var(--border);transform:translateX(100%);transition:transform .22s ease;font-family:var(--sans)}
+#search-wrap.open{transform:translateX(0)}
+#search-head{display:flex;align-items:center;justify-content:space-between;padding:.55rem .7rem;border-bottom:1px solid var(--border)}
+#search-title{font-weight:700;font-size:.85rem;color:var(--text)}
+#search-close{background:none;border:1px solid var(--border);color:var(--text-soft);border-radius:6px;font-size:.72rem;padding:.15rem .5rem;cursor:pointer;font-family:var(--sans)}
+#search-close:hover{color:var(--accent);border-color:var(--accent)}
+#search-body{padding:.6rem .7rem;display:flex;flex-direction:column;gap:.45rem;flex:1;overflow:hidden}
+#search-input,#page-input{border:1px solid var(--border);background:var(--card);color:var(--text);border-radius:8px;padding:.45rem .6rem;font-size:.85rem;font-family:var(--sans);width:100%}
+#search-input:focus,#page-input:focus{outline:2px solid var(--accent-soft);border-color:var(--accent)}
+.search-row{display:flex;gap:.4rem;align-items:center}
+.search-row label{font-size:.72rem;color:var(--text-soft);white-space:nowrap}
+#search-meta{font-size:.72rem;color:var(--text-soft);padding:0 .1rem;min-height:1em}
+#search-list{list-style:none;margin:0;padding:0;overflow-y:auto;flex:1}
+#search-list li{padding:.4rem .45rem;border-radius:6px;cursor:pointer;border-bottom:1px dashed var(--border)}
+#search-list li:hover{background:var(--bg-soft)}
+#search-list .sl-loc{font-size:.7rem;color:var(--accent);background:var(--accent-soft);border-radius:4px;padding:.05em .4em;margin-right:.35em}
+#search-list .sl-txt{font-size:.76rem;color:var(--text-soft);line-height:1.55;display:block;margin-top:.2rem;word-break:break-word}
+#search-list mark{background:var(--cite-bg,#f7e8c8);color:inherit;border-radius:2px;padding:0 .1em}
+#step-nav{position:fixed;bottom:1.2rem;right:4.4rem;z-index:89;display:flex;flex-direction:column;gap:.4rem}
+#step-nav button{border:1px solid var(--border);background:var(--card);color:var(--text);font-size:.95rem;padding:.45rem .6rem;border-radius:10px;cursor:pointer;box-shadow:0 2px 8px var(--shadow);font-family:var(--sans)}
+#step-nav button:hover{color:var(--accent)}
+.block.flash{outline:2px solid var(--accent);outline-offset:4px;border-radius:12px}
+body.bm-open #search-btn{right:calc(1rem + 230px)}
+body.bm-open #step-nav{right:calc(4.4rem + 230px)}
+@media (max-width:1000px){
+  #step-nav{right:4rem;bottom:1rem}
+  #search-wrap{width:min(92vw,430px)}
+}
+@media print{
+  #search-btn,#search-wrap,#step-nav{display:none!important}
+}
 @media (max-width:1000px){
   #bm-wrap{width:min(78vw,300px)}
   .bm-add{opacity:.6;position:static;float:right;margin-left:.4rem}
@@ -998,6 +1031,26 @@ __SECTIONS__
   </div>
   <ul id="bm-list"></ul>
 </aside>
+<button id="search-btn" class="fn-btn" type="button" title="检索原文/笔记，或跳到指定页码（Ctrl/⌘+K）">🔍</button>
+<aside id="search-wrap" aria-label="检索">
+  <div id="search-head">
+    <span id="search-title">🔍 检索（原文 · 笔记）</span>
+    <button id="search-close" type="button" title="关闭">关闭</button>
+  </div>
+  <div id="search-body">
+    <input id="search-input" type="search" placeholder="检索德文原文或中文笔记…（≥2 字符）" autocomplete="off">
+    <div class="search-row">
+      <label for="page-input">跳到页码 / §编号</label>
+      <input id="page-input" type="text" placeholder="如 163、p.163、§119" autocomplete="off">
+    </div>
+    <div id="search-meta"></div>
+    <ul id="search-list"></ul>
+  </div>
+</aside>
+<div id="step-nav" aria-label="节导航">
+  <button id="prev-btn" type="button" title="上一节（Alt+↑）">▲</button>
+  <button id="next-btn" type="button" title="下一节（Alt+↓）">▼</button>
+</div>
 <script>
 (function(){
   'use strict';
@@ -1164,6 +1217,146 @@ __SECTIONS__
   }
   rhToggle.addEventListener('click',function(){noRh=!noRh;try{localStorage.setItem(RH_KEY,noRh?'1':'0');}catch(e){}applyRh();});
   applyRh();
+  /* ══ P0-1/2/3：检索（原文+笔记）· 页码直达 · 上下节 ══ */
+  var sBtn=document.getElementById('search-btn'),sWrap=document.getElementById('search-wrap'),
+      sInput=document.getElementById('search-input'),sList=document.getElementById('search-list'),
+      sMeta=document.getElementById('search-meta'),sClose=document.getElementById('search-close'),
+      pgInput=document.getElementById('page-input');
+  var IDX=null,PAGE=null,lastQ='';
+  function flashTarget(el){
+    if(!el)return;
+    var t=(el.classList&&el.classList.contains('op'))?el:(el.querySelector?el.querySelector('p.op'):null);
+    if(t){highlightPara(t);}
+    else if(el.classList){el.classList.remove('flash');void el.offsetWidth;el.classList.add('flash');}
+  }
+  /* 文本清洗：克隆后剔除页码徽标与书签按钮，避免噪声进索引 */
+  function cleanText(el){
+    var c=el.cloneNode(true);
+    Array.prototype.forEach.call(c.querySelectorAll('.bm-add,.page,.pnum,button'),function(x){
+      if(x.parentNode){x.parentNode.removeChild(x);}
+    });
+    return c.textContent.replace(/\s+/g,' ').trim();
+  }
+  /* 索引：懒建，以 p.op 段落为条（附所在块的笔记文本，便于笔记关键词也命中段落） */
+  function buildIdx(){
+    if(IDX)return IDX;
+    IDX=[];
+    Array.prototype.forEach.call(document.querySelectorAll('section.gestalt'),function(sec){
+      var h2=sec.querySelector('h2'),chTitle=h2?h2.textContent.replace(/\s+/g,' ').trim():'';
+      /* 1) 原文段为条 */
+      Array.prototype.forEach.call(sec.querySelectorAll('p.op'),function(p){
+        var pn=p.querySelector('.page')||p.querySelector('.pnum');
+        var pg=pn?pn.textContent.replace(/\s+/g,' ').trim():'';
+        var blk=p.closest?p.closest('.block'):null;
+        var sn=blk?blk.querySelector('.secno'):null;
+        var secno=sn?sn.textContent.replace(/\s+/g,' ').trim():'';
+        var pts=[cleanText(p)];
+        if(blk){
+          Array.prototype.forEach.call(blk.querySelectorAll('.bnote, .rh-note'),function(n){
+            var t=cleanText(n);if(t){pts.push(t);}
+          });
+        }
+        var text=pts.join(' ').trim();
+        if(!text){return;}
+        IDX.push({id:p.id||(blk?blk.id:''),ch:chTitle,sec:secno,pg:pg,t:text});
+      });
+      /* 2) 无原文段的块（纯诊断/过渡块）补条 */
+      Array.prototype.forEach.call(sec.querySelectorAll('.block'),function(blk){
+        if(blk.querySelector('p.op')){return;}
+        var t=cleanText(blk);
+        if(!t){return;}
+        var sn=blk.querySelector('.secno');
+        IDX.push({id:blk.id||'',ch:chTitle,sec:sn?sn.textContent.replace(/\s+/g,' ').trim():'',pg:'',t:t});
+      });
+    });
+    return IDX;
+  }
+  /* 页码映射：p.op 内的 .page（原书页码）优先，其次 .pnum（§编号） */
+  function buildPageMap(){
+    if(PAGE)return PAGE;
+    PAGE={};
+    var ps=document.querySelectorAll('p.op');
+    Array.prototype.forEach.call(ps,function(p){
+      if(!p.id){return;}
+      var pn=p.querySelector('.page')||p.querySelector('.pnum');
+      if(!pn){return;}
+      var m=/(\d+)/.exec(pn.textContent);
+      if(!m){return;}
+      if(!PAGE[m[1]]){PAGE[m[1]]=p.id;}
+    });
+    return PAGE;
+  }
+  function jumpToId(id){
+    var el=id?document.getElementById(id):null;
+    if(!el){return;}
+    el.scrollIntoView({behavior:'smooth',block:'center'});
+    flashTarget(el);
+  }
+  function escHtml(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+  function runSearch(){
+    var q=sInput.value.trim();
+    if(q.length<2){sList.innerHTML='';sMeta.textContent='输入至少 2 个字符';lastQ='';return;}
+    if(q===lastQ){return;}
+    lastQ=q;
+    var idx=buildIdx(),low=q.toLowerCase(),hits=[],LIMIT=200;
+    for(var i=0;i<idx.length&&hits.length<LIMIT;i++){
+      var it=idx[i],t=it.t,p=t.toLowerCase(),k=p.indexOf(low);
+      if(k<0){continue;}
+      var a=Math.max(0,k-40),b=Math.min(t.length,k+q.length+60);
+      hits.push({id:it.id,ch:it.ch,sec:it.sec,pg:it.pg,seg:(a>0?'…':'')+t.slice(a,b)+(b<t.length?'…':'')});
+    }
+    sMeta.textContent='命中 '+hits.length+' 条（小节粒度）'+(hits.length>=LIMIT?'，仅显示前 '+LIMIT:'');
+    sList.innerHTML='';
+    var re=new RegExp('('+q.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+')','ig');
+    hits.forEach(function(h){
+      var li=document.createElement('li');
+      var loc=document.createElement('span');loc.className='sl-loc';
+      loc.textContent=(h.ch||'')+(h.sec?' · '+h.sec:'')+(h.pg?'〔'+h.pg+'〕':'');
+      var tx=document.createElement('span');tx.className='sl-txt';
+      tx.innerHTML=escHtml(h.seg).replace(re,'<mark>$1</mark>');
+      li.appendChild(loc);li.appendChild(tx);
+      li.addEventListener('click',function(){jumpToId(h.id);});
+      sList.appendChild(li);
+    });
+  }
+  function openSearch(on){
+    if(on&&bmWrap.classList.contains('open')){bmToggle.click();}
+    sWrap.classList.toggle('open',on);
+    sBtn.textContent=on?'✕':'🔍';
+    if(on){buildPageMap();sInput.focus();}
+  }
+  sBtn.addEventListener('click',function(){openSearch(!sWrap.classList.contains('open'));});
+  sClose.addEventListener('click',function(){openSearch(false);});
+  sInput.addEventListener('input',runSearch);
+  pgInput.addEventListener('keydown',function(e){
+    if(e.key!=='Enter'){return;}
+    var m=/(\d+)/.exec(pgInput.value);
+    if(!m){sMeta.textContent='请输入页码数字';return;}
+    var map=buildPageMap(),id=map[m[1]];
+    if(id){jumpToId(id);sMeta.textContent='已跳到页码 '+m[1];}
+    else{sMeta.textContent='未找到 '+m[1]+'（页码范围见左侧目录）';}
+  });
+  document.addEventListener('keydown',function(e){
+    var tag=(e.target&&e.target.tagName)||'';
+    if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'){e.preventDefault();openSearch(true);return;}
+    if(e.key==='Escape'){if(sWrap.classList.contains('open')){openSearch(false);}return;}
+    if(tag==='INPUT'||tag==='TEXTAREA'){return;}
+    if(e.altKey&&(e.key==='ArrowUp'||e.key==='ArrowDown')){
+      e.preventDefault();stepBlock(e.key==='ArrowUp'?-1:1);
+    }
+  });
+  function stepBlock(d){
+    var bs=Array.prototype.slice.call(document.querySelectorAll('.block'));
+    if(!bs.length){return;}
+    var cur=currentBlock(),i=cur?bs.indexOf(cur):-1;
+    var n=i<0?0:Math.min(bs.length-1,Math.max(0,i+d));
+    var el=bs[n];
+    if(!el){return;}
+    el.scrollIntoView({behavior:'smooth',block:'start'});
+    flashTarget(el);
+  }
+  document.getElementById('prev-btn').addEventListener('click',function(){stepBlock(-1);});
+  document.getElementById('next-btn').addEventListener('click',function(){stepBlock(1);});
 })();
 </script>
 </body>
