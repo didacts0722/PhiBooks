@@ -299,7 +299,7 @@ def para_html(p: dict, pnum: int, chapter: int, snippets: list) -> str:
     text = mark_cited(norm(p["text"]), snippets)
     bm = (f'<button class="bm-add" type="button" data-bm="{label}" '
           f'title="书签：{label}">＋</button>')
-    p_html = f'<p class="op" id="{p["id"]}">{nm} {text}{bm}</p>'
+    p_html = f'<p class="op" lang="de" id="{p["id"]}">{nm} {text}{bm}</p>'
     rh = render_rh(p["id"]) if not snippets else ""
     if rh:
         # 阅读辅助归笔记侧：段落（左栏德文）+ 翻译卡（右栏），用 .pair 保证并排
@@ -760,6 +760,7 @@ TEMPLATE = r"""<!DOCTYPE html>
   --quote-bg:#f6efe3; --quote-border:#b98a5a; --code-bg:#efe8da;
   --shadow:rgba(70,45,20,.10); --sidebar-bg:#f4eee2; --sidebar-text:#544c40; --sidebar-active:#8c3b2e;
   --serif:"Source Han Serif SC","Noto Serif CJK SC","Songti SC",SimSun,STSong,Georgia,"Times New Roman",serif;
+  --serif-latin:"Source Serif 4","Source Serif Pro",Charter,"Bitstream Charter",Cambria,Constantia,"Palatino Linotype","Book Antiqua",Palatino,Georgia,"Times New Roman",serif;
   --sans:"Source Han Sans SC","Noto Sans CJK SC","PingFang SC","Microsoft YaHei",system-ui,sans-serif;
   --mono:Consolas,"JetBrains Mono",Menlo,monospace;
   color-scheme:light;
@@ -799,7 +800,7 @@ section.gestalt{margin:2.6rem 0}
 .gmeta{color:var(--text-soft);font-family:var(--sans);font-size:.85rem;margin-bottom:.9rem}
 .block{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:0 1.4rem;margin:1.4rem 0;scroll-margin-top:20px}
 .pair{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:0 1.4rem;grid-column:1/-1}
-.block p.op{position:relative;grid-column:1;margin:.55rem 0;padding:.85rem 1rem;background:var(--card);border:1px solid var(--border);border-radius:10px;box-shadow:0 1px 3px var(--shadow);font-size:.95em;line-height:1.75}
+.block p.op{position:relative;grid-column:1;margin:.55rem 0;padding:.85rem 1rem;background:var(--card);border:1px solid var(--border);border-radius:10px;box-shadow:0 1px 3px var(--shadow);font-family:var(--serif-latin);font-size:1em;line-height:1.82;text-rendering:optimizeLegibility;font-variant-ligatures:common-ligatures;hyphens:auto;-webkit-hyphens:auto;overflow-wrap:break-word}
 .opbox{grid-column:1}
 .block .page{display:inline-block;min-width:2.6em;text-align:center;background:var(--accent-soft);color:var(--accent);border-radius:4px;font-family:var(--sans);font-size:.72em;margin-right:.4em;padding:.05em .35em}
 .block .pnum{display:inline-block;background:var(--pnum-bg,#e4eef2);color:var(--pnum-fg,#2f6475);border-radius:4px;font-family:var(--sans);font-size:.72em;margin-right:.5em;padding:.05em .4em}
