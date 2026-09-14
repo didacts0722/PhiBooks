@@ -7,6 +7,7 @@
 - 校验：逐条引文（页码 + 德文片段）与原文对拍
 输出：精神现象学_第1-3章_注释版.html
 """
+import base64
 import html as _html
 import json
 import re
@@ -754,6 +755,7 @@ TEMPLATE = r"""<!DOCTYPE html>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>__BOOK__（__RANGE__）</title>
 <style>
+__FONT_CSS__
 :root{
   --bg:#faf7f1; --bg-soft:#f2ecdf; --card:#fffdf8; --text:#2e2a24; --text-soft:#6f675a;
   --border:#e4dbc9; --accent:#8c3b2e; --accent-soft:#f0e2d7;
@@ -1363,6 +1365,43 @@ __SECTIONS__
 </body>
 </html>
 """
+
+
+# ── 字体内嵌（可选）：把 笔记/（或其 字体/ 子目录）下的 Source Serif 4 等字体 base64 内嵌，离线也一致 ──
+FONT_DIRS = [ROOT / "笔记", ROOT / "笔记" / "字体"]
+_FONT_MIME = {".woff2": "font/woff2", ".woff": "font/woff", ".ttf": "font/ttf", ".otf": "font/otf"}
+_FONT_FMT = {".woff2": "woff2", ".woff": "woff", ".ttf": "truetype", ".otf": "opentype"}
+
+
+def build_font_css() -> str:
+    """扫描 笔记/ 与 笔记/字体/ 生成 @font-face（base64 内嵌）；无字体则返回空串（走系统回退栈）。
+    文件名约定：含 3 位数字=字重（400/600/700），数字后带 i=italic，例 SourceSerif4-400i-latin.woff2。"""
+    faces, used = [], []
+    for d in FONT_DIRS:
+        if not d.is_dir():
+            continue
+        for f in sorted(d.iterdir()):
+            if not f.is_file():
+                continue
+            suf = f.suffix.lower()
+            if suf not in _FONT_MIME:
+                continue
+            m = re.search(r"(\d{3})(i?)", f.stem)
+            weight = int(m.group(1)) if m else 400
+            style = "italic" if (m and m.group(2)) else "normal"
+            data = base64.b64encode(f.read_bytes()).decode("ascii")
+            faces.append(
+                f'@font-face{{font-family:"Source Serif 4";font-style:{style};font-weight:{weight};'
+                f'font-display:swap;src:url(data:{_FONT_MIME[suf]};base64,{data}) format("{_FONT_FMT[suf]}")}}'
+            )
+            used.append(f"{f.name}({style} {weight})")
+    if used:
+        print(f"[字体] 内嵌 {len(used)} 个 @font-face：{'、'.join(used)}")
+    return "\n".join(faces)
+
+
+_FONT_CSS = build_font_css()
+TEMPLATE = TEMPLATE.replace("__FONT_CSS__", _FONT_CSS)
 
 
 if __name__ == "__main__":
