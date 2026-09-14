@@ -761,7 +761,7 @@ __FONT_CSS__
   --border:#e4dbc9; --accent:#8c3b2e; --accent-soft:#f0e2d7;
   --quote-bg:#f6efe3; --quote-border:#b98a5a; --code-bg:#efe8da;
   --shadow:rgba(70,45,20,.10); --sidebar-bg:#f4eee2; --sidebar-text:#544c40; --sidebar-active:#8c3b2e;
-  --serif:"Source Han Serif SC","Noto Serif CJK SC","Songti SC",SimSun,STSong,Georgia,"Times New Roman",serif;
+  --serif:"Source Serif 4","Source Han Serif SC","Noto Serif CJK SC","Songti SC",SimSun,STSong,Georgia,"Times New Roman",serif;
   --serif-latin:"Source Serif 4","Source Serif Pro",Charter,"Bitstream Charter",Cambria,Constantia,"Palatino Linotype","Book Antiqua",Palatino,Georgia,"Times New Roman",serif;
   --sans:"Source Han Sans SC","Noto Sans CJK SC","PingFang SC","Microsoft YaHei",system-ui,sans-serif;
   --mono:Consolas,"JetBrains Mono",Menlo,monospace;
