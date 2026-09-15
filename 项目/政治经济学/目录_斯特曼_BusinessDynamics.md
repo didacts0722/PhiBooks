@@ -1,0 +1,489 @@
+# Business Dynamics（Sterman）目录
+
+> 来源：PDF 目录页 p17-28 解析（1016 页原书）；页码＝**原书页码**；书签已注入 PDF 副本（`(with bookmarks).pdf`，483 条，三级层级）。⚑ 标记＝目录页 OCR 错、已按正文定位校正。
+
+---
+
+- PART I PERSPECTIVE AND PROCESS — p1 ⚑
+  - 1 Learning in and about Complex Systems — p3
+    - 1.1 Introduction — p3
+      - 1.1.1 Policy Resistance, the Law of Unintended Consequences, and the Counterintuitive Behavior ofSocial Systems — p5
+      - 1.1.2 Causes ofPolicy Resistance — p10
+      - 1.1.3 Feedback — p12
+      - 1.1.4 Process Point: The Meaning ofFeedback — p14
+        - Challenge: Dynamics of Multiple-Loop Systems — p14
+    - 1.2 Learning Is a Feedback Process — p14
+    - 1.3 Barriers to Learning — p19
+      - 1.3.1 Dynamic Complexity — p21
+      - 1.3.2 Limited Information — p23
+      - 1.3.3 Confounding Variables and Ambiguity — p25
+      - 1.3.4 Bounded Rationality and the Misperceptions ofFeedback — p26
+      - 1.3.5 Flawed Cognitive Maps — p28
+      - 1.3.6 Erroneous Inferences about Dynamics — p29
+      - 1.3.7 Unscientific Reasoning: Judgmental Errors and Biases — p30
+        - Challenge: Hypothesis Testing — p30
+      - 1.3.8 Defensive Routines and Interpersonal Impediments to Learning — p32
+      - 1.3.9 Implementation Failure — p33
+    - 1.4 Requirements for Successful Learning in Complex Systems — p33
+      - 1.4.1 Improving the Learning Process: Virtues of Virtual Worlds — p34
+      - 1.4.2 Pitfalls of Virtual Worlds — p35
+      - 1.4.3 Why Simulation Is Essential — p37
+    - 1.5 Summary — p39
+  - 2 System Dynamics in Action — p41
+    - 2.1 Applications of System Dynamics — p41
+    - 2.2 Automobile Leasing Strategy: Gone Today, Here Tomorrow — p42
+      - 2.2.1 Dynamic Hypothesis — p44
+      - 2.2.2 Elaborating the Model — p48
+      - 2.2.3 Policy Analysis — p51
+      - 2.2.4 Impact and Follow-up — p54
+    - 2.3 On Time and Under Budget: The Dynamics of Project Management — p55
+      - 2.3.1 The Claim — p56
+      - 2.3.2 Initial Model Development — p57
+      - 2.3.3 Dynamic Hypothesis — p58
+      - 2.3.4 The Modeling Process — p61
+      - 2.3.5 Continuing Impact — p64
+    - 2.4 Playing the Maintenance Game — p66
+      - 2.4.1 Dynamic Hypothesis — p67
+      - 2.4.2 The Implementation Challenge — p74
+      - 2.4.3 Results — p76
+      - 2.4.4 Transferring the Learning: The Lima Experience — p77
+    - 2.5 Summary: Principles for Successful Use of System Dynamics — p79
+  - 3 The Modeling Process — p83
+    - 3.1 The Purpose of Modeling: Managers as Organization Designers — p84
+    - 3.2 The Client and the Modeler — p84
+    - 3.3 Steps of the Modeling Process — p85
+    - 3.4 Modeling Is Iterative — p87
+    - 3.5 Overview of the Modeling Process — p89
+      - 3.5.1 Problem Articulation: The Importance ofPurpose — p89
+      - 3.5.2 Formulating a Dynamic Hypothesis — p94
+      - 3.5.3 Formulating a Simulation Model — p102
+      - 3.5.4 Testing — p103
+      - 3.5.5 Policy Design and Evaluation — p103
+    - 3.6 Summary — p104
+  - 4 Structure and Behavior of Dynamic Systems — p107
+    - 4.1 Fundamental Modes of Dynamic Behavior — p108
+      - 4.1.1 Exponential Growth — p108
+      - 4.1.2 Goal Seeking — p111
+      - 4.1.3 Oscillation — p114
+      - 4.1.4 Process Point — p116
+        - Challenge: Identifying Feedback Structure from System Behavior — p117
+    - 4.2 Interactions of the Fundamental Modes — p118
+      - 4.2.1 S-Shaped Growth — p118
+      - 4.2.2 S-Shaped Growth with Overshoot — p121
+        - Challenge: Identifying the Limits to Growth — p121
+      - 4.2.3 Overshoot and Collapse — p123
+    - 4.3 Other Modes of Behavior — p127
+      - 4.3.1 Stasis, or Equilibrium — p127
+      - 4.3.2 Randomness — p127
+      - 4.3.3 Chaos — p129
+    - 4.4 Summary — p133
+- PART II TOOLS FOR SYSTEMS THINKING — p135
+  - 5 Causal Loop Diagrams — p137
+    - 5.1 Causal Diagram Notation — p137
+    - 5.2 Guidelines for Causal Loop Diagrams — p141
+      - 5.2.1 Causation versus Correlation — p141
+      - 5.2.2 Labeling Link Polarity — p142
+        - Challenge: Assigning Link Polarities — p143
+      - 5.2.3 Determining Loop Polarity — p143
+        - Challenge: Identifying Link and Loop Polarity — p145
+        - Challenge: Employee Motivation — p147
+      - 5.2.4 Name Your Loops — p148
+      - 5.2.5 Indicate Important Delays in Causal Links — p150
+      - 5.2.6 Variable Names — p152
+      - 5.2.7 Tipsfor Causal Loop Diagram Layout — p153
+      - 5.2.8 Choose the Right Level ofAggregation — p154
+      - 5.2.9 Don't Put All the Loops into One Large Diagram — p154
+      - 5.2.10 Make the Goals ofNegative Loops Explicit — p155
+      - 5.2.11 Distinguish between Actual and Perceived Conditions — p156
+    - 5.3 Process Point: Developing Causal Diagrams from Interview Data — p157
+        - Challenge: Process Improvement — p158
+    - 5.4 Conceptualization Case Study: Managing Your Workload — p159
+      - 5.4.1 Problem Definition — p159
+      - 5.4.2 Identifying Key Variables — p160
+      - 5.4.3 Developing the Reference Mode — p160
+      - 5.4.4 Developing the Causal Diagrams — p163
+      - 5.4.5 Limitations ofthe Causal Diagram — p166
+        - Challenge: Policy Analysis with Causal Diagrams — p168
+    - 5.5 Adam Smith’s Invisible Hand and the Feedback Structure of Markets — p169
+        - Challenge: The Oil Crises of the 1970s — p172
+        - Challenge: Speculative Bubbles — p173
+        - Challenge: The Thoroughbred Horse Market — p174
+      - 5.5.1 Market Failure, Adverse Selection, and the Death Spiral — p174
+        - Challenge: The Medigap Death Spiral — p176
+    - 5.6 Explaining Policy Resistance: Traffic Congestion — p177
+      - 5.6.1 Mental Models ofthe Traffic Problem — p178
+      - 5.6.2 Compensating Feedback: The Response to Decreased Congestion — p181
+      - 5.6.3 The Mass Transit Death Spiral — p185
+      - 5.6.4 Policy Analysis: The Impact of Technology — p188
+      - 5.6.5 Compensating Feedback: The Source ofPolicy Resistance — p189
+        - Challenge: Identifying the Feedback Structure of Policy Resistance — p190
+    - 5.7 Summary — p190
+  - 6 Stocks and Flows — p191
+    - 6.1 Stocks, Flows, and Accumulation — p191
+      - 6.1.1 Diagramming Notation for Stocks and Flows — p192
+      - 6.1.2 Mathematical Representation ofStocks and Flows — p193
+      - 6.1.3 The Contribution ofStocks to Dynamics — p195
+    - 6.2 Identifying Stocks and Flows — p197
+      - 6.2.1 Units ofMeasure in Stock and Flow Networks — p198
+      - 6.2.2 The Snapshot Test — p199
+        - Challenge: Identifying Stocks and Flows — p201
+      - 6.2.3 Conservation ofMaterial in Stock and Flow Networks — p201
+      - 6.2.4 State-Determined Systems — p202
+      - 6.2.5 Auxiliary Variables — p202
+      - 6.2.6 Stocks Change Only through Their Rates — p204
+      - 6.2.7 Continuous Time and Instantaneous Flows — p206
+      - 6.2.8 Continuously Divisible versus Quantized Flows — p207
+      - 6.2.9 Which Modeling Approach Should You Use? — p208
+      - 6.2.10 Process Point: Portraying Stocks and Flows in Practice — p209
+    - 6.3 Mapping Stocks and Flows — p210
+      - 6.3.1 When Should Causal Loop Diagrams Show Stock and Flow Structure ? — p210
+        - Challenge: Adding Stock and Flow Structure to Causal Diagrams — p211
+        - Challenge: Linking Stock and Flow Structure with Feedback — p212
+      - 6.3.2 Aggregation in Stock and Flow Mapping — p213
+        - Challenge: Modifying Stock and Flow Maps — p213
+        - Challenge: Disaggregation — p214
+      - 6.3.3 Guidelinesfor Aggregation — p216
+      - 6.3.4 System Dynamics in Action: Modeling Large-Scale Construction Projects — p218
+      - 6.3.5 Setting the Model Boundary: uChallenging the Clouds” — p222
+      - 6.3.6 System Dynamics in Action: Automobile Recycling — p225
+    - 6.4 Summary — p229
+  - 7 Dynamics of Stocks and Flows — p231
+    - 7.1 Relationship between Stocks and Flows — p232
+      - 7.1.1 Static and Dynamic Equilibrium — p232
+      - 7.1.2 Calculus without Mathematics — p232
+      - 7.1.3 Graphical Integration — p234
+        - Challenge: Graphical Integration — p239
+      - 7.1.4 Graphical Differentiation — p239
+        - Challenge: Graphical Differentiation — p241
+    - 7.2 System Dynamics in Action: Global Warming — p241
+    - 7.3 System Dynamics in Action: The War on Drugs — p250
+      - 7.3.1 The Cocaine Epidemic after 1990 — p258
+    - 7.4 Summary — p262
+  - 8 Closing the Loop: Dynamics of Simple Structures — p263
+    - 8.1 First-Order Systems — p263
+    - 8.2 Positive Feedback and Exponential Growth — p264
+      - 8.2.1 Analytic Solution for the Linear First-Order System — p265
+      - 8.2.2 Graphical Solution ofthe Linear First-Order Positive Feedback System — p266
+      - 8.2.3 The Power ofPositive Feedback: Doubling Times — p268
+        - Challenge: Paper Folding — p268
+      - 8.2.4 Misperceptions ofExponential Growth — p269
+      - 8.2.5 Process Point: Overcoming Overconfidence — p272
+    - 8.3 Negative Feedback and Exponential Decay — p274
+      - 8.3.1 Time Constants and Half-Fives — p279
+        - Challenge: Goal-Seeking Behavior — p281
+    - 8.4 Multiple-Loop Systems — p282
+    - 8.5 Nonlinear First-Order Systems: S-Shaped Growth — p285
+        - Challenge: Nonlinear Birth and Death Rates — p286
+      - 8.5.1 Formal Definition ofLoop Dominance — p288
+      - 8.5.2 First-Order Systems Cannot Oscillate — p290
+    - 8.6 Summary — p290
+- PART III THE DYNAMICS OF GROWTH — p293
+  - 9 S-Shaped Growth: Epidemics, Innovation Diffusion, and the Growth of New Products — p295
+    - 9.1 Modeling S-Shaped Growth — p296
+      - 9.1.1 Logistic Growth — p296
+      - 9.1.2 Analytic Solution ofthe Logistic Equation — p297
+      - 9.1.3 Other Common Growth Models — p299
+      - 9.1.4 Testing the Logistic Model — p300
+    - 9.2 Dynamics of Disease: Modeling Epidemics — p300
+      - 9.2.1 A Simple Model ofInfectious Disease — p300
+      - 9.2.2 Modeling Acute Infection: The SIR Model — p303
+      - 9.2.3 Model Behavior: The Tipping Point — p305
+        - Challenge: Exploring the SIR Model — p308
+      - 9.2.4 Immunization and the Eradication ofSmallpox — p309
+        - Challenge: The Efficacy of Immunization Programs — p310
+      - 9.2.5 Herd Immunity — p312
+      - 9.2.6 Moving Past the Tipping Point: Mad Cow Disease — p314
+        - Challenge: Extending the SIR Model — p316
+      - 9.2.7 Modeling the HIV/AIDS Epidemic — p319
+        - Challenge: Modeling HIV/AIDS — p321
+    - 9.3 Innovation Diffusion as Infection: Modeling New Ideas and New Products — p323
+      - 9.3.1 The Logistic Model ofInnovation Diffusion: Examples — p325
+      - 9.3.2 Process Point: Historical Fit and Model Validity — p328
+      - 9.3.3 The Bass Diffusion Model — p332
+        - Challenge: Phase Space of the Bass Diffusion Model — p333
+      - 9.3.4 Behavior ofthe Bass Model — p334
+        - Challenge: Critiquing the Bass Diffusion Model — p334
+        - Challenge: Extending the Bass Model — p335
+      - 9.3.5 Fad and Fashion: Modeling the Abandonment ofan Innovation — p339
+        - Challenge: Modeling Fads — p341
+      - 9.3.6 Replacement Purchases — p342
+        - Challenge: Modeling the Life Cycle of Durable Products — p345
+    - 9.4 Summary — p346
+  - 10 Path Dependence and Positive Feedback — p349
+    - 10.1 Path Dependence — p349
+        - Challenge: Identifying Path Dependence — p353
+    - 10.2 A Simple Model of Path Dependence: The Polya Process — p354
+      - 10.2.1 Generalizing the Model: Nonlinear Polya Processes — p357
+    - 10.3 Path Dependence in the Economy: VHS versus Betamax — p359
+        - Challenge: Formulating a Dynamic Hypothesis for the VCR Industry — p364
+    - 10.4 Positive Feedback: The Engine of Corporate Growth — p364
+      - 10.4.1 Product Awareness — p365
+      - 10.4.2 Unit Development Costs — p367
+      - 10.4.3 Price and Production Cost — p368
+      - 10.4.4 Network Effects and Complementary Goods — p370
+      - 10.4.5 Product Differentiation — p371
+      - 10.4.6 New Product Development — p373
+      - 10.4.7 Market Power — p374
+      - 10.4.8 Mergers and Acquisitions — p375
+      - 10.4.9 Workforce Quality and Loyalty — p376
+      - 10.4.10 The Cost ofCapital — p378
+      - 10.4.11 The Rules ofthe Game — p380
+      - 10.4.12 Ambition and Aspirations — p380
+      - 10.4.13 Creating Synergyfor Corporate Growth — p382
+    - 10.5 Positive Feedback, Increasing Returns, and Economic Growth — p385
+    - 10.6 Does the Economy Lock in to Inferior Technologies? — p387
+    - 10.7 Limits to Lock In — p389
+    - 10.8 Modeling Path Dependence and Standards Formation — p391
+      - 10.8.1 Model Structure — p392
+      - 10.8.2 Model Behavior — p396
+      - 10.8.3 Policy Implications — p402
+        - Challenge: Policy Analysis — p403
+        - Challenge: Extending the Model — p404
+    - 10.9 Summary — p406
+- PART IV TOOLS FOR MODELING DYNAMIC SYSTEMS — p407
+  - 11 Delays — p409
+    - 11.1 Delays: An Introduction — p409
+        - Challenge: Duration and Dynamics of Delays — p409
+      - 11.1.1 Defining Delays — p411
+    - 11.2 Material Delays: Structure and Behavior — p412
+      - 11.2.1 What Is the Average Length ofthe Delay ? — p413
+      - 11.2.2 What Is the Distribution ofthe Output around the Average Delay Time? — p413
+      - 11.2.3 Pipeline Delay — p415
+      - 11.2.4 First-Order Material Delay — p415
+      - 11.2.5 Higher-Order Material Delays — p417
+      - 11.2.6 How Much Is in the Delay? Little s Law — p421
+        - Challenge: Response of Material Delays to Steps, Ramps, and Cycles — p425
+    - 11.3 Information Delays: Structure and Behavior — p426
+      - 11.3.1 Modeling Perceptions: Adaptive Expectations and Exponential Smoothing — p428
+      - 11.3.2 Higher-Order Information Delays — p432
+    - 11.4 Response to Variable Delay Times — p434
+        - Challenge: Response of Delays to Changing Delay Times — p435
+      - 11.4.1 Nonlinear Adjustment Times: Modeling Ratchet Effects — p436
+    - 11.5 Estimating the Duration and Distribution of Delays — p437
+      - 11.5.1 Estimating Delays When Numerical Data Are Available — p437
+      - 11.5.2 Estimating Delays When Numerical Data Are Not Available — p445
+      - 11.5.3 Process Point: Walk the Line — p449
+    - 11.6 System Dynamics in Action: Forecasting Semiconductor Demand — p449
+    - 11.7 Mathematics of Delays: Koyck Lags and Erlang Distributions — p462
+      - 11.7.1 General Formulation for Delays — p462
+      - 11.7.2 First-Order Delay — p464
+      - 11.7.3 Higher-Order Delays — p465
+      - 11.7.4 Relation ofMaterial and Information Delays — p466
+    - 11.8 Summary — p466
+  - 12 Coflows and Aging Chains — p469
+    - 12.1 Aging Chains — p470
+      - 12.1.1 General Structure ofAging Chains — p470
+      - 12.1.2 Example: Population and Infrastructure in Urban Dynamics — p472
+      - 12.1.3 Example: The Population Pyramid and the Demographic Transition — p474
+      - 12.1.4 Aging Chains and Population Inertia — p480
+      - 12.1.5 System Dynamics in Action: World Population and Economic Development — p481
+      - 12.1.6 Case Study: Growth and the Age Structure of Organizations — p485
+      - 12.1.7 Promotion Chains and the Learning Curve — p490
+      - 12.1.8 Mentoring and On-The-Job Training — p493
+        - Challenge: The Interactions of Training Delays and Growth — p495
+    - 12.2 Coflows: Modeling the Attributes of a Stock — p497
+        - Challenge: Coflows — p503
+      - 12.2.1 Coflows with Nonconserved Flows — p504
+        - Challenge: The Dynamics of Experience and Learning — p508
+      - 12.2.2 Integrating Coflows and Aging Chains — p509
+        - Challenge: Modeling Design Wins in the Semiconductor Industry — p511
+    - 12.3 Summary — p511
+  - 13 Modeling Decision Making — p513
+    - 13.1 Principles for Modeling Decision Making — p513
+      - 13.1.1 Decisions and Decision Rules — p514
+      - 13.1.2 Five Formulation Fundamentals — p516
+        - Challenge: Finding Formulation Flaws — p520
+    - 13.2 Formulating Rate Equations — p522
+      - 13.2.1 Fractional Increase Rate — p522
+      - 13.2.2 Fractional Decrease Rate — p523
+      - 13.2.3 Adjustment to a Goal — p523
+      - 13.2.4 The Stock Management Structure: Rate = Normal Rate + Adjustments — p524
+      - 13.2.5 Flow = Resource * Productivity — p524
+      - 13.2.6 Y = Y * Effect ofXj on Y * Effect ofX2 on Y * ... * Effect ofXn on Y — p525
+      - 13.2.7 Y = Y* + Effect ofX1 on Y + Effect ofX2 on Y + • • • + Effect ofXn on Y — p527
+        - Challenge: Multiple Nonlinear Effects — p529
+      - 13.2.8 Fuzzy MIN Function — p529
+      - 13.2.9 Fuzzy MAX Function — p530
+      - 13.2.10 Floating Goals — p532
+        - Challenge: Floating Goals — p533
+        - Challenge: Goal Formation with Internal and External Inputs — p535
+      - 13.2.11 Nonlinear Weighted Average — p535
+      - 13.2.12 Modeling Search: Hill-Climbing Optimization — p537
+        - Challenge: Finding the Optimal Mix of Capital and Labor — p543
+      - 13.2.13 Resource Allocation — p544
+    - 13.3 Common Pitfalls — p545
+      - 13.3.1 All Outflows Require First-Order Control — p545
+        - Challenge: Preventing Negative Stocks — p547
+      - 13.3.2 Avoid IF. . . THEN. . . ELSE Formulations — p547
+      - 13.3.3 Disaggregate Net Flows — p547
+    - 13.4 Summary — p549
+  - 14 Formulating Nonlinear Relationships — p551
+    - 14.1 Table Functions — p552
+      - 14.1.1 Specifying Table Functions — p552
+      - 14.1.2 Example: Building a Nonlinear Function — p552
+      - 14.1.3 Process Point: Table Functions versus Analytic Functions — p562
+    - 14.2 Case Study: Cutting Corners versus Overtime — p563
+        - Challenge: Formulating Nonlinear Functions — p566
+      - 14.2.1 Working Overtime: The Effect ofSchedule Pressure on Workweek — p567
+      - 14.2.2 Cutting Corners: The Effect ofSchedule Pressure on Time per Task — p568
+    - 14.3 Case Study: Estimating Nonlinear Functions with Qualitative and Numerical Data — p569
+        - Challenge: Refining Table Functions with Qualitative Data — p569
+    - 14.4 Common Pitfalls — p573
+      - 14.4.1 Using the Wrong Input — p573
+        - Challenge: Critiquing Nonlinear Functions — p575
+      - 14.4.2 Improper Normalization — p576
+      - 14.4.3 Avoid Hump-Shaped Functions — p577
+        - Challenge: Formulating the Error Rate — p583
+        - Challenge: Testing the Full Model — p585
+    - 14.5 Eliciting Model Relationships Interactively — p585
+      - 14.5.1 Case Study: Estimating Precedence Relationships in Product Development — p587
+    - 14.6 Summary — p595
+  - 15 Modeling Human Behavior: Bounded Rationality or Rational Expectations? — p597
+    - 15.1 Human Decision Making: Bounded Rationality or Rational Expectations? — p598
+    - 15.2 Cognitive Limitations — p599
+    - 15.3 Individual and Organizational Responses to Bounded Rationality — p601
+      - 15.3.1 Habit, Routines, and Rules of Thumb — p601
+      - 15.3.2 Managing Attention — p601
+      - 15.3.3 Goal Formation and Satisficing — p601
+      - 15.3.4 Problem Decomposition and Decentralized Decision Making — p602
+    - 15.4 Intended Rationality — p603
+      - 15.4.1 Testing for Intended Rationality: Partial Model Tests — p605
+    - 15.5 Case Study: Modeling High-Tech Growth Firms — p605
+      - 15.5.1 Model Structure: Overview — p606
+      - 15.5.2 Order Fulfillment — p607
+      - 15.5.3 Capacity Acquisition — p609
+        - Challenge: Hill Climbing — p615
+      - 15.5.4 The Sales Force — p615
+      - 15.5.5 The Market — p619
+      - 15.5.6 Behavior ofthe Full System — p621
+        - Challenge: Policy Design in the Market Growth Model — p624
+    - 15.6 Summary — p629
+  - 16 Forecasts and Fudge Factors: Modeling Expectation Formation — p631
+    - 16.1 Modeling Expectation Formation — p631
+      - 16.1.1 Modeling Growth Expectations: The TREND Function — p634
+      - 16.1.2 Behavior ofthe TREND Function — p638
+    - 16.2 Case Study: Energy Consumption — p638
+    - 16.3 Case Study: Commodity Prices — p643
+    - 16.4 Case Study: Inflation — p645
+    - 16.5 Implications for Forecast Consumers — p655
+        - Challenge: Extrapolation and Stability — p656
+    - 16.6 Initialization and Steady State Response of the TREND Function — p658
+    - 16.7 Summary — p660
+- PART V INSTABILITY AND OSCILLATION — p661
+  - 17 Supply Chains and the Origin of Oscillations — p663
+    - 17.1 Supply Chains in Business and Beyond — p664
+      - 17.1.1 Oscillation, Amplification, and Phase Lag — p664 ⚑
+    - 17.2 The Stock Management Problem — p666
+      - 17.2.1 Managing a Stock: Structure — p668
+      - 17.2.2 Steady State Error — p671
+      - 17.2.3 Managing a Stock: Behavior — p672
+        - Challenge: Exploring Amplification — p674
+    - 17.3 The Stock Management Structure — p675
+      - 17.3.1 Behavior ofthe Stock Management Structure — p680
+        - Challenge: Exploring the Stock Management Structure — p683
+    - 17.4 The Origin of Oscillations — p684
+      - 17.4.1 Mismanaging the Supply Line: The Beer Distribution Game — p684
+      - 17.4.2 Why Do We Ignore the Supply Line? — p695
+      - 17.4.3 Case Study: Boom and Bust in Real Estate Markets — p698
+        - Challenge: Expanding the Real Estate Model — p707
+    - 17.5 Summary — p707
+  - 18 The Manufacturing Supply Chain — p709
+    - 18.1 The Policy Structure of Inventory and Production — p710
+      - 18.1.1 Order Fulfillment — p711
+      - 18.1.2 Production — p713
+      - 18.1.3 Production Starts — p714
+      - 18.1.4 Demand Forecasting — p716
+      - 18.1.5 Process Point: Initializing a Model in Equilibrium — p716
+        - Challenge: Simultaneous Initial Conditions — p718
+      - 18.1.6 Behavior ofthe Production Model — p720
+      - 18.1.7 Enriching the Model: Adding Order Backlogs — p723
+      - 18.1.8 Behavior ofthe Firm with Order Backlogs — p725
+      - 18.1.9 Adding Raw Materials Inventory — p725
+    - 18.2 Interactions among Supply Chain Partners — p729
+      - 18.2.1 Instability and Trust in Supply Chains — p735
+      - 18.2.2 From Functional Silos to Integrated Supply Chain Management — p740
+        - Challenge: Reengineering the Supply Chain — p741
+    - 18.3 System Dynamics in Action: Reengineering the Supply Chain in a High-Velocity Industry — p743
+      - 18.3.1 Initial Problem Definition — p743
+      - 18.3.2 Reference Mode and Dynamic Hypothesis — p746
+      - 18.3.3 Model Formulation — p749
+      - 18.3.4 Testing the Model — p749
+      - 18.3.5 Policy Analysis — p751
+      - 18.3.6 Implementation: Sequential Debottlenecking — p753
+      - 18.3.7 Results — p755
+    - 18.4 Summary — p755
+  - 19 The Labor Supply Chain and the Origin of Business Cycles — p757
+    - 19.1 The Labor Supply Chain — p758
+      - 19.1.1 Structure ofLabor and Hiring — p758
+      - 19.1.2 Behavior ofthe Labor Supply Chain — p760
+    - 19.2 Interactions of Labor and Inventory Management — p764
+        - Challenge: Mental Simulation of Inventory Management with Labor — p766
+      - 19.2.1 Inventory-Workforce Interactions: Behavior — p766
+      - 19.2.2 Process Point: Explaining Model Behavior — p767
+        - Challenge: Explaining Oscillations — p767
+      - 19.2.3 Understanding the Sources of Oscillation — p111 ⚑
+        - Challenge: Policy Design to Enhance Stability — p773
+      - 19.2.4 Adding Overtime — p11 ⚑
+      - 19.2.5 Response to Flexible Workweeks — p776
+        - Challenge: Reengineering a Manufacturing Firm for Enhanced Stability — p778
+      - 19.2.6 The Costs ofInstability — p779
+        - Challenge: The Costs of Instability — p780
+        - Challenge: Adding Training and Experience — p780
+    - 19.3 Inventory-Workforce Interactions and the Business Cycle — p782
+      - 19.3.1 Is the Business Cycle Dead? — p785
+    - 19.4 Summary — p788
+  - 20 The Invisible Hand Sometimes Shakes: Commodity Cycles — p791
+    - 20.1 Commodity Cycles: From Aircraft to Zinc — p792
+    - 20.2 A Generic Commodity Market Model — p798
+      - 20.2.1 Production and Inventory — p801
+      - 20.2.2 Capacity Utilization — p802
+      - 20.2.3 Production Capacity — p805
+      - 20.2.4 Desired Capacity — p807
+        - Challenge: Intended Rationality of the Investment Process — p810
+      - 20.2.5 Demand — p811
+      - 20.2.6 The Price-Setting Process — p813
+    - 20.3 Application: Cycles in the Pulp and Paper Industry — p824
+        - Challenge: Sensitivity to Uncertainty in Parameters — p828
+        - Challenge: Sensitivity to Structural Changes — p831
+        - Challenge: Implementing Structural Changes— Modeling Livestock Markets — p836
+        - Challenge: Policy Analysis — p840
+    - 20.4 Summary — p841
+- PART VI MODEL TESTING — p843
+  - 21 Truth and Beauty: Validation and Model Testing — p845
+    - 21.1 Validation and Verification Are Impossible — p846
+    - 21.2 Questions Model Users Should Ask—But Usually Don’t — p851
+    - 21.3 Pragmatics and Politics of Model Use — p851
+      - 21.3.1 Types ofData — p853
+      - 21.3.2 Documentation — p855
+      - 21.3.3 Replicability — p855
+      - 21.3.4 Protective versus Reflective Modeling — p858
+    - 21.4 Model Testing in Practice — p858
+      - 21.4.1 Boundary Adequacy Tests — p861
+      - 21.4.2 Structure Assessment Tests — p863
+      - 21.4.3 Dimensional Consistency — p866
+      - 21.4.4 Parameter Assessment — p866
+      - 21.4.5 Extreme Condition Tests — p869
+        - Challenge: Extreme Condition Tests — p871
+      - 21.4.6 Integration Error Tests — p872
+      - 21.4.7 Behavior Reproduction Tests — p874
+      - 21.4.8 Behavior Anomaly Tests — p880
+      - 21.4.9 Family Member Tests — p881
+      - 21.4.10 Surprise Behavior Tests — p882
+      - 21.4.11 Sensitivity Analysis — p883
+      - 21.4.12 System Improvement Tests — p887
+        - Challenge: Model Testing — p889
+    - 21.5 Summary — p890
+- PART VII COMMENCEMENT — p893
+  - 22 Challenges for the Future — p895
+    - 22.1 Theory — p895
+    - 22.2 Technology — p896
+    - 22.3 Implementation — p899
+    - 22.4 Education — p900
+    - 22.5 Applications — p901
+        - Challenge: Putting System Dynamics into Action — p901
+  - APPENDIX A NUMERICAL INTEGRATION — p903
+        - Challenge: Choosing a Time Step — p910
+  - APPENDIX B NOISE — p913
+        - Challenge: Exploring Noise — p922
+  - REFERENCES — p925
+  - INDEX — p947
