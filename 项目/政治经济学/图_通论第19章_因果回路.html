@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>《通论》第19章 · 因果回路图</title>
+<style>
+
+:root{
+  --page:#f9f9f7; --surface:#fcfcfb; --ink:#0b0b0b; --ink2:#52514e;
+  --muted:#898781; --hair:#e1e0d9; --ring:#c3c2b7;
+  --rloop:#e34948; --bloop:#2a78d6;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --page:#0d0d0d; --surface:#1a1a19; --ink:#ffffff; --ink2:#c3c2b7;
+    --muted:#898781; --hair:#2c2c2a; --ring:#383835;
+    --rloop:#e66767; --bloop:#3987e5;
+  }
+}
+:root[data-theme="dark"]{
+  --page:#0d0d0d; --surface:#1a1a19; --ink:#ffffff; --ink2:#c3c2b7;
+  --muted:#898781; --hair:#2c2c2a; --ring:#383835;
+  --rloop:#e66767; --bloop:#3987e5;
+}
+
+*{box-sizing:border-box}
+body{margin:0;padding:24px;background:var(--page);color:var(--ink);
+  font-family:system-ui, -apple-system, "Segoe UI", "Microsoft YaHei", sans-serif;font-size:14px;line-height:1.6}
+h1{font-size:20px;margin:0 0 6px}
+.sub{color:var(--ink2);font-size:13px;margin:0 0 18px}
+.card{background:var(--surface);border:1px solid var(--hair);border-radius:12px;
+  padding:16px;margin:18px 0;overflow-x:auto}
+.legend{display:flex;flex-wrap:wrap;gap:18px;align-items:center;font-size:12.5px;color:var(--ink2)}
+.key{display:inline-flex;align-items:center;gap:7px}
+.sw{width:22px;height:0;border-top-width:3px;border-top-style:solid;display:inline-block}
+table{border-collapse:collapse;width:100%;font-size:12.5px}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--hair);vertical-align:top}
+th{color:var(--muted);font-weight:600}
+td:first-child{font-weight:700;white-space:nowrap}
+footer{color:var(--muted);font-size:12px;margin-top:18px}
+</style>
+</head>
+<body>
+<h1>《通论》第 19 章 · 因果回路图</h1>
+<p class="sub">货币工资变化 → 就业量：三个<b>增强</b>回路（红）与两个<b>受抑</b>的平衡回路（蓝）。
+负号数偶数为 R、奇数为 B；实线 = +，虚线 = −。</p>
+<div class="card">
+<svg viewBox="0 0 1356 1044" width="100%" role="img" aria-label="《通论》第19章因果回路图：三个增强回路与两个受抑的平衡回路" xmlns="http://www.w3.org/2000/svg" font-family='system-ui, -apple-system, "Segoe UI", "Microsoft YaHei", sans-serif'>
+<defs>
+<marker id="ah-R" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+  <path d="M 0 0 L 10 5 L 0 10 z" fill="var(--rloop)"/></marker>
+<marker id="ah-B" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+  <path d="M 0 0 L 10 5 L 0 10 z" fill="var(--bloop)"/></marker>
+<marker id="ah-n" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+  <path d="M 0 0 L 10 5 L 0 10 z" fill="var(--ring)"/></marker>
+</defs>
+<rect x="0" y="0" width="1356" height="1044" fill="var(--page)"/>
+<rect x="28" y="28" width="1300" height="132" rx="12" fill="var(--surface)" stroke="var(--hair)" stroke-width="1"/>
+<text x="46" y="54" font-size="15" font-weight="700" fill="var(--ink)" font-family='system-ui, -apple-system, "Segoe UI", "Microsoft YaHei", sans-serif'>§II 的两问结构 —— 这就是全部骨架</text>
+<rect x="46.0" y="66" width="632.0" height="78" rx="8" fill="none" stroke="var(--hair)" stroke-width="1"/>
+<text x="58.0" y="86" font-size="12.5" font-weight="700" fill="var(--ink2)" font-family='system-ui, -apple-system, "Segoe UI", "Microsoft YaHei", sans-serif'>① 第一问 · 开环（古典的立足点）</text>
+<text x="58.0" y="106" font-size="11.5" font-weight="400" fill="var(--ink2)" font-family='system-ui, -apple-system, "Segoe UI", "Microsoft YaHei", sans-serif'>固定 χ / MEC / r 三因素 → 工资下降的</text>
+<text x="58.0" y="121" font-size="11.5" font-weight="700" fill="var(--ink2)" font-family='system-ui, -apple-system, "Segoe UI", "Microsoft YaHei", sans-serif'>直接效应 = 0</text>
+<text x="58.0" y="136" font-size="11.5" font-weight="400" fill="var(--ink2)" font-family='system-ui, -apple-system, "Segoe UI", "Microsoft YaHei", sans-serif'>古典的错：拿开环（局部）导数冒充闭环响应</text>
+<text x="58.0" y="151" font-size="11.5" font-weight="400" fill="var(--ink2)" font-family='system-ui, -apple-system, "Segoe UI", "Microsoft YaHei", sans-serif'>= ignoratio elenchi</text>
+<rect x="690.0" y="66" width="632.0" height="78" rx="8" fill="none" stroke="var(--hair)" stroke-width="1"/>
+<text x="702.0" y="86" font-size="12.5" font-weight="700" fill="var(--ink2)" font-family='system-ui, -apple-system, "Segoe UI", "Microsoft YaHei", sans-serif'>② 第二问 · 闭环（凯恩斯的做法）</text>
+<text x="702.0" y="106" font-size="11.5" font-weight="400" fill="var(--ink2)" font-family='system-ui, -apple-system, "Segoe UI", "Microsoft YaHei", sans-serif'>放开三因素，看七条渠道的间接影响</text>
+<text x="702.0" y="121" font-size="11.5" font-weight="700" fill="var(--ink2)" font-family='system-ui, -apple-system, "Segoe UI", "Microsoft YaHei", sans-serif'>净符号偏负 —— “we can only guess”</text>
+<text x="702.0" y="136" font-size="11.5" font-weight="400" fill="var(--ink2)" font-family='system-ui, -apple-system, "Segoe UI", "Microsoft YaHei", sans-serif'>能指望的只剩渠道 (4) 预期 与 (5) 利率</text>
+<text x="702.0" y="151" font-size="11.5" font-weight="400" fill="var(--ink2)" font-family='system-ui, -apple-system, "Segoe UI", "Microsoft YaHei", sans-serif'>而 (5) 等价于增发货币，受同样限制</text>
+<g opacity="1.0">
+<line x1="261.4" y1="298.0" x2="340.1" y2="355.2" stroke="var(--rloop)" stroke-width="2" marker-end="url(#ah-R)"/>
+<circle cx="309.6" cy="314.5" r="9.5" fill="var(--surface)" stroke="var(--rloop)" stroke-width="1.2"/><text x="309.6" y="319.1" font-size="13" font-weight="700" fill="var(--rloop)" text-anchor="middle" font-family='system-ui, -apple-system, "Segoe UI", "Microsoft YaHei", sans-serif'>+</text>
+<line x1="358.0" y1="389.2" x2="321.1" y2="502.8" stroke="var(--rloop)" stroke-width="2" marker-end="url(#ah-R)"/>
+<circle cx="353.8" cy="450.6" r="9.5" fill="var(--surface)" stroke="var(--rloop)" stroke-width="1.2"/><text x="353.8" y="455.2" font-size="13" font-weight="700" fill="var(--rloop)" text-anchor="middle" font-family='system-ui, -apple-system, "Segoe UI", "Microsoft YaHei", sans-serif'>+</text>
+<line x1="247.6" y1="519.8" x2="228.4" y2="519.8" stroke="var(--rloop)" stroke-width="2" marker-end="url(#ah-R)"/>
+<circle cx="238.0" cy="534.8" r="9.5" fill="var(--surface)" stroke="var(--rloop)" stroke-width="1.2"/><text x="238.0" y="539.4" font-size="13" font-weight="700" fill="var(--rloop)" text-anchor="middle" font-family='system-ui, -apple-system, "Segoe UI", "Microsoft YaHei", sans-serif'>+</text>
+<line x1="154.9" y1="502.8" x2="118.0" y2="389.2" stroke="var(--rloop)" stroke-width="2" marker-end="url(#ah-R)"/>
+<circle cx="122.2" cy="450.6" r="9.5" fill="var(--surface)" stroke="var(--rloop)" stroke-width="1.2"/><text x="122.2" y="455.2" font-size="13" font-weight="700" fill="var(--rloop)" text-anchor="middle" font-family='system-ui, -apple-system, "Segoe UI", "Microsoft YaHei", sans-serif'>+</text>
+<line x1="135.9" y1="355.2" x2="214.6" y2="298.0" stroke="var(--rloop)" stroke-width="2" marker-end="url(#ah-R)"/>
+<circle cx="166.4" cy="314.5" r="9.5" fill="var(--surface)" stroke="var(--rloop)" stroke-width="1.2"/><text x="166.4" y="319.1" font-size="13" font-weight="700" fill="var(--rloop)" text-anchor="middle" font-family='system-ui, -apple-system, "Segoe UI", "Microsoft YaHei", sans-serif'>+</text>
+<rect x="170.0" y="264.0" width="136" height="34" rx="8" fill="var(--surface)" stroke="var(--rloop)" stroke-width="1.6"/>
+<text x="238.0" y="286.0" font-size="13.5" font-weight="600" fill="var(--ink)" text-anchor="middle" font-family='system-ui, -apple-system, "Segoe UI", "Microsoft YaHei", sans-serif'>货币工资 W</text>
+<rect x="295.5" y="355.2" width="136" height="34" rx="8" fill="var(--surface)" stroke="var(--rloop)" stroke-width="1.6"/>
+<text x="363.5" y="377.2" font-size="13.5" font-weight="600" fill="var(--ink)" text-anchor="middle" font-family='system-ui, -apple-system, "Segoe UI", "Microsoft YaHei", sans-serif'>工资收入 → 消费 D₁</text>
+<rect x="247.6" y="502.8" width="136" height="34" rx="8" fill="var(--surface)" stroke="var(--rloop)" stroke-width="1.6"/>
+<text x="315.6" y="524.8" font-size="13.5" font-weight="600" fill="var(--ink)" text-anchor="middle" font-family='system-ui, -apple-system, "Segoe UI", "Microsoft YaHei", sans-serif'>有效需求 D</text>
+<rect x="92.4" y="502.8" width="136" height="34" rx="8" fill="var(--page)" stroke="var(--rloop)" stroke-width="1.6"/>
+<line x1="97.4" y1="502.8" x2="97.4" y2="536.8" stroke="var(--rloop)" stroke-width="2.2"/>
+<text x="160.4" y="524.8" font-size="13.5" font-weight="600" fill="var(--ink)" text-anchor="middle" font-family='system-ui, -apple-system, "Segoe UI", "Microsoft YaHei", sans-serif'>就业量 N</text>
+<rect x="44.5" y="355.2" width="136" height="34" rx="8" fill="var(--surface)" stroke="var(--rloop)" stroke-width="1.6"/>
+<text x="112.5" y="377.2" font-size="13.5" font-weight="600" fill="var(--ink)" text-anchor="middle" font-family='system-ui, -apple-system, "Segoe UI", "Microsoft YaHei", sans-serif'>议价能力</text>
+<text x="238.0" y="411.0" font-size="30" font-weight="800" fill="var(--rloop)" text-anchor="middle" font-family='system-ui, -apple-system, "Segoe UI", "Microsoft YaHei", sans-serif'>R1</text>
+<text x="238.0" y="433.0" font-size="12.5" fill="var(--ink2)" text-anchor="middle" font-family='system-ui, -apple-system, "Segoe UI", "Microsoft YaHei", sans-serif'>负号 0 → R（增强）</text>
+</g>
+<text x="44.0" y="206.0" font-size="15" font-weight="700" fill="var(--ink)" font-family='system-ui, -apple-system, "Segoe UI", "Microsoft YaHei", sans-serif'>R1 · 工资—需求螺旋</text>
+<text x="44.0" y="224.0" font-size="12" fill="var(--muted)" font-family='system-ui, -apple-system, "Segoe UI", "Microsoft YaHei", sans-serif'>负号 0 → 增强</text>
+<rect x="304.0" y="194.0" width="128" height="21" rx="10.5" fill="none" stroke="var(--muted)" stroke-width="1"/><text x="368.0" y="208.5" font-size="11.5" fill="var(--muted)" text-anchor="middle" font-family='system-ui, -apple-system, "Segoe UI", "Microsoft YaHei", sans-serif'>§II 渠道 (1)</text>
+<rect x="28" y="180" width="420" height="408" rx="12" fill="none" stroke="var(--hair)" stroke-width="1"/>
+<g opacity="1.0">
+<line x1="707.4" y1="292.0" x2="768.1" y2="327.0" stroke="var(--rloop)" stroke-width="2" marker-end="url(#ah-R)"/>
+<circle cx="745.3" cy="296.5" r="9.5" fill="var(--surface)" stroke="var(--rloop)" stroke-width="1.2"/><text x="745.3" y="301.1" font-size="13" font-weight="700" fill="var(--rloop)" text-anchor="middle" font-family='system-ui, -apple-system, "Segoe UI", "Microsoft YaHei", sans-serif'>+</text>
+<line x1="797.5" y1="361.0" x2="797.5" y2="465.0" stroke="var(--rloop)" stroke-width="2" stroke-dasharray="7 5" marker-end="url(#ah-R)"/>
+<circle cx="812.5" cy="413.0" r="9.5" fill="var(--surface)" stroke="var(--rloop)" stroke-width="1.2"/><text x="812.5" y="417.6" font-size="13" font-weight="700" fill="var(--rloop)" text-anchor="middle" font-family='system-ui, -apple-system, "Segoe UI", "Microsoft YaHei", sans-serif'>−</text>
+<line x1="768.1" y1="499.0" x2="707.4" y2="534.0" stroke="var(--rloop)" stroke-width="2" stroke-dasharray="7 5" marker-end="url(#ah-R)"/>
+<circle cx="745.3" cy="529.5" r="9.5" fill="var(--surface)" stroke="var(--rloop)" stroke-width="1.2"/><text x="745.3" y="534.1" font-size="13" font-weight="700" fill="var(--rloop)" text-anchor="middle" font-family='system-ui, -apple-system, "Segoe UI", "Microsoft YaHei", sans-serif'>−</text>
+<line x1="648.6" y1="534.0" x2="587.9" y2="499.0" stroke="var(--rloop)" stroke-width="2" marker-end="url(#ah-R)"/>
+<circle cx="610.7" cy="529.5" r="9.5" fill="var(--surface)" stroke="var(--rloop)" stroke-width="1.2"/><text x="610.7" y="534.1" font-size="13" font-weight="700" fill="var(--rloop)" text-anchor="middle" font-family='system-ui, -apple-system, "Segoe UI", "Microsoft YaHei", sans-serif'>+</text>
+<line x1="558.5" y1="465.0" x2="558.5" y2="361.0" stroke="var(--rloop)" stroke-width="2" marker-end="url(#ah-R)"/>
+<circle cx="543.5" cy="413.0" r="9.5" fill="var(--surface)" stroke="var(--rloop)" stroke-width="1.2"/><text x="543.5" y="417.6" font-size="13" font-weight="700" fill="var(--rloop)" text-anchor="middle" font-family='system-ui, -apple-system, "Segoe UI", "Microsoft YaHei", sans-serif'>+</text>
+<line x1="587.9" y1="327.0" x2="648.6" y2="292.0" stroke="var(--rloop)" stroke-width="2" marker-end="url(#ah-R)"/>
+<circle cx="610.7" cy="296.5" r="9.5" fill="var(--surface)" stroke="var(--rloop)" stroke-width="1.2"/><text x="610.7" y="301.1" font-size="13" font-weight="700" fill="var(--rloop)" text-anchor="middle" font-family='system-ui, -apple-system, "Segoe UI", "Microsoft YaHei", sans-serif'>+</text>
+<rect x="610.0" y="258.0" width="136" height="34" rx="8" fill="var(--surface)" stroke="var(--rloop)" stroke-width="1.6"/>
+<text x="678.0" y="280.0" font-size="13.5" font-weight="600" fill="var(--ink)" text-anchor="middle" font-family='system-ui, -apple-system, "Segoe UI", "Microsoft YaHei", sans-serif'>货币工资 W</text>
+<rect x="729.5" y="327.0" width="136" height="34" rx="8" fill="var(--surface)" stroke="var(--rloop)" stroke-width="1.6"/>
+<text x="797.5" y="349.0" font-size="13.5" font-weight="600" fill="var(--ink)" text-anchor="middle" font-family='system-ui, -apple-system, "Segoe UI", "Microsoft YaHei", sans-serif'>价格水平 P</text>
+<rect x="729.5" y="465.0" width="136" height="34" rx="8" fill="var(--page)" stroke="var(--rloop)" stroke-width="1.6"/>
+<line x1="734.5" y1="465.0" x2="734.5" y2="499.0" stroke="var(--rloop)" stroke-width="2.2"/>
+<text x="797.5" y="487.0" font-size="13.5" font-weight="600" fill="var(--ink)" text-anchor="middle" font-family='system-ui, -apple-system, "Segoe UI", "Microsoft YaHei", sans-serif'>实际债务 D̄/P</text>
+<rect x="610.0" y="534.0" width="136" height="34" rx="8" fill="var(--surface)" stroke="var(--rloop)" stroke-width="1.6"/>
+<text x="678.0" y="556.0" font-size="13.5" font-weight="600" fill="var(--ink)" text-anchor="middle" font-family='system-ui, -apple-system, "Segoe UI", "Microsoft YaHei", sans-serif'>有效需求 D</text>
+<rect x="490.5" y="465.0" width="136" height="34" rx="8" fill="var(--page)" stroke="var(--rloop)" stroke-width="1.6"/>
+<line x1="495.5" y1="465.0" x2="495.5" y2="499.0" stroke="var(--rloop)" stroke-width="2.2"/>
+<text x="558.5" y="487.0" font-size="13.5" font-weight="600" fill="var(--ink)" text-anchor="middle" font-family='system-ui, -apple-system, "Segoe UI", "Microsoft YaHei", sans-serif'>就业量 N</text>
+<rect x="490.5" y="327.0" width="136" height="34" rx="8" fill="var(--surface)" stroke="var(--rloop)" stroke-width="1.6"/>
+<text x="558.5" y="349.0" font-size="13.5" font-weight="600" fill="var(--ink)" text-anchor="middle" font-family='system-ui, -apple-system, "Segoe UI", "Microsoft YaHei", sans-serif'>议价能力</text>
+<text x="678.0" y="411.0" font-size="30" font-weight="800" fill="var(--rloop)" text-anchor="middle" font-family='system-ui, -apple-system, "Segoe UI", "Microsoft YaHei", sans-serif'>R2</text>
+<text x="678.0" y="433.0" font-size="12.5" fill="var(--ink2)" text-anchor="middle" font-family='system-ui, -apple-system, "Segoe UI", "Microsoft YaHei", sans-serif'>负号 2 → R（增强）</text>
+</g>
+<text x="484.0" y="206.0" font-size="15" font-weight="700" fill="var(--ink)" font-family='system-ui, -apple-system, "Segoe UI", "Microsoft YaHei", sans-serif'>R2 · 债务—通缩螺旋</text>
+<text x="484.0" y="224.0" font-size="12" fill="var(--muted)" font-family='system-ui, -apple-system, "Segoe UI", "Microsoft YaHei", sans-serif'>负号 2 → 增强（需债务存量）</text>
+<rect x="744.0" y="194.0" width="128" height="21" rx="10.5" fill="none" stroke="var(--muted)" stroke-width="1"/><text x="808.0" y="208.5" font-size="11.5" fill="var(--muted)" text-anchor="middle" font-family='system-ui, -apple-system, "Segoe UI", "Microsoft YaHei", sans-serif'>§II 渠道 (7)</text>
+<rect x="468" y="180" width="420" height="408" rx="12" fill="none" stroke="var(--hair)" stroke-width="1"/>
+<g opacity="1.0">
+<line x1="1147.4" y1="292.0" x2="1208.1" y2="327.0" stroke="var(--rloop)" stroke-width="2" marker-end="url(#ah-R)"/>
+<circle cx="1185.3" cy="296.5" r="9.5" fill="var(--surface)" stroke="var(--rloop)" stroke-width="1.2"/><text x="1185.3" y="301.1" font-size="13" font-weight="700" fill="var(--rloop)" text-anchor="middle" font-family='system-ui, -apple-system, "Segoe UI", "Microsoft YaHei", sans-serif'>+</text>
+<line x1="1187.0" y1="310.2" x2="1196.6" y2="315.7" stroke="var(--ink2)" stroke-width="2.4" stroke-linecap="round"/>
+<line x1="1183.0" y1="317.2" x2="1192.6" y2="322.7" stroke="var(--ink2)" stroke-width="2.4" stroke-linecap="round"/>
+<text x="1211.0" y="301.7" font-size="11" fill="var(--ink2)" text-anchor="middle" font-family='system-ui, -apple-system, "Segoe UI", "Microsoft YaHei", sans-serif'>延迟</text>
+<line x1="1237.5" y1="361.0" x2="1237.5" y2="465.0" stroke="var(--rloop)" stroke-width="2" marker-end="url(#ah-R)"/>
+<circle cx="1252.5" cy="413.0" r="9.5" fill="var(--surface)" stroke="var(--rloop)" stroke-width="1.2"/><text x="1252.5" y="417.6" font-size="13" font-weight="700" fill="var(--rloop)" text-anchor="middle" font-family='system-ui, -apple-system, "Segoe UI", "Microsoft YaHei", sans-serif'>+</text>
+<line x1="1208.1" y1="499.0" x2="1147.4" y2="534.0" stroke="var(--rloop)" stroke-width="2" marker-end="url(#ah-R)"/>
+<circle cx="1185.3" cy="529.5" r="9.5" fill="var(--surface)" stroke="var(--rloop)" stroke-width="1.2"/><text x="1185.3" y="534.1" font-size="13" font-weight="700" fill="var(--rloop)" text-anchor="middle" font-family='system-ui, -apple-system, "Segoe UI", "Microsoft YaHei", sans-serif'>+</text>
+<line x1="1088.6" y1="534.0" x2="1027.9" y2="499.0" stroke="var(--rloop)" stroke-width="2" marker-end="url(#ah-R)"/>
+<circle cx="1050.7" cy="529.5" r="9.5" fill="var(--surface)" stroke="var(--rloop)" stroke-width="1.2"/><text x="1050.7" y="534.1" font-size="13" font-weight="700" fill="var(--rloop)" text-anchor="middle" font-family='system-ui, -apple-system, "Segoe UI", "Microsoft YaHei", sans-serif'>+</text>
+<line x1="998.5" y1="465.0" x2="998.5" y2="361.0" stroke="var(--rloop)" stroke-width="2" marker-end="url(#ah-R)"/>
+<circle cx="983.5" cy="413.0" r="9.5" fill="var(--surface)" stroke="var(--rloop)" stroke-width="1.2"/><text x="983.5" y="417.6" font-size="13" font-weight="700" fill="var(--rloop)" text-anchor="middle" font-family='system-ui, -apple-system, "Segoe UI", "Microsoft YaHei", sans-serif'>+</text>
+<line x1="1027.9" y1="327.0" x2="1088.6" y2="292.0" stroke="var(--rloop)" stroke-width="2" marker-end="url(#ah-R)"/>
+<circle cx="1050.7" cy="296.5" r="9.5" fill="var(--surface)" stroke="var(--rloop)" stroke-width="1.2"/><text x="1050.7" y="301.1" font-size="13" font-weight="700" fill="var(--rloop)" text-anchor="middle" font-family='system-ui, -apple-system, "Segoe UI", "Microsoft YaHei", sans-serif'>+</text>
+<rect x="1050.0" y="258.0" width="136" height="34" rx="8" fill="var(--surface)" stroke="var(--rloop)" stroke-width="1.6"/>
+<text x="1118.0" y="280.0" font-size="13.5" font-weight="600" fill="var(--ink)" text-anchor="middle" font-family='system-ui, -apple-system, "Segoe UI", "Microsoft YaHei", sans-serif'>货币工资 W</text>
+<rect x="1169.5" y="327.0" width="136" height="34" rx="8" fill="var(--page)" stroke="var(--rloop)" stroke-width="1.6"/>
+<line x1="1174.5" y1="327.0" x2="1174.5" y2="361.0" stroke="var(--rloop)" stroke-width="2.2"/>
+<text x="1237.5" y="349.0" font-size="13.5" font-weight="600" fill="var(--ink)" text-anchor="middle" font-family='system-ui, -apple-system, "Segoe UI", "Microsoft YaHei", sans-serif'>长期预期 E</text>
+<rect x="1169.5" y="465.0" width="136" height="34" rx="8" fill="var(--surface)" stroke="var(--rloop)" stroke-width="1.6"/>
+<text x="1237.5" y="487.0" font-size="13.5" font-weight="600" fill="var(--ink)" text-anchor="middle" font-family='system-ui, -apple-system, "Segoe UI", "Microsoft YaHei", sans-serif'>投资 I（经 MEC）</text>
+<rect x="1050.0" y="534.0" width="136" height="34" rx="8" fill="var(--surface)" stroke="var(--rloop)" stroke-width="1.6"/>
+<text x="1118.0" y="556.0" font-size="13.5" font-weight="600" fill="var(--ink)" text-anchor="middle" font-family='system-ui, -apple-system, "Segoe UI", "Microsoft YaHei", sans-serif'>有效需求 D</text>
+<rect x="930.5" y="465.0" width="136" height="34" rx="8" fill="var(--page)" stroke="var(--rloop)" stroke-width="1.6"/>
+<line x1="935.5" y1="465.0" x2="935.5" y2="499.0" stroke="var(--rloop)" stroke-width="2.2"/>
+<text x="998.5" y="487.0" font-size="13.5" font-weight="600" fill="var(--ink)" text-anchor="middle" font-family='system-ui, -apple-system, "Segoe UI", "Microsoft YaHei", sans-serif'>就业量 N</text>
+<rect x="930.5" y="327.0" width="136" height="34" rx="8" fill="var(--surface)" stroke="var(--rloop)" stroke-width="1.6"/>
+<text x="998.5" y="349.0" font-size="13.5" font-weight="600" fill="var(--ink)" text-anchor="middle" font-family='system-ui, -apple-system, "Segoe UI", "Microsoft YaHei", sans-serif'>议价能力</text>
+<text x="1118.0" y="411.0" font-size="30" font-weight="800" fill="var(--rloop)" text-anchor="middle" font-family='system-ui, -apple-system, "Segoe UI", "Microsoft YaHei", sans-serif'>R3</text>
+<text x="1118.0" y="433.0" font-size="12.5" fill="var(--ink2)" text-anchor="middle" font-family='system-ui, -apple-system, "Segoe UI", "Microsoft YaHei", sans-serif'>负号 0 → R（增强）</text>
+</g>
+<text x="924.0" y="206.0" font-size="15" font-weight="700" fill="var(--ink)" font-family='system-ui, -apple-system, "Segoe UI", "Microsoft YaHei", sans-serif'>R3 · 预期—投资螺旋</text>
+<text x="924.0" y="224.0" font-size="12" fill="var(--muted)" font-family='system-ui, -apple-system, "Segoe UI", "Microsoft YaHei", sans-serif'>负号 0 → 增强；带延迟</text>
+<rect x="1184.0" y="194.0" width="128" height="21" rx="10.5" fill="none" stroke="var(--muted)" stroke-width="1"/><text x="1248.0" y="208.5" font-size="11.5" fill="var(--muted)" text-anchor="middle" font-family='system-ui, -apple-system, "Segoe UI", "Microsoft YaHei", sans-serif'>§II 渠道 (4)</text>
+<rect x="908" y="180" width="420" height="408" rx="12" fill="none" stroke="var(--hair)" stroke-width="1"/>
+<g opacity="0.55">
+<line x1="261.4" y1="726.0" x2="340.1" y2="783.2" stroke="var(--bloop)" stroke-width="2" stroke-dasharray="7 5" marker-end="url(#ah-B)"/>
+<circle cx="309.6" cy="742.5" r="9.5" fill="var(--surface)" stroke="var(--bloop)" stroke-width="1.2"/><text x="309.6" y="747.1" font-size="13" font-weight="700" fill="var(--bloop)" text-anchor="middle" font-family='system-ui, -apple-system, "Segoe UI", "Microsoft YaHei", sans-serif'>−</text>
+<line x1="358.0" y1="817.2" x2="321.1" y2="930.8" stroke="var(--bloop)" stroke-width="2" marker-end="url(#ah-B)"/>
+<circle cx="353.8" cy="878.6" r="9.5" fill="var(--surface)" stroke="var(--bloop)" stroke-width="1.2"/><text x="353.8" y="883.2" font-size="13" font-weight="700" fill="var(--bloop)" text-anchor="middle" font-family='system-ui, -apple-system, "Segoe UI", "Microsoft YaHei", sans-serif'>+</text>
+<line x1="247.6" y1="947.8" x2="228.4" y2="947.8" stroke="var(--bloop)" stroke-width="2" marker-end="url(#ah-B)"/>
+<circle cx="238.0" cy="962.8" r="9.5" fill="var(--surface)" stroke="var(--bloop)" stroke-width="1.2"/><text x="238.0" y="967.4" font-size="13" font-weight="700" fill="var(--bloop)" text-anchor="middle" font-family='system-ui, -apple-system, "Segoe UI", "Microsoft YaHei", sans-serif'>+</text>
+<line x1="154.9" y1="930.8" x2="118.0" y2="817.2" stroke="var(--bloop)" stroke-width="2" marker-end="url(#ah-B)"/>
+<circle cx="122.2" cy="878.6" r="9.5" fill="var(--surface)" stroke="var(--bloop)" stroke-width="1.2"/><text x="122.2" y="883.2" font-size="13" font-weight="700" fill="var(--bloop)" text-anchor="middle" font-family='system-ui, -apple-system, "Segoe UI", "Microsoft YaHei", sans-serif'>+</text>
+<line x1="135.9" y1="783.2" x2="214.6" y2="726.0" stroke="var(--bloop)" stroke-width="2" marker-end="url(#ah-B)"/>
+<circle cx="166.4" cy="742.5" r="9.5" fill="var(--surface)" stroke="var(--bloop)" stroke-width="1.2"/><text x="166.4" y="747.1" font-size="13" font-weight="700" fill="var(--bloop)" text-anchor="middle" font-family='system-ui, -apple-system, "Segoe UI", "Microsoft YaHei", sans-serif'>+</text>
+<rect x="170.0" y="692.0" width="136" height="34" rx="8" fill="var(--surface)" stroke="var(--bloop)" stroke-width="1.6"/>
+<text x="238.0" y="714.0" font-size="13.5" font-weight="600" fill="var(--ink)" text-anchor="middle" font-family='system-ui, -apple-system, "Segoe UI", "Microsoft YaHei", sans-serif'>货币工资 W</text>
+<rect x="295.5" y="783.2" width="136" height="34" rx="8" fill="var(--surface)" stroke="var(--bloop)" stroke-width="1.6"/>
+<text x="363.5" y="805.2" font-size="13.5" font-weight="600" fill="var(--ink)" text-anchor="middle" font-family='system-ui, -apple-system, "Segoe UI", "Microsoft YaHei", sans-serif'>实际余额 M/W</text>
+<rect x="247.6" y="930.8" width="136" height="34" rx="8" fill="var(--surface)" stroke="var(--bloop)" stroke-width="1.6"/>
+<text x="315.6" y="952.8" font-size="13.5" font-weight="600" fill="var(--ink)" text-anchor="middle" font-family='system-ui, -apple-system, "Segoe UI", "Microsoft YaHei", sans-serif'>有效需求 D</text>
+<rect x="92.4" y="930.8" width="136" height="34" rx="8" fill="var(--page)" stroke="var(--bloop)" stroke-width="1.6"/>
+<line x1="97.4" y1="930.8" x2="97.4" y2="964.8" stroke="var(--bloop)" stroke-width="2.2"/>
+<text x="160.4" y="952.8" font-size="13.5" font-weight="600" fill="var(--ink)" text-anchor="middle" font-family='system-ui, -apple-system, "Segoe UI", "Microsoft YaHei", sans-serif'>就业量 N</text>
+<rect x="44.5" y="783.2" width="136" height="34" rx="8" fill="var(--surface)" stroke="var(--bloop)" stroke-width="1.6"/>
+<text x="112.5" y="805.2" font-size="13.5" font-weight="600" fill="var(--ink)" text-anchor="middle" font-family='system-ui, -apple-system, "Segoe UI", "Microsoft YaHei", sans-serif'>议价能力</text>
+<text x="238.0" y="839.0" font-size="30" font-weight="800" fill="var(--bloop)" text-anchor="middle" font-family='system-ui, -apple-system, "Segoe UI", "Microsoft YaHei", sans-serif'>B1</text>
+<text x="238.0" y="861.0" font-size="12.5" fill="var(--ink2)" text-anchor="middle" font-family='system-ui, -apple-system, "Segoe UI", "Microsoft YaHei", sans-serif'>负号 1 → B（平衡）</text>
+</g>
+<text x="44.0" y="634.0" font-size="15" font-weight="700" fill="var(--ink)" font-family='system-ui, -apple-system, "Segoe UI", "Microsoft YaHei", sans-serif'>B1 · 实际余额回路</text>
+<text x="44.0" y="652.0" font-size="12" fill="var(--muted)" font-family='system-ui, -apple-system, "Segoe UI", "Microsoft YaHei", sans-serif'>负号 1 → 平衡（弱，受抑）</text>
+<rect x="304.0" y="622.0" width="128" height="21" rx="10.5" fill="none" stroke="var(--muted)" stroke-width="1"/><text x="368.0" y="636.5" font-size="11.5" fill="var(--muted)" text-anchor="middle" font-family='system-ui, -apple-system, "Segoe UI", "Microsoft YaHei", sans-serif'>§II 渠道 (5)</text>
+<rect x="28" y="608" width="420" height="408" rx="12" fill="none" stroke="var(--hair)" stroke-width="1"/>
+<g opacity="0.55">
+<line x1="707.4" y1="720.0" x2="768.1" y2="755.0" stroke="var(--bloop)" stroke-width="2" stroke-dasharray="7 5" marker-end="url(#ah-B)"/>
+<circle cx="745.3" cy="724.5" r="9.5" fill="var(--surface)" stroke="var(--bloop)" stroke-width="1.2"/><text x="745.3" y="729.1" font-size="13" font-weight="700" fill="var(--bloop)" text-anchor="middle" font-family='system-ui, -apple-system, "Segoe UI", "Microsoft YaHei", sans-serif'>−</text>
+<line x1="797.5" y1="789.0" x2="797.5" y2="893.0" stroke="var(--bloop)" stroke-width="2" stroke-dasharray="7 5" marker-end="url(#ah-B)"/>
+<circle cx="812.5" cy="841.0" r="9.5" fill="var(--surface)" stroke="var(--bloop)" stroke-width="1.2"/><text x="812.5" y="845.6" font-size="13" font-weight="700" fill="var(--bloop)" text-anchor="middle" font-family='system-ui, -apple-system, "Segoe UI", "Microsoft YaHei", sans-serif'>−</text>
+<line x1="768.1" y1="927.0" x2="707.4" y2="962.0" stroke="var(--bloop)" stroke-width="2" stroke-dasharray="7 5" marker-end="url(#ah-B)"/>
+<circle cx="745.3" cy="957.5" r="9.5" fill="var(--surface)" stroke="var(--bloop)" stroke-width="1.2"/><text x="745.3" y="962.1" font-size="13" font-weight="700" fill="var(--bloop)" text-anchor="middle" font-family='system-ui, -apple-system, "Segoe UI", "Microsoft YaHei", sans-serif'>−</text>
+<line x1="648.6" y1="962.0" x2="587.9" y2="927.0" stroke="var(--bloop)" stroke-width="2" marker-end="url(#ah-B)"/>
+<circle cx="610.7" cy="957.5" r="9.5" fill="var(--surface)" stroke="var(--bloop)" stroke-width="1.2"/><text x="610.7" y="962.1" font-size="13" font-weight="700" fill="var(--bloop)" text-anchor="middle" font-family='system-ui, -apple-system, "Segoe UI", "Microsoft YaHei", sans-serif'>+</text>
+<line x1="558.5" y1="893.0" x2="558.5" y2="789.0" stroke="var(--bloop)" stroke-width="2" marker-end="url(#ah-B)"/>
+<circle cx="543.5" cy="841.0" r="9.5" fill="var(--surface)" stroke="var(--bloop)" stroke-width="1.2"/><text x="543.5" y="845.6" font-size="13" font-weight="700" fill="var(--bloop)" text-anchor="middle" font-family='system-ui, -apple-system, "Segoe UI", "Microsoft YaHei", sans-serif'>+</text>
+<line x1="587.9" y1="755.0" x2="648.6" y2="720.0" stroke="var(--bloop)" stroke-width="2" marker-end="url(#ah-B)"/>
+<circle cx="610.7" cy="724.5" r="9.5" fill="var(--surface)" stroke="var(--bloop)" stroke-width="1.2"/><text x="610.7" y="729.1" font-size="13" font-weight="700" fill="var(--bloop)" text-anchor="middle" font-family='system-ui, -apple-system, "Segoe UI", "Microsoft YaHei", sans-serif'>+</text>
+<rect x="610.0" y="686.0" width="136" height="34" rx="8" fill="var(--surface)" stroke="var(--bloop)" stroke-width="1.6"/>
+<text x="678.0" y="708.0" font-size="13.5" font-weight="600" fill="var(--ink)" text-anchor="middle" font-family='system-ui, -apple-system, "Segoe UI", "Microsoft YaHei", sans-serif'>货币工资 W</text>
+<rect x="729.5" y="755.0" width="136" height="34" rx="8" fill="var(--surface)" stroke="var(--bloop)" stroke-width="1.6"/>
+<text x="797.5" y="777.0" font-size="13.5" font-weight="600" fill="var(--ink)" text-anchor="middle" font-family='system-ui, -apple-system, "Segoe UI", "Microsoft YaHei", sans-serif'>实际余额 M/W</text>
+<rect x="729.5" y="893.0" width="136" height="34" rx="8" fill="var(--surface)" stroke="var(--bloop)" stroke-width="1.6"/>
+<text x="797.5" y="915.0" font-size="13.5" font-weight="600" fill="var(--ink)" text-anchor="middle" font-family='system-ui, -apple-system, "Segoe UI", "Microsoft YaHei", sans-serif'>利率 r</text>
+<rect x="610.0" y="962.0" width="136" height="34" rx="8" fill="var(--surface)" stroke="var(--bloop)" stroke-width="1.6"/>
+<text x="678.0" y="984.0" font-size="13.5" font-weight="600" fill="var(--ink)" text-anchor="middle" font-family='system-ui, -apple-system, "Segoe UI", "Microsoft YaHei", sans-serif'>投资 I</text>
+<rect x="490.5" y="893.0" width="136" height="34" rx="8" fill="var(--surface)" stroke="var(--bloop)" stroke-width="1.6"/>
+<text x="558.5" y="915.0" font-size="13.5" font-weight="600" fill="var(--ink)" text-anchor="middle" font-family='system-ui, -apple-system, "Segoe UI", "Microsoft YaHei", sans-serif'>有效需求 D</text>
+<rect x="490.5" y="755.0" width="136" height="34" rx="8" fill="var(--surface)" stroke="var(--bloop)" stroke-width="1.6"/>
+<text x="558.5" y="777.0" font-size="13.5" font-weight="600" fill="var(--ink)" text-anchor="middle" font-family='system-ui, -apple-system, "Segoe UI", "Microsoft YaHei", sans-serif'>议价能力</text>
+<text x="678.0" y="839.0" font-size="30" font-weight="800" fill="var(--bloop)" text-anchor="middle" font-family='system-ui, -apple-system, "Segoe UI", "Microsoft YaHei", sans-serif'>B2</text>
+<text x="678.0" y="861.0" font-size="12.5" fill="var(--ink2)" text-anchor="middle" font-family='system-ui, -apple-system, "Segoe UI", "Microsoft YaHei", sans-serif'>负号 3 → B（平衡）</text>
+</g>
+<text x="484.0" y="634.0" font-size="15" font-weight="700" fill="var(--ink)" font-family='system-ui, -apple-system, "Segoe UI", "Microsoft YaHei", sans-serif'>B2 · 利率回路</text>
+<text x="484.0" y="652.0" font-size="12" fill="var(--muted)" font-family='system-ui, -apple-system, "Segoe UI", "Microsoft YaHei", sans-serif'>负号 3 → 平衡（弱，三重受限）</text>
+<rect x="744.0" y="622.0" width="128" height="21" rx="10.5" fill="none" stroke="var(--muted)" stroke-width="1"/><text x="808.0" y="636.5" font-size="11.5" fill="var(--muted)" text-anchor="middle" font-family='system-ui, -apple-system, "Segoe UI", "Microsoft YaHei", sans-serif'>§II 渠道 (5)</text>
+<rect x="468" y="608" width="420" height="408" rx="12" fill="none" stroke="var(--hair)" stroke-width="1"/>
+<rect x="908" y="608" width="420" height="408" rx="12" fill="none" stroke="var(--hair)" stroke-width="1"/>
+<text x="924" y="634" font-size="15" font-weight="700" fill="var(--ink)" font-family='system-ui, -apple-system, "Segoe UI", "Microsoft YaHei", sans-serif'>⊘ 并发的果（不在回路里）</text>
+<text x="924" y="652" font-size="12" fill="var(--muted)" font-family='system-ui, -apple-system, "Segoe UI", "Microsoft YaHei", sans-serif'>实际工资是终点的名字，不是中间变量</text>
+<rect x="1018.0" y="686" width="200" height="38" rx="8" fill="var(--page)" stroke="var(--ring)" stroke-width="1.6"/><text x="1118.0" y="710" font-size="13.5" font-weight="600" fill="var(--ink)" text-anchor="middle" font-family='system-ui, -apple-system, "Segoe UI", "Microsoft YaHei", sans-serif'>就业量 N ↓</text>
+<path d="M 1118.0 726 C 1118.0 768, 1042 748, 1042 808" fill="none" stroke="var(--ring)" stroke-width="2" marker-end="url(#ah-n)"/>
+<rect x="950" y="808" width="184" height="46" rx="8" fill="var(--surface)" stroke="var(--ring)" stroke-width="1.6"/><text x="1042" y="829" font-size="13" font-weight="600" fill="var(--ink)" text-anchor="middle" font-family='system-ui, -apple-system, "Segoe UI", "Microsoft YaHei", sans-serif'>实际工资 = MPL ↑</text><text x="1042" y="845" font-size="11" fill="var(--muted)" text-anchor="middle" font-family='system-ui, -apple-system, "Segoe UI", "Microsoft YaHei", sans-serif'>递减收益</text>
+<path d="M 1118.0 726 C 1118.0 768, 1256 748, 1256 808" fill="none" stroke="var(--ring)" stroke-width="2" marker-end="url(#ah-n)"/>
+<rect x="1164" y="808" width="184" height="46" rx="8" fill="var(--surface)" stroke="var(--ring)" stroke-width="1.6"/><text x="1256" y="829" font-size="13" font-weight="600" fill="var(--ink)" text-anchor="middle" font-family='system-ui, -apple-system, "Segoe UI", "Microsoft YaHei", sans-serif'>MEC / 投资 ↓</text><text x="1256" y="845" font-size="11" fill="var(--muted)" text-anchor="middle" font-family='system-ui, -apple-system, "Segoe UI", "Microsoft YaHei", sans-serif'>经预期渠道</text>
+<text x="1118.0" y="870" font-size="22" fill="var(--muted)" text-anchor="middle" font-family='system-ui, -apple-system, "Segoe UI", "Microsoft YaHei", sans-serif'>⊘</text>
+<text x="1118.0" y="900" font-size="12" fill="var(--ink2)" text-anchor="middle" font-family='system-ui, -apple-system, "Segoe UI", "Microsoft YaHei", sans-serif'>两者之间没有箭头</text>
+<text x="1118.0" y="920" font-size="12" fill="var(--ink2)" text-anchor="middle" font-family='system-ui, -apple-system, "Segoe UI", "Microsoft YaHei", sans-serif'>是同一个原因的两个果，不是因果链</text>
+<text x="1118.0" y="956" font-size="12" fill="var(--muted)" text-anchor="middle" font-family='system-ui, -apple-system, "Segoe UI", "Microsoft YaHei", sans-serif'>→ 实际工资不在任何回路里</text>
+</svg>
+</div>
+<div class="card legend">
+  <span class="key"><span class="sw" style="border-color:var(--rloop)"></span>R 增强回路（红色）</span>
+  <span class="key"><span class="sw" style="border-color:var(--bloop)"></span>B 平衡回路（蓝色，弱／受抑）</span>
+  <span class="key"><span class="sw" style="border-color:var(--ink2)"></span>＋ 同向边</span>
+  <span class="key"><span class="sw" style="border-color:var(--ink2);border-top-style:dashed"></span>− 反向边</span>
+  <span class="key">▤ 存量（带左侧竖线）</span>
+  <span class="key">‖ 延迟</span>
+</div>
+<div class="card">
+<table>
+<thead><tr><th>回路</th><th>类型</th><th>负号数</th><th>环路</th><th>ch.19 锚点</th></tr></thead>
+<tbody>
+<tr><td>R1</td><td>增强</td><td>0</td><td>W → 消费 → D → N → 议价能力 → W</td><td>渠道 (1) 再分配压低消费倾向</td></tr>
+<tr><td>R2</td><td>增强</td><td>2</td><td>W → P → 实际债务 → D → N → 议价能力 → W</td><td>渠道 (7) 通缩与破产；§III(iii) 债务负担</td></tr>
+<tr><td>R3</td><td>增强</td><td>0</td><td>W → 长期预期 → 投资 → D → N → 议价能力 → W</td><td>渠道 (4) 预期工资跌 2% ≈ 利率升 2%</td></tr>
+<tr><td>B1</td><td>平衡（受抑）</td><td>1</td><td>W → 实际余额 → D → N → 议价能力 → W</td><td>渠道 (5)；若 M 随价格内生下降则不通</td></tr>
+<tr><td>B2</td><td>平衡（弱）</td><td>3</td><td>W → 实际余额 → r → 投资 → D → 议价能力 → W</td><td>渠道 (5)；长期利率不敏感＋过度宽松打击信心</td></tr>
+</tbody>
+</table>
+</div>
+<footer>诠释性演示：本图只刻画结构关系（无实测数据，非经验预测）。
+配色取自 dataviz 验证色槽（红 = 增强 / 蓝 = 平衡），六查通过；颜色跟随实体，同实体同色。
+文本锚：<code>原文/政治经济学/extracted/chapters/19_Changes_in_Money_Wages.txt</code>。</footer>
+</body>
+</html>
