@@ -31,7 +31,8 @@ GAP = 20
 HEADER_H = 150
 COLS = 3
 W = MARGIN * 2 + COLS * PANEL_W + (COLS - 1) * GAP
-H = MARGIN * 2 + HEADER_H + GAP + 3 * PANEL_H + 2 * GAP
+CARD_W_H = 224  # 跨栏宽卡高度
+H = MARGIN * 2 + HEADER_H + GAP + 3 * PANEL_H + 2 * GAP + GAP + CARD_W_H
 
 VARS = {**INK, "rloop": PALETTE["red"], "bloop": PALETTE["blue"]}
 
@@ -91,6 +92,16 @@ CARD_B = dict(
     foot="⇒ 欲望生产装置（一键下单／预付定金／秒杀倒计时／短视频）都在压缩单位欲望的时间成本；"
          "B4 则把刹车变成换挡器——B 驱动 R。")
 
+CARD_C = dict(
+    title="⊘ 自检三问（任何调节方案先过一遍）", sub="三问全过才算调节；任一条答不出＝许愿",
+    rows=[("Q1 它动的是哪条边？", "说不出具体的边（B1–B7 或 R1–R3 的某条出边）＝不是调节，是许愿。"),
+          ("Q2 设定点的漂移速度比这条 B 环快还是慢？", "快 ⇒ 目标被接管（第③类失效）——加力只会更糟。"
+                                                     "注意：Q2 不是「内／外」二值，而是漂移速度。"),
+          ("Q3 哪条反馈的周期比 R 短？", "若所有反馈周期都比 R 长 ⇒ 永远慢一步（第②类失效）："
+                                       "R 的周期被工业压到秒，B 的周期还是年。")],
+    foot="再过一道可承受性：三类动作都要付代价（撤出暴露＝信息劣势／固定配额＝灵活性／"
+         "绝对指标＝可能失去比较性承认的红利）。不可执行的方案在结构上等于没有调节。")
+
 TABLE_ROWS = [
     ("B1", "D→+A→+S→−D", "1", "饱和水平", "满足滞后", "② 延迟 ＋ ③ 目标被接管（饱和的定义被 R★ 搬走）", "已入引擎图"),
     ("B2", "A→+E→−可用资源→+A", "1", "资源非负", "短", "① 增益被信贷调低（三个工况三种外置）", "已入引擎图"),
@@ -107,31 +118,68 @@ MECH_ROWS = [
     ("③ 目标被接管", "刹车瞄的设定点由 R 环供给", "B1（饱和的定义被 R★ 搬走）", "调目标——伦理与制度的位置"),
 ]
 
+EFFECTIVE_ROWS = [
+    ("把设定点外生化：规则／誓约／固定配额", "B 环的目标位", "③", "目标从回路内搬到回路外，R 环搬不动它", "规则会被重新议价"),
+    ("固定预算／配额，不随收入上移", "R★（钉在绝对标准上）", "③", "刹车瞄的基线不再随 R 走", "要顶住生活水平膨胀"),
+    ("换比较集：退出那个行情／换圈层", "B7 区间 ＋ R★ 的输入", "①③", "一招同时动目标与增益", "承认来源变窄"),
+    ("把承认从比较改成非比较", "R1 的「满足→R★」这条边", "③ 根治", "唯一能拆棘轮关键边的做法", "个体办不到（要动承认结构）"),
+    ("拉长兑现时间：不接即时性装置", "R 的周期", "②", "调节胜负＝周期竞赛，谁短谁赢", "与便利直接冲突"),
+    ("让年尺度的后果变成天尺度（账本／体检／指标）", "B5／B6 的延迟", "②", "缩短延迟比提高增益省力得多", "要一套测量装置"),
+    ("撤出暴露：不看推荐流／不进直播间", "R3 的入口", "预防", "从带宽上关掉供给推力", "接受信息劣势"),
+    ("不装信贷工具：关掉花呗／分期", "B2 的增益", "①", "阻止增益被外生调低", "现金流不能断"),
+    ("制度层：冷却期／税收／广告法／限购", "外生调 B2 与 R3 的增益", "①②", "唯一与 R3 同量级的力量", "会被绕开（信贷／场外）"),
+]
 
-def card_panel(px, py, spec):
-    """判据卡：标题 + 若干（标签，正文）行 + 结论行。渲染时自检不越界。"""
+USELESS_ROWS = [
+    ("靠意志力压获取行为", "动的是流量 A，设定点未动 ⇒ 缺口 G 仍在、R★ 照旧上移", "只治①型（不一致）"),
+    ("多装刹车：再加几层约束", "B4 本身是发动机；且目标被接管时，装多少都白装", "什么都没治"),
+    ("等延迟生效：等身体报警／等后悔", "延迟本就是失效原因；等它生效，R★ 已上移多轮", "只治②的一小部分"),
+    ("更理性／更强的意志", "对②③无效；把③记在个体账上＝科目记错（V39）", "只治①型（不一致）"),
+]
+
+TEST_ROWS = [
+    ("自测例：靠意志力减肥（体型目标）", "Q1 动的是 R1 的「获取行为 A」（吃／动）——答得出", "过（比许愿强）"),
+    ("", "Q2 设定点谁给的：目标是体型／体重数字，来源＝镜像与比较"
+         "（V34 持续镜像操作；V28 每压一次平面、缝重开一次）⇒ 回路内给的，漂移速度 > 减重速度",
+     "✗ 不过 ⇒ 治标，必然反弹"),
+    ("", "Q3 哪条反馈比 R 短：体重以天计（不差）、健康以十年计，R 以分钟～小时计",
+     "② 不是主因 ⇒ 失败原因「不是」意志力或缺反馈，而是③"),
+    ("判决", "减肥失败不是因为不自律，是设定点被接管；而「用比较治比较」（打卡群／训练营）"
+             "会把设定点重新交回 R2", "处方：设定点换成绝对能力指标（引体向上 N 个／跑完 5 公里）"
+                                       "＋撤出暴露＋即时能力反馈"),
+]
+
+
+def card_panel(px, py, spec, width=None, height=None):
+    """判据卡：标题 + 若干（标签，正文）行 + 结论行。渲染时自检不越界。
+
+    width/height 可覆盖默认面板尺寸（宽卡用于跨栏的「自检三问」）。
+    """
+    w = width or PANEL_W
+    h = height or PANEL_H
+    g = {**GEO, "PANEL_W": w, "PANEL_H": h}
     s = []
-    s += panel_head(px, py, spec["title"], spec["sub"], None)
+    s += panel_head(px, py, spec["title"], spec["sub"], None, g)
     y = py + 56
     for lab, txt in spec["rows"]:
         s.append(f'<text x="{px + 16}" y="{y + 12}" font-size="12" font-weight="700" '
                  f'fill="var(--ink)" font-family=\'{FONT}\'>{lab}</text>')
         y += 19
-        for ln in wrap(txt, 11.5, PANEL_W - 32, max_lines=3):
+        for ln in wrap(txt, 11.5, w - 32, max_lines=3):
             s.append(f'<text x="{px + 16}" y="{y + 11}" font-size="11.5" fill="var(--ink2)" '
                      f'font-family=\'{FONT}\'>{ln}</text>')
             y += 15
         y += 7
     y += 4
-    s.append(f'<line x1="{px + 16}" y1="{y}" x2="{px + PANEL_W - 16}" y2="{y}" '
+    s.append(f'<line x1="{px + 16}" y1="{y}" x2="{px + w - 16}" y2="{y}" '
              f'stroke="var(--hair)" stroke-width="1"/>')
     y += 5
-    for ln in wrap(spec["foot"], 11.5, PANEL_W - 32, max_lines=3):
+    for ln in wrap(spec["foot"], 11.5, w - 32, max_lines=3):
         s.append(f'<text x="{px + 16}" y="{y + 11}" font-size="11.5" font-weight="600" '
                  f'fill="var(--ink)" font-family=\'{FONT}\'>{ln}</text>')
         y += 15
-    assert y <= py + PANEL_H - 10, "%s 卡片内容越界：y=%d > %d" % (spec["title"], y, py + PANEL_H - 10)
-    s += panel_frame(px, py)
+    assert y <= py + h - 10, "%s 卡片内容越界：y=%d > %d" % (spec["title"], y, py + h - 10)
+    s += panel_frame(px, py, g)
     return "\n".join(s)
 
 
@@ -149,6 +197,9 @@ def build():
         parts.append(loop_panel(cells[i][0], cells[i][1], spec, GEO))
     parts.append(card_panel(cells[7][0], cells[7][1], CARD_A))
     parts.append(card_panel(cells[8][0], cells[8][1], CARD_B))
+    # 跨栏宽卡：自检三问（放在整幅下方，跨满三列）
+    wy = y0 + 3 * (PANEL_H + GAP)
+    parts.append(card_panel(MARGIN, wy, CARD_C, width=W - 2 * MARGIN, height=CARD_W_H))
     parts.append("</svg>")
 
     legend = legend_html([
@@ -164,7 +215,11 @@ def build():
         svg="\n".join(parts), vars_map=VARS, extra_css=CLD_CSS, legend=legend,
         table_html=(mk_table(["环", "链路（→ 上的符号＝出边极性）", "负号", "目标（设定点）",
                               "延迟", "失效机制", "本地锚"], TABLE_ROWS)
-                    + mk_table(["机制", "长什么样", "本例", "对策位置"], MECH_ROWS)),
+                    + mk_table(["机制", "长什么样", "本例", "对策位置"], MECH_ROWS)
+                    + mk_table(["有效方式", "动的是哪条边／环", "治", "为什么有效", "代价与边界"],
+                               EFFECTIVE_ROWS)
+                    + mk_table(["无效做法", "为什么无效", "它其实在治什么"], USELESS_ROWS)
+                    + mk_table(["自测例：体型（靠意志力减肥）", "三问结果", "判决"], TEST_ROWS)),
         footer="来源分层：B1／B2 ＝ <b>A 本地锚</b>（已入 <code>图_欲望的生产_因果回路.html</code>）；"
                "B3–B7 的<b>结构位置＝B 推论</b>；其中 <b>B3 的注意力／带宽锚、B6 的身体锚为对照锚（待补）</b>"
                "（本地库无此类材料，未逐字对拍）。<br>"
