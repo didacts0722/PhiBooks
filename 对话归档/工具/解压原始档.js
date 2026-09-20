@@ -20,7 +20,7 @@ const dec = createZstdDecompress();
 
 function fail(msg) {
   console.error("[解压] 失败:", msg);
-  console.error("[解压] 提示：会话运行中最后帧不完整——请先运行 python archive_unconscious.py 归档，或等会话结束后再解压");
+  console.error("[解压] 提示：会话运行中最后帧不完整——请先运行 python 工具/归档/archive_unconscious.py 归档，或等会话结束后再解压");
   try { fs.unlinkSync(dst); } catch (e) {}  // 清理不完整输出
   process.exit(1);
 }

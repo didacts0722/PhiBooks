@@ -2,12 +2,14 @@
 """
 独立功能：解压-读取无意识层（对话原始记录 zstd → 明文 JSONL）
 
-用法：
-  python decompress_unconscious.py            解压 对话归档/原始/session.jsonl.zstd → session.jsonl
-  python decompress_unconscious.py --read     解压并打印对话概览（轮次/角色统计）
+用法（脚本位于 工具/归档/，路径一律由 __file__ 锚定）：
+  python 工具/归档/decompress_unconscious.py            解压 对话归档/原始/session.jsonl.zstd → session.jsonl
+  python 工具/归档/decompress_unconscious.py --read     解压并打印对话概览（轮次/角色统计）
 
 依赖：node:zlib 内置 zstd（Node 22+）——无需额外安装
-注意：会话运行中最后帧不完整会失败——先归档最终版（python archive_unconscious.py）或等会话结束。
+注意：会话运行中最后帧不完整会失败——先归档最终版
+      （python 工具/归档/archive_unconscious.py）或等会话结束。
+      解压产物 对话归档/原始/session.jsonl 明文体积大，**用完请删**（该目录是入库的）。
 """
 import json
 import subprocess
@@ -16,7 +18,7 @@ from pathlib import Path
 
 sys.stdout.reconfigure(encoding="utf-8", errors="replace")
 
-ROOT = Path(__file__).resolve().parent
+ROOT = Path(__file__).resolve().parent.parent.parent   # 工具/归档/ → 仓库根
 ZSTD = ROOT / "对话归档" / "原始" / "session.jsonl.zstd"
 JSONL = ROOT / "对话归档" / "原始" / "session.jsonl"
 TOOL = ROOT / "对话归档" / "工具" / "解压原始档.js"
@@ -33,7 +35,7 @@ def decompress() -> bool:
 def overview():
     """对话概览：轮次/角色统计/最近主题"""
     if not JSONL.exists():
-        print("明文档不存在——先解压（python decompress_unconscious.py）")
+        print("明文档不存在——先解压（python 工具/归档/decompress_unconscious.py）")
         return
     lines = [json.loads(l) for l in JSONL.read_text(encoding="utf-8").splitlines() if l.strip()]
     roles = {}
@@ -69,5 +71,6 @@ if __name__ == "__main__":
     else:
         ok = decompress()
         if not ok:
-            print("[解压] 提示：会话运行中——先归档最终版（python archive_unconscious.py），或等会话结束")
+            print("[解压] 提示：会话运行中——先归档最终版"
+                  "（python 工具/归档/archive_unconscious.py），或等会话结束")
         sys.exit(0 if ok else 1)

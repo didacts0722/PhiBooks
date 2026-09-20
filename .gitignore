@@ -15,3 +15,7 @@ desktop.ini
 # ── 临时工作区（scratch）：不入库，磁盘保留 ──
 # 见 docs/infra-audit.md：校验能力已收进 工具/校验/，_tmp/ 只作临时工作区
 _tmp/
+
+# ── 对话归档·全部会话批量包：仅本地，不入库（体量过大）──
+# 单会话档 对话归档/原始/session.jsonl.zstd 仍入库；批量包见 工具/归档/archive_unconscious.py --all
+对话归档/原始/全部会话/
