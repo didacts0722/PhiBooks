@@ -69,10 +69,20 @@ def main() -> int:
         if not (ROOT / script).exists():
             rep.add(name, SKIP, "脚本不存在")
             continue
-        rc, text = run([script], "chk_%s.log" % script.replace(".py", ""))
+        log = "chk_%s.log" % script.replace(".py", "")
+        rc, text = run([script], log)
         status, note = judge(text) if judge else judge_marker(text, ok_m, fail_m)
-        if status == SKIP and rc not in (0, 1):
-            note = "退出码 %d：%s" % (rc, note)
+        if status == SKIP:
+            # 区分「源缺失」与「校验器自己崩了」——这一步不能省：
+            #   rc == 0 且无标记行 ⇒ 源缺失/自判跳过（契约发现 F2 的情形），记 SKIP
+            #   rc != 0 且无 FAIL 标记 ⇒ 脚本异常退出 ⇒ **必须记 FAIL**
+            #   （否则坏掉的源会静默通过：曾经 `13 PASS ｜ 1 SKIP` 退出码 0，
+            #     而 viewpoints/base.json 当时已被 ASCII 双引号截断）
+            if rc == 0:
+                note = "无标记行（源缺失？）"
+            else:
+                status = FAIL
+                note = "校验器异常退出 rc=%d 且无标记行 —— 看 _tmp/%s" % (rc, log)
         rep.add(name, status, note)
     return rep.summary()
 

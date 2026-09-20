@@ -211,6 +211,17 @@ notes + extracted（只读）                 入：只读
 
 `_tmp/verify_eval.py` 首版按 x 区间归属阶段框，把图的**标题**（同一 x 起点）算进框 1，误报"文本越框"。教训同前：**校验脚本报错先怀疑校验器**；本轮固定做法＝归属判定必须同时用 x 与 y 区间。
 
+### 9. 校验中台自身的两个洞（2026-09-06 晚，都已修）
+
+**洞 1：`全跑.py` 把"崩溃"记成了 SKIP ⇒ 坏源静默通过。**
+- 现场：写 V45 时在 `viewpoints/base.json` 的正文里用了 **ASCII 双引号**，把 JSON 字符串截断；`validate_viewpoints.py` 立刻崩（rc=1）。
+- 旧逻辑：`judge_marker` 找不到标记行 ⇒ SKIP；`if status == SKIP and rc not in (0, 1)` 只处理 0/1 之外的退出码 ⇒ **rc=1 的崩溃被当 SKIP**；`summary()` 只在有 FAIL 时返回 1 ⇒ **汇总 `13 PASS ｜ 1 SKIP ｜ FAIL 0`，退出码 0**。即：**中台自己坏了却报绿。**
+- 修法（区分两种"没有标记行"）：`rc == 0` 且无标记行 ⇒ SKIP（源缺失，对应发现 F2）；**`rc != 0` 且无 FAIL 标记 ⇒ FAIL**（校验器异常退出），note 指向 `_tmp/chk_*.log`。
+- **验证（不是断言）**：故意把 `base.json` 截断为 30000 字符 → 全跑报 `FAIL 观点库校验 校验器异常退出 rc=1`、退出码 **1**；从 `_tmp/base_backup.json` 恢复 → `14/14 PASS`、退出码 0。
+
+**洞 2（教训，写成规则）：观点库正文内不得出现 ASCII 双引号。**
+JSON 字符串用 `"` 包裹 ⇒ 正文里再出现 `"` 会截断。**一律用 `「」`／`（）`**。这条与"edit 的 old_string 必须原样出现在 new_string 里"并列为本会话两条自伤规则。
+
 ## 八、审计 B/C 默认策略标注（按 skill 要求写入 README）
 
 - **UI 标准（C7）**：自包含单文件 HTML＋内联 SVG＋dataviz 验证色槽＋深浅双模式 ——**默认策略**
