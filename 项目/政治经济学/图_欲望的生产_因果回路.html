@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>欲望的生产 · 因果回路图</title>
+<style>
+:root{
+  --page:#f9f9f7;
+  --surface:#fcfcfb;
+  --ink:#0b0b0b;
+  --ink2:#52514e;
+  --muted:#898781;
+  --hair:#e1e0d9;
+  --ring:#c3c2b7;
+  --rloop:#e34948;
+  --bloop:#2a78d6;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --page:#0d0d0d;
+    --surface:#1a1a19;
+    --ink:#ffffff;
+    --ink2:#c3c2b7;
+    --muted:#898781;
+    --hair:#2c2c2a;
+    --ring:#383835;
+    --rloop:#e66767;
+    --bloop:#3987e5;
+  }
+}
+:root[data-theme="dark"]{
+  --page:#0d0d0d;
+  --surface:#1a1a19;
+  --ink:#ffffff;
+  --ink2:#c3c2b7;
+  --muted:#898781;
+  --hair:#2c2c2a;
+  --ring:#383835;
+  --rloop:#e66767;
+  --bloop:#3987e5;
+}
+*{box-sizing:border-box}
+body{margin:0;padding:24px;background:var(--page);color:var(--ink);
+  font-family:system-ui, -apple-system, "Segoe UI", "Microsoft YaHei", sans-serif;font-size:14px;line-height:1.6}
+h1{font-size:20px;margin:0 0 6px}
+.sub{color:var(--ink2);font-size:13px;margin:0 0 18px}
+.card{background:var(--surface);border:1px solid var(--hair);border-radius:12px;
+  padding:16px;margin:18px 0;overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:12.5px}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--hair);vertical-align:top}
+th{color:var(--muted);font-weight:600}
+footer{color:var(--muted);font-size:12px;margin-top:18px}
+code{font-size:12px}
+.legend{display:flex;flex-wrap:wrap;gap:18px;align-items:center;font-size:12.5px;color:var(--ink2)}
+.key{display:inline-flex;align-items:center;gap:7px}
+.sw{width:22px;height:0;border-top-width:3px;border-top-style:solid;display:inline-block}
+td:first-child{font-weight:700;white-space:nowrap}
+</style>
+</head>
+<body>
+<h1>欲望不是给定，是被生产的 · 因果回路图</h1>
+<p class="sub">欲望不是外生常数，是回路的输出：三个<b>增强</b>回路（红）与两个<b>弱</b>平衡回路（蓝）。<br>负号数偶数为 R、奇数为 B；实线 = +，虚线 = −；▤ 是存量。<br>支配性判据：R★ 是存量且棘轮不回退（B1 的刹车带延迟），B2 只在流动性约束处咬合。</p>
+<div class="card">
+<svg viewBox="0 0 1356 1062" width="100%" role="img" aria-label="欲望的生产因果回路图：三个增强回路与两个弱平衡回路" xmlns="http://www.w3.org/2000/svg" font-family='system-ui, -apple-system, "Segoe UI", "Microsoft YaHei", sans-serif'>
+<defs>
+<marker id="ah-R" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+  <path d="M 0 0 L 10 5 L 0 10 z" fill="var(--rloop)"/></marker>
+<marker id="ah-B" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+  <path d="M 0 0 L 10 5 L 0 10 z" fill="var(--bloop)"/></marker>
+<marker id="ah-n" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+  <path d="M 0 0 L 10 5 L 0 10 z" fill="var(--ring)"/></marker>
+</defs>
+<rect x="0" y="0" width="1356" height="1062" fill="var(--page)"/>
+<rect x="28" y="28" width="1300" height="150" rx="12" fill="var(--surface)" stroke="var(--hair)" stroke-width="1"/>
+<text x="46" y="54" font-size="15" font-weight="700" fill="var(--ink)" font-family='system-ui, -apple-system, "Segoe UI", "Microsoft YaHei", sans-serif'>欲望不是给定，是被生产的 —— 三个入口都通向同一个棘轮</text>
+<rect x="46.0" y="66" width="632.0" height="96" rx="8" fill="none" stroke="var(--hair)" stroke-width="1"/>
+<text x="58.0" y="86" font-size="12.5" font-weight="700" fill="var(--ink2)" font-family='system-ui, -apple-system, "Segoe UI", "Microsoft YaHei", sans-serif'>① 常识／古典的立足点</text>
+<text x="58.0" y="106" font-size="11.5" font-weight="400" fill="var(--ink2)" font-family='system-ui, -apple-system, "Segoe UI", "Microsoft YaHei", sans-serif'>欲望 = 外生给定的心理常数 ⇒ 需求可当参数代入</text>
+<text x="58.0" y="121" font-size="11.5" font-weight="400" fill="var(--ink2)" font-family='system-ui, -apple-system, "Segoe UI", "Microsoft YaHei", sans-serif'>《通论》也把消费倾向列为三个心理因素之一</text>
+<text x="58.0" y="136" font-size="11.5" font-weight="400" fill="var(--ink2)" font-family='system-ui, -apple-system, "Segoe UI", "Microsoft YaHei", sans-serif'>于是「欲望正在被生产」这件事在模型里消失</text>
+<text x="58.0" y="151" font-size="11.5" font-weight="700" fill="var(--ink2)" font-family='system-ui, -apple-system, "Segoe UI", "Microsoft YaHei", sans-serif'>V39 判据：这是把 B 类（行为）冒充 A 类（记账）</text>
+<rect x="690.0" y="66" width="632.0" height="96" rx="8" fill="none" stroke="var(--hair)" stroke-width="1"/>
+<text x="702.0" y="86" font-size="12.5" font-weight="700" fill="var(--ink2)" font-family='system-ui, -apple-system, "Segoe UI", "Microsoft YaHei", sans-serif'>② 本图的立足点（欲望 = 回路的输出）</text>
+<text x="702.0" y="106" font-size="11.5" font-weight="400" fill="var(--ink2)" font-family='system-ui, -apple-system, "Segoe UI", "Microsoft YaHei", sans-serif'>R1 抬高基线：满足不留下，只上移参照点</text>
+<text x="702.0" y="121" font-size="11.5" font-weight="400" fill="var(--ink2)" font-family='system-ui, -apple-system, "Segoe UI", "Microsoft YaHei", sans-serif'>R2 由他者供给：欲望=大他者的欲望</text>
+<text x="702.0" y="136" font-size="11.5" font-weight="400" fill="var(--ink2)" font-family='system-ui, -apple-system, "Segoe UI", "Microsoft YaHei", sans-serif'>R3 由供给方制造：营销／新品／消费信贷</text>
+<text x="702.0" y="151" font-size="11.5" font-weight="700" fill="var(--ink2)" font-family='system-ui, -apple-system, "Segoe UI", "Microsoft YaHei", sans-serif'>⇒ 三个入口都不由个体掌握，故不可外生</text>
+<g opacity="1.0">
+<line x1="261.4" y1="316.0" x2="340.1" y2="373.2" stroke="var(--rloop)" stroke-width="2" marker-end="url(#ah-R)"/>
+<circle cx="309.6" cy="332.5" r="9.5" fill="var(--surface)" stroke="var(--rloop)" stroke-width="1.2"/><text x="309.6" y="337.1" font-size="13" font-weight="700" fill="var(--rloop)" text-anchor="middle" font-family='system-ui, -apple-system, "Segoe UI", "Microsoft YaHei", sans-serif'>+</text>
+<line x1="358.0" y1="407.2" x2="321.1" y2="520.8" stroke="var(--rloop)" stroke-width="2" marker-end="url(#ah-R)"/>
+<circle cx="353.8" cy="468.6" r="9.5" fill="var(--surface)" stroke="var(--rloop)" stroke-width="1.2"/><text x="353.8" y="473.2" font-size="13" font-weight="700" fill="var(--rloop)" text-anchor="middle" font-family='system-ui, -apple-system, "Segoe UI", "Microsoft YaHei", sans-serif'>+</text>
+<line x1="247.6" y1="537.8" x2="228.4" y2="537.8" stroke="var(--rloop)" stroke-width="2" marker-end="url(#ah-R)"/>
+<circle cx="238.0" cy="552.8" r="9.5" fill="var(--surface)" stroke="var(--rloop)" stroke-width="1.2"/><text x="238.0" y="557.4" font-size="13" font-weight="700" fill="var(--rloop)" text-anchor="middle" font-family='system-ui, -apple-system, "Segoe UI", "Microsoft YaHei", sans-serif'>+</text>
+<line x1="154.9" y1="520.8" x2="118.0" y2="407.2" stroke="var(--rloop)" stroke-width="2" marker-end="url(#ah-R)"/>
+<circle cx="122.2" cy="468.6" r="9.5" fill="var(--surface)" stroke="var(--rloop)" stroke-width="1.2"/><text x="122.2" y="473.2" font-size="13" font-weight="700" fill="var(--rloop)" text-anchor="middle" font-family='system-ui, -apple-system, "Segoe UI", "Microsoft YaHei", sans-serif'>+</text>
+<line x1="135.9" y1="373.2" x2="214.6" y2="316.0" stroke="var(--rloop)" stroke-width="2" marker-end="url(#ah-R)"/>
+<circle cx="166.4" cy="332.5" r="9.5" fill="var(--surface)" stroke="var(--rloop)" stroke-width="1.2"/><text x="166.4" y="337.1" font-size="13" font-weight="700" fill="var(--rloop)" text-anchor="middle" font-family='system-ui, -apple-system, "Segoe UI", "Microsoft YaHei", sans-serif'>+</text>
+<rect x="170.0" y="282.0" width="136" height="34" rx="8" fill="var(--surface)" stroke="var(--rloop)" stroke-width="1.6"/>
+<text x="238.0" y="304.0" font-size="13.5" font-weight="600" fill="var(--ink)" text-anchor="middle" font-family='system-ui, -apple-system, "Segoe UI", "Microsoft YaHei", sans-serif'>欲望 D</text>
+<rect x="295.5" y="373.2" width="136" height="34" rx="8" fill="var(--surface)" stroke="var(--rloop)" stroke-width="1.6"/>
+<text x="363.5" y="395.2" font-size="13.5" font-weight="600" fill="var(--ink)" text-anchor="middle" font-family='system-ui, -apple-system, "Segoe UI", "Microsoft YaHei", sans-serif'>获取行为 A</text>
+<rect x="247.6" y="520.8" width="136" height="34" rx="8" fill="var(--surface)" stroke="var(--rloop)" stroke-width="1.6"/>
+<text x="315.6" y="542.8" font-size="13.5" font-weight="600" fill="var(--ink)" text-anchor="middle" font-family='system-ui, -apple-system, "Segoe UI", "Microsoft YaHei", sans-serif'>满足 S</text>
+<rect x="92.4" y="520.8" width="136" height="34" rx="8" fill="var(--page)" stroke="var(--rloop)" stroke-width="1.6"/>
+<line x1="97.4" y1="520.8" x2="97.4" y2="554.8" stroke="var(--rloop)" stroke-width="2.2"/>
+<text x="160.4" y="542.8" font-size="13.5" font-weight="600" fill="var(--ink)" text-anchor="middle" font-family='system-ui, -apple-system, "Segoe UI", "Microsoft YaHei", sans-serif'>参照点 R★</text>
+<rect x="44.5" y="373.2" width="136" height="34" rx="8" fill="var(--surface)" stroke="var(--rloop)" stroke-width="1.6"/>
+<text x="112.5" y="395.2" font-size="13.5" font-weight="600" fill="var(--ink)" text-anchor="middle" font-family='system-ui, -apple-system, "Segoe UI", "Microsoft YaHei", sans-serif'>匮乏感 G</text>
+<text x="238.0" y="429.0" font-size="30" font-weight="800" fill="var(--rloop)" text-anchor="middle" font-family='system-ui, -apple-system, "Segoe UI", "Microsoft YaHei", sans-serif'>R1</text>
+<text x="238.0" y="451.0" font-size="12.5" fill="var(--ink2)" text-anchor="middle" font-family='system-ui, -apple-system, "Segoe UI", "Microsoft YaHei", sans-serif'>负号 0 → R（增强）</text>
+</g>
+<text x="44.0" y="224.0" font-size="15" font-weight="700" fill="var(--ink)" font-family='system-ui, -apple-system, "Segoe UI", "Microsoft YaHei", sans-serif'>R1 · 参照点棘轮环（满足侧）</text>
+<text x="44.0" y="242.0" font-size="12" fill="var(--muted)" font-family='system-ui, -apple-system, "Segoe UI", "Microsoft YaHei", sans-serif'>满足即空虚：S 不留存，只把基线顶上去</text>
+<rect x="340.0" y="212.0" width="92" height="21" rx="10.5" fill="none" stroke="var(--muted)" stroke-width="1"/><text x="386.0" y="226.5" font-size="11.5" fill="var(--muted)" text-anchor="middle" font-family='system-ui, -apple-system, "Segoe UI", "Microsoft YaHei", sans-serif'>V28 个体层</text>
+<rect x="28" y="198" width="420" height="408" rx="12" fill="none" stroke="var(--hair)" stroke-width="1"/>
+<g opacity="1.0">
+<line x1="701.4" y1="316.0" x2="780.1" y2="373.2" stroke="var(--rloop)" stroke-width="2" marker-end="url(#ah-R)"/>
+<circle cx="749.6" cy="332.5" r="9.5" fill="var(--surface)" stroke="var(--rloop)" stroke-width="1.2"/><text x="749.6" y="337.1" font-size="13" font-weight="700" fill="var(--rloop)" text-anchor="middle" font-family='system-ui, -apple-system, "Segoe UI", "Microsoft YaHei", sans-serif'>+</text>
+<line x1="798.0" y1="407.2" x2="761.1" y2="520.8" stroke="var(--rloop)" stroke-width="2" marker-end="url(#ah-R)"/>
+<circle cx="793.8" cy="468.6" r="9.5" fill="var(--surface)" stroke="var(--rloop)" stroke-width="1.2"/><text x="793.8" y="473.2" font-size="13" font-weight="700" fill="var(--rloop)" text-anchor="middle" font-family='system-ui, -apple-system, "Segoe UI", "Microsoft YaHei", sans-serif'>+</text>
+<line x1="687.6" y1="537.8" x2="668.4" y2="537.8" stroke="var(--rloop)" stroke-width="2" marker-end="url(#ah-R)"/>
+<circle cx="678.0" cy="552.8" r="9.5" fill="var(--surface)" stroke="var(--rloop)" stroke-width="1.2"/><text x="678.0" y="557.4" font-size="13" font-weight="700" fill="var(--rloop)" text-anchor="middle" font-family='system-ui, -apple-system, "Segoe UI", "Microsoft YaHei", sans-serif'>+</text>
+<line x1="594.9" y1="520.8" x2="558.0" y2="407.2" stroke="var(--rloop)" stroke-width="2" marker-end="url(#ah-R)"/>
+<circle cx="562.2" cy="468.6" r="9.5" fill="var(--surface)" stroke="var(--rloop)" stroke-width="1.2"/><text x="562.2" y="473.2" font-size="13" font-weight="700" fill="var(--rloop)" text-anchor="middle" font-family='system-ui, -apple-system, "Segoe UI", "Microsoft YaHei", sans-serif'>+</text>
+<line x1="575.9" y1="373.2" x2="654.6" y2="316.0" stroke="var(--rloop)" stroke-width="2" marker-end="url(#ah-R)"/>
+<circle cx="606.4" cy="332.5" r="9.5" fill="var(--surface)" stroke="var(--rloop)" stroke-width="1.2"/><text x="606.4" y="337.1" font-size="13" font-weight="700" fill="var(--rloop)" text-anchor="middle" font-family='system-ui, -apple-system, "Segoe UI", "Microsoft YaHei", sans-serif'>+</text>
+<rect x="610.0" y="282.0" width="136" height="34" rx="8" fill="var(--surface)" stroke="var(--rloop)" stroke-width="1.6"/>
+<text x="678.0" y="304.0" font-size="13.5" font-weight="600" fill="var(--ink)" text-anchor="middle" font-family='system-ui, -apple-system, "Segoe UI", "Microsoft YaHei", sans-serif'>欲望 D</text>
+<rect x="735.5" y="373.2" width="136" height="34" rx="8" fill="var(--surface)" stroke="var(--rloop)" stroke-width="1.6"/>
+<text x="803.5" y="395.2" font-size="13.5" font-weight="600" fill="var(--ink)" text-anchor="middle" font-family='system-ui, -apple-system, "Segoe UI", "Microsoft YaHei", sans-serif'>展示 V</text>
+<rect x="687.6" y="520.8" width="136" height="34" rx="8" fill="var(--surface)" stroke="var(--rloop)" stroke-width="1.6"/>
+<text x="755.6" y="542.8" font-size="13.5" font-weight="600" fill="var(--ink)" text-anchor="middle" font-family='system-ui, -apple-system, "Segoe UI", "Microsoft YaHei", sans-serif'>他人欲望 O</text>
+<rect x="532.4" y="520.8" width="136" height="34" rx="8" fill="var(--page)" stroke="var(--rloop)" stroke-width="1.6"/>
+<line x1="537.4" y1="520.8" x2="537.4" y2="554.8" stroke="var(--rloop)" stroke-width="2.2"/>
+<text x="600.4" y="542.8" font-size="13.5" font-weight="600" fill="var(--ink)" text-anchor="middle" font-family='system-ui, -apple-system, "Segoe UI", "Microsoft YaHei", sans-serif'>参照点 R★</text>
+<rect x="484.5" y="373.2" width="136" height="34" rx="8" fill="var(--surface)" stroke="var(--rloop)" stroke-width="1.6"/>
+<text x="552.5" y="395.2" font-size="13.5" font-weight="600" fill="var(--ink)" text-anchor="middle" font-family='system-ui, -apple-system, "Segoe UI", "Microsoft YaHei", sans-serif'>匮乏感 G</text>
+<text x="678.0" y="429.0" font-size="30" font-weight="800" fill="var(--rloop)" text-anchor="middle" font-family='system-ui, -apple-system, "Segoe UI", "Microsoft YaHei", sans-serif'>R2</text>
+<text x="678.0" y="451.0" font-size="12.5" fill="var(--ink2)" text-anchor="middle" font-family='system-ui, -apple-system, "Segoe UI", "Microsoft YaHei", sans-serif'>负号 0 → R（增强）</text>
+</g>
+<text x="484.0" y="224.0" font-size="15" font-weight="700" fill="var(--ink)" font-family='system-ui, -apple-system, "Segoe UI", "Microsoft YaHei", sans-serif'>R2 · 承认／模仿环（他者侧）</text>
+<text x="484.0" y="242.0" font-size="12" fill="var(--muted)" font-family='system-ui, -apple-system, "Segoe UI", "Microsoft YaHei", sans-serif'>欲望=大他者的欲望：展示改基线，再回到自身</text>
+<rect x="756.0" y="212.0" width="116" height="21" rx="10.5" fill="none" stroke="var(--muted)" stroke-width="1"/><text x="814.0" y="226.5" font-size="11.5" fill="var(--muted)" text-anchor="middle" font-family='system-ui, -apple-system, "Segoe UI", "Microsoft YaHei", sans-serif'>V23 承认制度化</text>
+<rect x="468" y="198" width="420" height="408" rx="12" fill="none" stroke="var(--hair)" stroke-width="1"/>
+<g opacity="1.0">
+<line x1="1141.4" y1="316.0" x2="1220.1" y2="373.2" stroke="var(--rloop)" stroke-width="2" marker-end="url(#ah-R)"/>
+<circle cx="1189.6" cy="332.5" r="9.5" fill="var(--surface)" stroke="var(--rloop)" stroke-width="1.2"/><text x="1189.6" y="337.1" font-size="13" font-weight="700" fill="var(--rloop)" text-anchor="middle" font-family='system-ui, -apple-system, "Segoe UI", "Microsoft YaHei", sans-serif'>+</text>
+<line x1="1192.6" y1="348.2" x2="1201.5" y2="354.7" stroke="var(--ink2)" stroke-width="2.4" stroke-linecap="round"/>
+<line x1="1187.9" y1="354.7" x2="1196.8" y2="361.2" stroke="var(--ink2)" stroke-width="2.4" stroke-linecap="round"/>
+<text x="1216.2" y="339.5" font-size="11" fill="var(--ink2)" text-anchor="middle" font-family='system-ui, -apple-system, "Segoe UI", "Microsoft YaHei", sans-serif'>延迟</text>
+<line x1="1238.0" y1="407.2" x2="1201.1" y2="520.8" stroke="var(--rloop)" stroke-width="2" marker-end="url(#ah-R)"/>
+<circle cx="1233.8" cy="468.6" r="9.5" fill="var(--surface)" stroke="var(--rloop)" stroke-width="1.2"/><text x="1233.8" y="473.2" font-size="13" font-weight="700" fill="var(--rloop)" text-anchor="middle" font-family='system-ui, -apple-system, "Segoe UI", "Microsoft YaHei", sans-serif'>+</text>
+<line x1="1127.6" y1="537.8" x2="1108.4" y2="537.8" stroke="var(--rloop)" stroke-width="2" marker-end="url(#ah-R)"/>
+<circle cx="1118.0" cy="552.8" r="9.5" fill="var(--surface)" stroke="var(--rloop)" stroke-width="1.2"/><text x="1118.0" y="557.4" font-size="13" font-weight="700" fill="var(--rloop)" text-anchor="middle" font-family='system-ui, -apple-system, "Segoe UI", "Microsoft YaHei", sans-serif'>+</text>
+<line x1="1034.9" y1="520.8" x2="998.0" y2="407.2" stroke="var(--rloop)" stroke-width="2" marker-end="url(#ah-R)"/>
+<circle cx="1002.2" cy="468.6" r="9.5" fill="var(--surface)" stroke="var(--rloop)" stroke-width="1.2"/><text x="1002.2" y="473.2" font-size="13" font-weight="700" fill="var(--rloop)" text-anchor="middle" font-family='system-ui, -apple-system, "Segoe UI", "Microsoft YaHei", sans-serif'>+</text>
+<line x1="1015.9" y1="373.2" x2="1094.6" y2="316.0" stroke="var(--rloop)" stroke-width="2" marker-end="url(#ah-R)"/>
+<circle cx="1046.4" cy="332.5" r="9.5" fill="var(--surface)" stroke="var(--rloop)" stroke-width="1.2"/><text x="1046.4" y="337.1" font-size="13" font-weight="700" fill="var(--rloop)" text-anchor="middle" font-family='system-ui, -apple-system, "Segoe UI", "Microsoft YaHei", sans-serif'>+</text>
+<rect x="1050.0" y="282.0" width="136" height="34" rx="8" fill="var(--surface)" stroke="var(--rloop)" stroke-width="1.6"/>
+<text x="1118.0" y="304.0" font-size="13.5" font-weight="600" fill="var(--ink)" text-anchor="middle" font-family='system-ui, -apple-system, "Segoe UI", "Microsoft YaHei", sans-serif'>供给推力 P</text>
+<rect x="1175.5" y="373.2" width="136" height="34" rx="8" fill="var(--surface)" stroke="var(--rloop)" stroke-width="1.6"/>
+<text x="1243.5" y="395.2" font-size="13.5" font-weight="600" fill="var(--ink)" text-anchor="middle" font-family='system-ui, -apple-system, "Segoe UI", "Microsoft YaHei", sans-serif'>欲望 D</text>
+<rect x="1127.6" y="520.8" width="136" height="34" rx="8" fill="var(--surface)" stroke="var(--rloop)" stroke-width="1.6"/>
+<text x="1195.6" y="542.8" font-size="13.5" font-weight="600" fill="var(--ink)" text-anchor="middle" font-family='system-ui, -apple-system, "Segoe UI", "Microsoft YaHei", sans-serif'>获取行为 A</text>
+<rect x="972.4" y="520.8" width="136" height="34" rx="8" fill="var(--surface)" stroke="var(--rloop)" stroke-width="1.6"/>
+<text x="1040.4" y="542.8" font-size="13.5" font-weight="600" fill="var(--ink)" text-anchor="middle" font-family='system-ui, -apple-system, "Segoe UI", "Microsoft YaHei", sans-serif'>支出 E</text>
+<rect x="924.5" y="373.2" width="136" height="34" rx="8" fill="var(--page)" stroke="var(--rloop)" stroke-width="1.6"/>
+<line x1="929.5" y1="373.2" x2="929.5" y2="407.2" stroke="var(--rloop)" stroke-width="2.2"/>
+<text x="992.5" y="395.2" font-size="13.5" font-weight="600" fill="var(--ink)" text-anchor="middle" font-family='system-ui, -apple-system, "Segoe UI", "Microsoft YaHei", sans-serif'>利润 Π</text>
+<text x="1118.0" y="429.0" font-size="30" font-weight="800" fill="var(--rloop)" text-anchor="middle" font-family='system-ui, -apple-system, "Segoe UI", "Microsoft YaHei", sans-serif'>R3</text>
+<text x="1118.0" y="451.0" font-size="12.5" fill="var(--ink2)" text-anchor="middle" font-family='system-ui, -apple-system, "Segoe UI", "Microsoft YaHei", sans-serif'>负号 0 → R（增强）</text>
+</g>
+<text x="924.0" y="224.0" font-size="15" font-weight="700" fill="var(--ink)" font-family='system-ui, -apple-system, "Segoe UI", "Microsoft YaHei", sans-serif'>R3 · 供给方生产欲望环</text>
+<text x="924.0" y="242.0" font-size="12" fill="var(--muted)" font-family='system-ui, -apple-system, "Segoe UI", "Microsoft YaHei", sans-serif'>营销／新品／信贷可得性：欲望是被造出来的</text>
+<rect x="1208.0" y="212.0" width="104" height="21" rx="10.5" fill="none" stroke="var(--muted)" stroke-width="1"/><text x="1260.0" y="226.5" font-size="11.5" fill="var(--muted)" text-anchor="middle" font-family='system-ui, -apple-system, "Segoe UI", "Microsoft YaHei", sans-serif'>V38 消费信贷</text>
+<rect x="908" y="198" width="420" height="408" rx="12" fill="none" stroke="var(--hair)" stroke-width="1"/>
+<g opacity="0.55">
+<line x1="247.8" y1="744.0" x2="342.5" y2="908.0" stroke="var(--bloop)" stroke-width="2" marker-end="url(#ah-B)"/>
+<circle cx="308.1" cy="818.5" r="9.5" fill="var(--surface)" stroke="var(--bloop)" stroke-width="1.2"/><text x="308.1" y="823.1" font-size="13" font-weight="700" fill="var(--bloop)" text-anchor="middle" font-family='system-ui, -apple-system, "Segoe UI", "Microsoft YaHei", sans-serif'>+</text>
+<line x1="284.3" y1="925.0" x2="191.7" y2="925.0" stroke="var(--bloop)" stroke-width="2" marker-end="url(#ah-B)"/>
+<circle cx="238.0" cy="940.0" r="9.5" fill="var(--surface)" stroke="var(--bloop)" stroke-width="1.2"/><text x="238.0" y="944.6" font-size="13" font-weight="700" fill="var(--bloop)" text-anchor="middle" font-family='system-ui, -apple-system, "Segoe UI", "Microsoft YaHei", sans-serif'>+</text>
+<line x1="226.9" y1="929.0" x2="215.9" y2="929.0" stroke="var(--ink2)" stroke-width="2.4" stroke-linecap="round"/>
+<line x1="226.9" y1="921.0" x2="215.9" y2="921.0" stroke="var(--ink2)" stroke-width="2.4" stroke-linecap="round"/>
+<text x="252.9" y="913.0" font-size="11" fill="var(--ink2)" text-anchor="middle" font-family='system-ui, -apple-system, "Segoe UI", "Microsoft YaHei", sans-serif'>延迟</text>
+<line x1="133.5" y1="908.0" x2="228.2" y2="744.0" stroke="var(--bloop)" stroke-width="2" stroke-dasharray="7 5" marker-end="url(#ah-B)"/>
+<circle cx="167.9" cy="818.5" r="9.5" fill="var(--surface)" stroke="var(--bloop)" stroke-width="1.2"/><text x="167.9" y="823.1" font-size="13" font-weight="700" fill="var(--bloop)" text-anchor="middle" font-family='system-ui, -apple-system, "Segoe UI", "Microsoft YaHei", sans-serif'>−</text>
+<rect x="170.0" y="710.0" width="136" height="34" rx="8" fill="var(--surface)" stroke="var(--bloop)" stroke-width="1.6"/>
+<text x="238.0" y="732.0" font-size="13.5" font-weight="600" fill="var(--ink)" text-anchor="middle" font-family='system-ui, -apple-system, "Segoe UI", "Microsoft YaHei", sans-serif'>欲望 D</text>
+<rect x="284.3" y="908.0" width="136" height="34" rx="8" fill="var(--surface)" stroke="var(--bloop)" stroke-width="1.6"/>
+<text x="352.3" y="930.0" font-size="13.5" font-weight="600" fill="var(--ink)" text-anchor="middle" font-family='system-ui, -apple-system, "Segoe UI", "Microsoft YaHei", sans-serif'>获取行为 A</text>
+<rect x="55.7" y="908.0" width="136" height="34" rx="8" fill="var(--surface)" stroke="var(--bloop)" stroke-width="1.6"/>
+<text x="123.7" y="930.0" font-size="13.5" font-weight="600" fill="var(--ink)" text-anchor="middle" font-family='system-ui, -apple-system, "Segoe UI", "Microsoft YaHei", sans-serif'>满足 S</text>
+<text x="238.0" y="857.0" font-size="30" font-weight="800" fill="var(--bloop)" text-anchor="middle" font-family='system-ui, -apple-system, "Segoe UI", "Microsoft YaHei", sans-serif'>B1</text>
+<text x="238.0" y="879.0" font-size="12.5" fill="var(--ink2)" text-anchor="middle" font-family='system-ui, -apple-system, "Segoe UI", "Microsoft YaHei", sans-serif'>负号 1 → B（平衡）</text>
+</g>
+<text x="44.0" y="652.0" font-size="15" font-weight="700" fill="var(--ink)" font-family='system-ui, -apple-system, "Segoe UI", "Microsoft YaHei", sans-serif'>B1 · 生理饱和环</text>
+<text x="44.0" y="670.0" font-size="12" fill="var(--muted)" font-family='system-ui, -apple-system, "Segoe UI", "Microsoft YaHei", sans-serif'>唯一的刹车：饱和滞后于获取</text>
+<rect x="340.0" y="640.0" width="92" height="21" rx="10.5" fill="none" stroke="var(--muted)" stroke-width="1"/><text x="386.0" y="654.5" font-size="11.5" fill="var(--muted)" text-anchor="middle" font-family='system-ui, -apple-system, "Segoe UI", "Microsoft YaHei", sans-serif'>弱 · 带延迟</text>
+<rect x="28" y="626" width="420" height="408" rx="12" fill="none" stroke="var(--hair)" stroke-width="1"/>
+<g opacity="0.55">
+<line x1="687.8" y1="744.0" x2="782.5" y2="908.0" stroke="var(--bloop)" stroke-width="2" marker-end="url(#ah-B)"/>
+<circle cx="748.1" cy="818.5" r="9.5" fill="var(--surface)" stroke="var(--bloop)" stroke-width="1.2"/><text x="748.1" y="823.1" font-size="13" font-weight="700" fill="var(--bloop)" text-anchor="middle" font-family='system-ui, -apple-system, "Segoe UI", "Microsoft YaHei", sans-serif'>+</text>
+<line x1="724.3" y1="925.0" x2="631.7" y2="925.0" stroke="var(--bloop)" stroke-width="2" stroke-dasharray="7 5" marker-end="url(#ah-B)"/>
+<circle cx="678.0" cy="940.0" r="9.5" fill="var(--surface)" stroke="var(--bloop)" stroke-width="1.2"/><text x="678.0" y="944.6" font-size="13" font-weight="700" fill="var(--bloop)" text-anchor="middle" font-family='system-ui, -apple-system, "Segoe UI", "Microsoft YaHei", sans-serif'>−</text>
+<line x1="573.5" y1="908.0" x2="668.2" y2="744.0" stroke="var(--bloop)" stroke-width="2" marker-end="url(#ah-B)"/>
+<circle cx="607.9" cy="818.5" r="9.5" fill="var(--surface)" stroke="var(--bloop)" stroke-width="1.2"/><text x="607.9" y="823.1" font-size="13" font-weight="700" fill="var(--bloop)" text-anchor="middle" font-family='system-ui, -apple-system, "Segoe UI", "Microsoft YaHei", sans-serif'>+</text>
+<rect x="610.0" y="710.0" width="136" height="34" rx="8" fill="var(--surface)" stroke="var(--bloop)" stroke-width="1.6"/>
+<text x="678.0" y="732.0" font-size="13.5" font-weight="600" fill="var(--ink)" text-anchor="middle" font-family='system-ui, -apple-system, "Segoe UI", "Microsoft YaHei", sans-serif'>获取行为 A</text>
+<rect x="724.3" y="908.0" width="136" height="34" rx="8" fill="var(--surface)" stroke="var(--bloop)" stroke-width="1.6"/>
+<text x="792.3" y="930.0" font-size="13.5" font-weight="600" fill="var(--ink)" text-anchor="middle" font-family='system-ui, -apple-system, "Segoe UI", "Microsoft YaHei", sans-serif'>支出 E</text>
+<rect x="495.7" y="908.0" width="136" height="34" rx="8" fill="var(--page)" stroke="var(--bloop)" stroke-width="1.6"/>
+<line x1="500.7" y1="908.0" x2="500.7" y2="942.0" stroke="var(--bloop)" stroke-width="2.2"/>
+<text x="563.7" y="930.0" font-size="13.5" font-weight="600" fill="var(--ink)" text-anchor="middle" font-family='system-ui, -apple-system, "Segoe UI", "Microsoft YaHei", sans-serif'>可用资源</text>
+<text x="678.0" y="857.0" font-size="30" font-weight="800" fill="var(--bloop)" text-anchor="middle" font-family='system-ui, -apple-system, "Segoe UI", "Microsoft YaHei", sans-serif'>B2</text>
+<text x="678.0" y="879.0" font-size="12.5" fill="var(--ink2)" text-anchor="middle" font-family='system-ui, -apple-system, "Segoe UI", "Microsoft YaHei", sans-serif'>负号 1 → B（平衡）</text>
+</g>
+<text x="484.0" y="652.0" font-size="15" font-weight="700" fill="var(--ink)" font-family='system-ui, -apple-system, "Segoe UI", "Microsoft YaHei", sans-serif'>B2 · 支付能力环</text>
+<text x="484.0" y="670.0" font-size="12" fill="var(--muted)" font-family='system-ui, -apple-system, "Segoe UI", "Microsoft YaHei", sans-serif'>只在流动性约束处咬合（富人可借贷）</text>
+<rect x="768.0" y="640.0" width="104" height="21" rx="10.5" fill="none" stroke="var(--muted)" stroke-width="1"/><text x="820.0" y="654.5" font-size="11.5" fill="var(--muted)" text-anchor="middle" font-family='system-ui, -apple-system, "Segoe UI", "Microsoft YaHei", sans-serif'>＝MRS 断口②</text>
+<rect x="468" y="626" width="420" height="408" rx="12" fill="none" stroke="var(--hair)" stroke-width="1"/>
+<rect x="908" y="626" width="420" height="408" rx="12" fill="none" stroke="var(--hair)" stroke-width="1"/>
+<text x="924" y="652" font-size="15" font-weight="700" fill="var(--ink)" font-family='system-ui, -apple-system, "Segoe UI", "Microsoft YaHei", sans-serif'>⊘ 不在回路里的东西</text>
+<text x="924" y="670" font-size="12" fill="var(--muted)" font-family='system-ui, -apple-system, "Segoe UI", "Microsoft YaHei", sans-serif'>快乐在两个盒子之间，没有箭头的那个</text>
+<rect x="948" y="704" width="140" height="38" rx="8" fill="var(--page)" stroke="var(--ring)" stroke-width="1.6"/><text x="1018" y="728" font-size="13" font-weight="600" fill="var(--ink)" text-anchor="middle" font-family='system-ui, -apple-system, "Segoe UI", "Microsoft YaHei", sans-serif'>快乐（事件）</text>
+<rect x="1148" y="704" width="140" height="38" rx="8" fill="var(--page)" stroke="var(--ring)" stroke-width="1.6"/><text x="1218" y="728" font-size="13" font-weight="600" fill="var(--ink)" text-anchor="middle" font-family='system-ui, -apple-system, "Segoe UI", "Microsoft YaHei", sans-serif'>快乐的存量</text>
+<text x="1118.0" y="731" font-size="20" fill="var(--muted)" text-anchor="middle" font-family='system-ui, -apple-system, "Segoe UI", "Microsoft YaHei", sans-serif'>⊘</text>
+<text x="1118.0" y="822" font-size="12" font-weight="400" fill="var(--ink2)" text-anchor="middle" font-family='system-ui, -apple-system, "Segoe UI", "Microsoft YaHei", sans-serif'>快乐在回路里只出现一次：满足 S 的那一刻</text>
+<text x="1118.0" y="846" font-size="12" font-weight="400" fill="var(--ink2)" text-anchor="middle" font-family='system-ui, -apple-system, "Segoe UI", "Microsoft YaHei", sans-serif'>它不回流、不被持有 ——「满足即空虚」</text>
+<text x="1118.0" y="870" font-size="12" font-weight="700" fill="var(--ink)" text-anchor="middle" font-family='system-ui, -apple-system, "Segoe UI", "Microsoft YaHei", sans-serif'>所以「快乐的存量」这一项在结构上不存在</text>
+<text x="1118.0" y="926" font-size="12" fill="var(--muted)" text-anchor="middle" font-family='system-ui, -apple-system, "Segoe UI", "Microsoft YaHei", sans-serif'>→ 能积累的只有参照点 R★；棘轮就是这条线</text>
+</svg>
+</div>
+<div class="card legend">
+  <span class="key"><span class="sw" style="border-color:var(--rloop)"></span>R 增强回路（红色）</span>
+  <span class="key"><span class="sw" style="border-color:var(--bloop)"></span>B 平衡回路（蓝色，弱／受抑）</span>
+  <span class="key"><span class="sw" style="border-color:var(--ink2)"></span>＋ 同向边</span>
+  <span class="key"><span class="sw" style="border-color:var(--ink2);border-top-style:dashed"></span>− 反向边</span>
+  <span class="key">▤ 存量（带左侧竖线）</span>
+  <span class="key">‖ 延迟</span>
+  <span class="key">⊘ 不在回路里</span>
+</div>
+<div class="card">
+<table>
+<thead><tr><th>回路</th><th>类型</th><th>负号数</th><th>环路</th><th>判据与锚点</th></tr></thead>
+<tbody>
+<tr><td>R1</td><td>增强</td><td>0</td><td>D→A→S→R★→G→D</td><td>满足即空虚（S 不入存量，只抬基线）；V28 个体层</td></tr>
+<tr><td>R2</td><td>增强</td><td>0</td><td>D→V→O→R★→G→D</td><td>欲望=大他者的欲望（ch4：对象必须是另一个自我意识）；V23 承认制度化</td></tr>
+<tr><td>R3</td><td>增强</td><td>0</td><td>P→D→A→E→Π→P</td><td>字面的「被生产」：营销／计划性淘汰／消费信贷；V38（接《通论》有效需求＝B 推论）</td></tr>
+<tr><td>B1</td><td>平衡（弱）</td><td>1</td><td>D→A→S→D</td><td>生理饱和；饱和滞后，且被 R★ 上移抵消 ⇒ 压不住 R</td></tr>
+<tr><td>B2</td><td>平衡（弱）</td><td>1</td><td>A→E→资源→A</td><td>只在流动性约束处咬合；＝快乐—MRS 链的断口②（穷人的快乐标价更低）</td></tr>
+<tr><td>⊘ 快乐</td><td>不在回路里</td><td>—</td><td>—</td><td>快乐不是存量：S 处只出现一次，随后被 R★ 吸收</td></tr>
+</tbody>
+</table>
+</div>
+<footer>诠释性演示：本图只刻画结构关系（无实测数据，非经验预测）。
+配色取自 dataviz 验证色槽（红 = 增强 / 蓝 = 平衡），六查通过；颜色跟随实体，同实体同色。
+本地锚：<code>项目/现象学/承认学说.md</code>（欲望=否定对象／满足即空虚／对象必须是另一个自我意识）；<code>viewpoints/base.json</code> V23 承认制度化 · V24 尚且→已经是 · V28 欲望再生产机制 · V38 消费信贷。
+对照锚（待补，非本地文献、未逐字对拍）：René Girard 模仿欲望、鲍德里亚《消费社会》、Hirschman《欲望与利益》、拉康「欲望是大他者的欲望」原文出处。</footer>
+</body>
+</html>

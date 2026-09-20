@@ -4,18 +4,19 @@
 设计：六格面板 —— 五个回路（R1/R2/R3 增强，B1/B2 平衡且受抑）+ 一格「不在回路里的并发结果」。
 配色取自 dataviz skill 的验证色槽（红=R、蓝=B），已跑 validate_palette.js 六查通过。
 坐标全部由脚本计算，避免手画错位。
+回路几何（环/极性角标/延迟记号/表头/图例）走共用件 cld_common.py（第二份 CLD 出现时抽出）。
 
-用法：python 工具/ch19_cld.py
+用法：python 工具/图形/ch19_cld.py
 产物：项目/政治经济学/图_通论第19章_因果回路.html
 """
-import math
-import os
 import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from viz_common import (FONT, INK, PALETTE, ROOT, css_vars, esc,  # noqa: E402
                         shell, svg_bg, svg_open, table as mk_table)
+from cld_common import (CLD_CSS, assert_loops, header_boxes,  # noqa: E402
+                        legend_html, loop_panel, markers)
 
 OUT = str(ROOT / "项目" / "政治经济学" / "图_通论第19章_因果回路.html")
 
@@ -25,142 +26,12 @@ PANEL_W, PANEL_H = 420, 408
 GAP = 20
 HEADER_H = 132
 COLS = 3
-NODE_W, NODE_H = 136, 34
-RING_R = 132
 
 W = MARGIN * 2 + COLS * PANEL_W + (COLS - 1) * GAP
 H = MARGIN * 2 + HEADER_H + GAP + 2 * PANEL_H + GAP
 
 # ---------- 颜色角色 → 验证色槽（红=增强 R，蓝=平衡 B；语义与色相对应） ----------
 VARS = {**INK, "rloop": PALETTE["red"], "bloop": PALETTE["blue"]}
-
-
-def rect_extent(ux, uy, hw, hh):
-    """轴对齐矩形中心到边界、沿方向 (ux,uy) 的距离。"""
-    tx = hw / abs(ux) if abs(ux) > 1e-9 else 1e18
-    ty = hh / abs(uy) if abs(uy) > 1e-9 else 1e18
-    return min(tx, ty)
-
-
-def ring_positions(n, cx, cy, r):
-    pts = []
-    for i in range(n):
-        a = math.radians(-90 + i * 360.0 / n)
-        pts.append((cx + r * math.cos(a), cy + r * math.sin(a)))
-    return pts
-
-
-def loop_panel(px, py, spec, idx):
-    """一个回路面板：环形节点 + 边 + 极性角标 + 中心回路徽标。"""
-    s = []
-    color = "var(--rloop)" if spec["family"] == "R" else "var(--bloop)"
-    ghost = 0.55 if spec.get("ghost") else 1.0
-    n = len(spec["nodes"])
-    cx = px + PANEL_W / 2
-    cy = py + 58 + (PANEL_H - 58) / 2
-    # 圆环半径按节点数微调
-    r = RING_R if n <= 5 else RING_R + 6
-    pts = ring_positions(n, cx, cy, r)
-
-    s.append(f'<g opacity="{ghost}">')
-
-    # 边（弦）+ 极性角标
-    for i in range(n):
-        x1, y1 = pts[i]
-        x2, y2 = pts[(i + 1) % n]
-        dx, dy = x2 - x1, y2 - y1
-        d = math.hypot(dx, dy)
-        ux, uy = dx / d, dy / d
-        t1 = rect_extent(ux, uy, NODE_W / 2, NODE_H / 2)
-        t2 = rect_extent(ux, uy, NODE_W / 2, NODE_H / 2)
-        sx, sy = x1 + ux * t1, y1 + uy * t1
-        ex, ey = x2 - ux * t2, y2 - uy * t2
-        pol = spec["pol"][i]
-        dash = "" if pol == "+" else ' stroke-dasharray="7 5"'
-        s.append(
-            f'<line x1="{sx:.1f}" y1="{sy:.1f}" x2="{ex:.1f}" y2="{ey:.1f}" '
-            f'stroke="{color}" stroke-width="2"{dash} marker-end="url(#ah-{spec["family"]})"/>'
-        )
-        # 极性角标：弦中点向外偏移
-        mx, my = (sx + ex) / 2, (sy + ey) / 2
-        rx, ry = mx - cx, my - cy
-        rd = math.hypot(rx, ry) or 1
-        bx, by = mx + rx / rd * 15, my + ry / rd * 15
-        s.append(
-            f'<circle cx="{bx:.1f}" cy="{by:.1f}" r="9.5" fill="var(--surface)" '
-            f'stroke="{color}" stroke-width="1.2"/>'
-            f'<text x="{bx:.1f}" y="{by + 4.6:.1f}" font-size="13" font-weight="700" '
-            f'fill="{color}" text-anchor="middle" font-family=\'{FONT}\'>{pol}</text>'
-        )
-        # 延迟记号
-        if spec.get("delay_at") == i:
-            ax = sx + (ex - sx) * 0.62
-            ay = sy + (ey - sy) * 0.62
-            nx, ny = -uy, ux
-            for k in (-4, 4):
-                s.append(
-                    f'<line x1="{ax + nx * k:.1f}" y1="{ay + ny * k:.1f}" '
-                    f'x2="{ax + nx * k + ux * 11:.1f}" y2="{ay + ny * k + uy * 11:.1f}" '
-                    f'stroke="var(--ink2)" stroke-width="2.4" stroke-linecap="round"/>'
-                )
-            s.append(
-                f'<text x="{ax + 26:.1f}" y="{ay - 12:.1f}" font-size="11" fill="var(--ink2)" '
-                f'text-anchor="middle" font-family=\'{FONT}\'>延迟</text>'
-            )
-
-    # 节点盒
-    for i, (x, y) in enumerate(pts):
-        stock = spec["nodes"][i] in spec.get("stocks", [])
-        fill = "var(--page)" if stock else "var(--surface)"
-        s.append(
-            f'<rect x="{x - NODE_W / 2:.1f}" y="{y - NODE_H / 2:.1f}" width="{NODE_W}" '
-            f'height="{NODE_H}" rx="8" fill="{fill}" stroke="{color}" stroke-width="1.6"/>'
-        )
-        if stock:
-            s.append(
-                f'<line x1="{x - NODE_W / 2 + 5:.1f}" y1="{y - NODE_H / 2:.1f}" '
-                f'x2="{x - NODE_W / 2 + 5:.1f}" y2="{y + NODE_H / 2:.1f}" '
-                f'stroke="{color}" stroke-width="2.2"/>'
-            )
-        s.append(
-            f'<text x="{x:.1f}" y="{y + 5:.1f}" font-size="13.5" font-weight="600" '
-            f'fill="var(--ink)" text-anchor="middle" font-family=\'{FONT}\'>{esc(spec["nodes"][i])}</text>'
-        )
-
-    # 中心徽标
-    s.append(
-        f'<text x="{cx:.1f}" y="{cy - 2:.1f}" font-size="30" font-weight="800" '
-        f'fill="{color}" text-anchor="middle" font-family=\'{FONT}\'>{spec["id"]}</text>'
-    )
-    s.append(
-        f'<text x="{cx:.1f}" y="{cy + 20:.1f}" font-size="12.5" fill="var(--ink2)" '
-        f'text-anchor="middle" font-family=\'{FONT}\'>{esc(spec["verdict"])}</text>'
-    )
-    s.append("</g>")
-
-    # 面板标题（不随 ghost 变淡）
-    s.append(
-        f'<text x="{px + 16:.1f}" y="{py + 26:.1f}" font-size="15" font-weight="700" '
-        f'fill="var(--ink)" font-family=\'{FONT}\'>{esc(spec["title"])}</text>'
-    )
-    s.append(
-        f'<text x="{px + 16:.1f}" y="{py + 44:.1f}" font-size="12" fill="var(--muted)" '
-        f'font-family=\'{FONT}\'>{esc(spec["sub"])}</text>'
-    )
-    if spec.get("pill"):
-        pw = 8 + len(spec["pill"]) * 12
-        s.append(
-            f'<rect x="{px + PANEL_W - pw - 16:.1f}" y="{py + 14:.1f}" width="{pw}" height="21" '
-            f'rx="10.5" fill="none" stroke="var(--muted)" stroke-width="1"/>'
-            f'<text x="{px + PANEL_W - pw / 2 - 16:.1f}" y="{py + 28.5:.1f}" font-size="11.5" '
-            f'fill="var(--muted)" text-anchor="middle" font-family=\'{FONT}\'>{esc(spec["pill"])}</text>'
-        )
-    # 面板外框
-    s.append(
-        f'<rect x="{px}" y="{py}" width="{PANEL_W}" height="{PANEL_H}" rx="12" '
-        f'fill="none" stroke="var(--hair)" stroke-width="1"/>'
-    )
-    return "\n".join(s)
 
 
 def plain_panel(px, py, spec):
@@ -224,43 +95,6 @@ def plain_panel(px, py, spec):
     return "\n".join(s)
 
 
-def header(px, py):
-    s = []
-    s.append(
-        f'<rect x="{px}" y="{py}" width="{W - 2 * MARGIN}" height="{HEADER_H}" rx="12" '
-        f'fill="var(--surface)" stroke="var(--hair)" stroke-width="1"/>'
-    )
-    s.append(
-        f'<text x="{px + 18}" y="{py + 26}" font-size="15" font-weight="700" fill="var(--ink)" '
-        f'font-family=\'{FONT}\'>§II 的两问结构 —— 这就是全部骨架</text>'
-    )
-    colw = (W - 2 * MARGIN - 36) / 2
-    for k, (t, lines) in enumerate([
-        ("① 第一问 · 开环（古典的立足点）",
-         ["固定 χ / MEC / r 三因素 → 工资下降的", "直接效应 = 0",
-          "古典的错：拿开环（局部）导数冒充闭环响应", "= ignoratio elenchi"]),
-        ("② 第二问 · 闭环（凯恩斯的做法）",
-         ["放开三因素，看七条渠道的间接影响", "净符号偏负 —— “we can only guess”",
-          "能指望的只剩渠道 (4) 预期 与 (5) 利率", "而 (5) 等价于增发货币，受同样限制"]),
-    ]):
-        bx = px + 18 + k * (colw + 12)
-        s.append(
-            f'<rect x="{bx}" y="{py + 38}" width="{colw}" height="{HEADER_H - 54}" rx="8" '
-            f'fill="none" stroke="var(--hair)" stroke-width="1"/>'
-        )
-        s.append(
-            f'<text x="{bx + 12}" y="{py + 58}" font-size="12.5" font-weight="700" '
-            f'fill="var(--ink2)" font-family=\'{FONT}\'>{esc(t)}</text>'
-        )
-        for i, ln in enumerate(lines):
-            wt = "700" if "= 0" in ln or "偏负" in ln else "400"
-            s.append(
-                f'<text x="{bx + 12}" y="{py + 78 + i * 15}" font-size="11.5" font-weight="{wt}" '
-                f'fill="var(--ink2)" font-family=\'{FONT}\'>{esc(ln)}</text>'
-            )
-    return "\n".join(s)
-
-
 # ---------- 模型 ----------
 LOOPS = [
     dict(id="R1", family="R", title="R1 · 工资—需求螺旋", sub="负号 0 → 增强",
@@ -285,26 +119,41 @@ LOOPS = [
          pol=["−", "−", "−", "+", "+", "+"], stocks=["实际债务 —"]),
 ]
 
+HEADER_TITLE = "§II 的两问结构 —— 这就是全部骨架"
+HEADER_COLS = [
+    ("① 第一问 · 开环（古典的立足点）",
+     ["固定 χ / MEC / r 三因素 → 工资下降的", "直接效应 = 0",
+      "古典的错：拿开环（局部）导数冒充闭环响应", "= ignoratio elenchi"]),
+    ("② 第二问 · 闭环（凯恩斯的做法）",
+     ["放开三因素，看七条渠道的间接影响", "净符号偏负 —— “we can only guess”",
+      "能指望的只剩渠道 (4) 预期 与 (5) 利率", "而 (5) 等价于增发货币，受同样限制"]),
+]
+
+LEGEND = [
+    ("sw", "rloop", False, "R 增强回路（红色）"),
+    ("sw", "bloop", False, "B 平衡回路（蓝色，弱／受抑）"),
+    ("sw", "ink2", False, "＋ 同向边"),
+    ("sw", "ink2", True, "− 反向边"),
+    "▤ 存量（带左侧竖线）",
+    "‖ 延迟",
+]
+
 
 def build():
+    assert_loops(LOOPS)  # 极性奇偶律/重叠/溢出/出处 —— 生成前自检
     parts = []
     parts.append(svg_open(W, H, "《通论》第19章因果回路图：三个增强回路与两个受抑的平衡回路"))
-    parts.append(f'''<defs>
-<marker id="ah-R" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-  <path d="M 0 0 L 10 5 L 0 10 z" fill="var(--rloop)"/></marker>
-<marker id="ah-B" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-  <path d="M 0 0 L 10 5 L 0 10 z" fill="var(--bloop)"/></marker>
-<marker id="ah-n" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-  <path d="M 0 0 L 10 5 L 0 10 z" fill="var(--ring)"/></marker>
-</defs>''')
+    parts.append(markers({"R": "var(--rloop)", "B": "var(--bloop)", "n": "var(--ring)"}))
     parts.append(svg_bg(W, H))
-    parts.append(header(MARGIN, MARGIN))
+    parts.append(header_boxes(MARGIN, MARGIN, W - 2 * MARGIN, HEADER_H, HEADER_TITLE,
+                              [(t, [(ln, "= 0" in ln or "偏负" in ln) for ln in lines])
+                               for t, lines in HEADER_COLS]))
 
     y0 = MARGIN + HEADER_H + GAP
     cells = [(MARGIN + (i % COLS) * (PANEL_W + GAP),
               y0 + (i // COLS) * (PANEL_H + GAP)) for i in range(6)]
     for i, spec in enumerate(LOOPS):
-        parts.append(loop_panel(cells[i][0], cells[i][1], spec, i))
+        parts.append(loop_panel(cells[i][0], cells[i][1], spec))
     parts.append(plain_panel(cells[5][0], cells[5][1], dict(
         title="⊘ 并发的果（不在回路里）",
         sub="实际工资是终点的名字，不是中间变量")))
@@ -318,21 +167,6 @@ def build():
         ("B2", "平衡（弱）", "3", "W → 实际余额 → r → 投资 → D → 议价能力 → W", "渠道 (5)；长期利率不敏感＋过度宽松打击信心"),
     ]
 
-    extra_css = """.legend{display:flex;flex-wrap:wrap;gap:18px;align-items:center;font-size:12.5px;color:var(--ink2)}
-.key{display:inline-flex;align-items:center;gap:7px}
-.sw{width:22px;height:0;border-top-width:3px;border-top-style:solid;display:inline-block}
-td:first-child{font-weight:700;white-space:nowrap}"""
-
-    legend = """<div class="card legend">
-  <span class="key"><span class="sw" style="border-color:var(--rloop)"></span>R 增强回路（红色）</span>
-  <span class="key"><span class="sw" style="border-color:var(--bloop)"></span>B 平衡回路（蓝色，弱／受抑）</span>
-  <span class="key"><span class="sw" style="border-color:var(--ink2)"></span>＋ 同向边</span>
-  <span class="key"><span class="sw" style="border-color:var(--ink2);border-top-style:dashed"></span>− 反向边</span>
-  <span class="key">▤ 存量（带左侧竖线）</span>
-  <span class="key">‖ 延迟</span>
-</div>
-"""
-
     html = shell(
         title="《通论》第19章 · 因果回路图",
         h1="《通论》第 19 章 · 因果回路图",
@@ -340,8 +174,8 @@ td:first-child{font-weight:700;white-space:nowrap}"""
                  "负号数偶数为 R、奇数为 B；实线 = +，虚线 = −。",
         svg="\n".join(parts),
         vars_map=VARS,
-        extra_css=extra_css,
-        legend=legend,
+        extra_css=CLD_CSS,
+        legend=legend_html(LEGEND),
         table_html=mk_table(["回路", "类型", "负号数", "环路", "ch.19 锚点"], rows),
         footer="诠释性演示：本图只刻画结构关系（无实测数据，非经验预测）。\n"
                "配色取自 dataviz 验证色槽（红 = 增强 / 蓝 = 平衡），六查通过；颜色跟随实体，同实体同色。\n"
