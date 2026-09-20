@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>欲望投入自测</title>
+<style>
+:root{
+  --page:#f9f9f7;
+  --surface:#fcfcfb;
+  --ink:#0b0b0b;
+  --ink2:#52514e;
+  --muted:#898781;
+  --hair:#e1e0d9;
+  --ring:#c3c2b7;
+  --rloop:#e34948;
+  --bloop:#2a78d6;
+  --brk:#d03b3b;
+  --stock:#4a3aa7;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --page:#0d0d0d;
+    --surface:#1a1a19;
+    --ink:#ffffff;
+    --ink2:#c3c2b7;
+    --muted:#898781;
+    --hair:#2c2c2a;
+    --ring:#383835;
+    --rloop:#e66767;
+    --bloop:#3987e5;
+    --brk:#d03b3b;
+    --stock:#9085e9;
+  }
+}
+:root[data-theme="dark"]{
+  --page:#0d0d0d;
+  --surface:#1a1a19;
+  --ink:#ffffff;
+  --ink2:#c3c2b7;
+  --muted:#898781;
+  --hair:#2c2c2a;
+  --ring:#383835;
+  --rloop:#e66767;
+  --bloop:#3987e5;
+  --brk:#d03b3b;
+  --stock:#9085e9;
+}
+*{box-sizing:border-box}
+body{margin:0;padding:24px;background:var(--page);color:var(--ink);
+  font-family:system-ui, -apple-system, "Segoe UI", "Microsoft YaHei", sans-serif;font-size:14px;line-height:1.6}
+h1{font-size:20px;margin:0 0 6px}
+.sub{color:var(--ink2);font-size:13px;margin:0 0 18px}
+.card{background:var(--surface);border:1px solid var(--hair);border-radius:12px;
+  padding:16px;margin:18px 0;overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:12.5px}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--hair);vertical-align:top}
+th{color:var(--muted);font-weight:600}
+footer{color:var(--muted);font-size:12px;margin-top:18px}
+code{font-size:12px}
+.legend{display:flex;flex-wrap:wrap;gap:18px;align-items:center;font-size:12.5px;color:var(--ink2)}
+.key{display:inline-flex;align-items:center;gap:7px}
+.sw{width:22px;height:0;border-top-width:3px;border-top-style:solid;display:inline-block}
+td:first-child{font-weight:700;white-space:nowrap}
+</style>
+</head>
+<body>
+<h1>欲望投入自测 · 一个欲望值不值得投</h1>
+<p class="sub">先问<b>性质</b>，再问程度：<b>3 否决 → 2 门槛 → 4 权衡 → 3 判决</b>。<br>判据落在可查物上（账本／条款／规则／历史／可做的实验）——少靠自陈，<b>不做加总评分</b>。</p>
+<div class="card">
+<svg viewBox="0 0 1506 326" width="100%" role="img" aria-label="欲望投入自测的判决流程：分类 → 三否决 → 两门槛 → 四权衡 → 判决" xmlns="http://www.w3.org/2000/svg" font-family='system-ui, -apple-system, "Segoe UI", "Microsoft YaHei", sans-serif'>
+<defs><marker id="ah-n" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="var(--muted)"/></marker></defs>
+<rect x="0" y="0" width="1506" height="326" fill="var(--page)"/>
+<text x="26" y="52" font-size="19" font-weight="700" fill="var(--ink)" font-family='system-ui, -apple-system, "Segoe UI", "Microsoft YaHei", sans-serif'>欲望投入自测 · 判决流程</text>
+<text x="26" y="74" font-size="11.5" fill="var(--ink2)" font-family='system-ui, -apple-system, "Segoe UI", "Microsoft YaHei", sans-serif'>不做加总评分：先把否决项与可补偿项分开——加权求和会制造伪客观性（《通论》ch.12：不要用数字冒充中立）。</text>
+<text x="26" y="90" font-size="11.5" fill="var(--ink2)" font-family='system-ui, -apple-system, "Segoe UI", "Microsoft YaHei", sans-serif'>红色＝必经关口（否决／门槛）；灰色＝权衡项（要指名，但不必然否决）；紫色＝判决。</text>
+<rect x="26" y="102" width="262" height="178" rx="10" fill="var(--ring)" fill-opacity="0.08" stroke="var(--ring)" stroke-width="1.6"/>
+<text x="40" y="126" font-size="13" font-weight="700" fill="var(--ring)" font-family='system-ui, -apple-system, "Segoe UI", "Microsoft YaHei", sans-serif'>0 · 先分类</text>
+<text x="40" y="146" font-size="11" fill="var(--ink2)" font-family='system-ui, -apple-system, "Segoe UI", "Microsoft YaHei", sans-serif'>有「够了」那条线 → 需要（本框架不适用）</text>
+<text x="40" y="164" font-size="11" fill="var(--ink2)" font-family='system-ui, -apple-system, "Segoe UI", "Microsoft YaHei", sans-serif'>核心选项不存在 → 处境问题（别投「努力」）</text>
+<text x="40" y="182" font-size="11" fill="var(--ink2)" font-family='system-ui, -apple-system, "Segoe UI", "Microsoft YaHei", sans-serif'>否则 → 欲望，往下走</text>
+<line x1="288" y1="191.0" x2="320" y2="191.0" stroke="var(--muted)" stroke-width="1.6" marker-end="url(#ah-n)"/>
+<rect x="324" y="102" width="262" height="178" rx="10" fill="var(--brk)" fill-opacity="0.08" stroke="var(--brk)" stroke-width="1.6"/>
+<text x="338" y="126" font-size="13" font-weight="700" fill="var(--brk)" font-family='system-ui, -apple-system, "Segoe UI", "Microsoft YaHei", sans-serif'>1–3 · 三个否决</text>
+<text x="338" y="146" font-size="11" fill="var(--ink2)" font-family='system-ui, -apple-system, "Segoe UI", "Microsoft YaHei", sans-serif'>Q1 饱和测试：得到后要更高版本？</text>
+<text x="338" y="164" font-size="11" fill="var(--ink2)" font-family='system-ui, -apple-system, "Segoe UI", "Microsoft YaHei", sans-serif'>Q2 撤出暴露：撤掉刺激源两周就没了？</text>
+<text x="338" y="182" font-size="11" fill="var(--ink2)" font-family='system-ui, -apple-system, "Segoe UI", "Microsoft YaHei", sans-serif'>Q3 记账测试：拿不可再生存量换一次性事件？</text>
+<line x1="586" y1="191.0" x2="618" y2="191.0" stroke="var(--muted)" stroke-width="1.6" marker-end="url(#ah-n)"/>
+<rect x="622" y="102" width="262" height="178" rx="10" fill="var(--brk)" fill-opacity="0.08" stroke="var(--brk)" stroke-width="1.6"/>
+<text x="636" y="126" font-size="13" font-weight="700" fill="var(--brk)" font-family='system-ui, -apple-system, "Segoe UI", "Microsoft YaHei", sans-serif'>4–5 · 两个门槛</text>
+<text x="636" y="146" font-size="11" fill="var(--ink2)" font-family='system-ui, -apple-system, "Segoe UI", "Microsoft YaHei", sans-serif'>Q4 替代与时机：有更便宜的形态／时点吗？</text>
+<text x="636" y="164" font-size="11" fill="var(--ink2)" font-family='system-ui, -apple-system, "Segoe UI", "Microsoft YaHei", sans-serif'>Q5 尾部风险：最坏情况可逆吗？能降低吗？</text>
+<line x1="884" y1="191.0" x2="916" y2="191.0" stroke="var(--muted)" stroke-width="1.6" marker-end="url(#ah-n)"/>
+<rect x="920" y="102" width="262" height="178" rx="10" fill="var(--ring)" fill-opacity="0.08" stroke="var(--ring)" stroke-width="1.6"/>
+<text x="934" y="126" font-size="13" font-weight="700" fill="var(--ring)" font-family='system-ui, -apple-system, "Segoe UI", "Microsoft YaHei", sans-serif'>6–9 · 四个权衡</text>
+<text x="934" y="146" font-size="11" fill="var(--ink2)" font-family='system-ui, -apple-system, "Segoe UI", "Microsoft YaHei", sans-serif'>承认类型｜承担者与可逆性</text>
+<text x="934" y="164" font-size="11" fill="var(--ink2)" font-family='system-ui, -apple-system, "Segoe UI", "Microsoft YaHei", sans-serif'>符号半衰期｜处境可行性</text>
+<line x1="1182" y1="191.0" x2="1214" y2="191.0" stroke="var(--muted)" stroke-width="1.6" marker-end="url(#ah-n)"/>
+<rect x="1218" y="102" width="262" height="178" rx="10" fill="var(--stock)" fill-opacity="0.08" stroke="var(--stock)" stroke-width="1.6"/>
+<text x="1232" y="126" font-size="13" font-weight="700" fill="var(--stock)" font-family='system-ui, -apple-system, "Segoe UI", "Microsoft YaHei", sans-serif'>判决（三分类）</text>
+<text x="1232" y="146" font-size="11" fill="var(--ink2)" font-family='system-ui, -apple-system, "Segoe UI", "Microsoft YaHei", sans-serif'>投 —— 但先定价：上限·期限·退出条件</text>
+<text x="1232" y="164" font-size="11" fill="var(--ink2)" font-family='system-ui, -apple-system, "Segoe UI", "Microsoft YaHei", sans-serif'>换形态再投 —— 三换，不是更努力地忍</text>
+<text x="1232" y="182" font-size="11" fill="var(--ink2)" font-family='system-ui, -apple-system, "Segoe UI", "Microsoft YaHei", sans-serif'>不投 —— 撤出暴露／改处境</text>
+</svg>
+</div>
+<div class="card">
+<table>
+<thead><tr><th>步</th><th>问什么</th><th>否决线／门槛</th><th>我的答案（填写）</th><th>证据从哪来</th></tr></thead>
+<tbody>
+<tr><td>0</td><td>分类</td><td>它是有「够了」线的需要、需要一个不存在选项的处境问题，还是欲望？</td><td></td><td>自问</td></tr>
+<tr><td>Q1</td><td>饱和测试</td><td>得到之后，你要的是同一个东西，还是更高版本？</td><td></td><td>想象实验</td></tr>
+<tr><td>Q2</td><td>撤出暴露测试</td><td>撤掉刺激源两周（不看不听不逛），它还活着吗？</td><td></td><td>可做的实验</td></tr>
+<tr><td>Q3</td><td>记账测试</td><td>支付的是不可再生的存量（时间／健康／存款／关系信用／未来收入）吗？买到的是事件吗？产出存量吗？</td><td></td><td>账本：流水·排期·负债</td></tr>
+<tr><td>Q4</td><td>替代与时机</td><td>同一欲望有没有更便宜的形态或时点？单位代价最低点在哪？</td><td></td><td>价格史·政策·日历</td></tr>
+<tr><td>Q5</td><td>尾部风险</td><td>最坏情况可逆吗？损失落在谁身上？能用装备／时段／同伴／保险降低吗？</td><td></td><td>条款·车况·路线·保险</td></tr>
+<tr><td>Q6</td><td>承认类型</td><td>被满足时谁在认可你？若无人知晓，满足感少多少？</td><td></td><td>自问 ＋ 反事实一问</td></tr>
+<tr><td>Q7</td><td>承担者与可逆性</td><td>谁还款？不可逆项落在谁身上？收益落在谁身上？</td><td></td><td>账本·条款</td></tr>
+<tr><td>Q8</td><td>符号半衰期</td><td>别人多久之后也会有？</td><td></td><td>同类物普及史</td></tr>
+<tr><td>Q9</td><td>处境可行性</td><td>核心条件里哪些「选项不存在」？</td><td></td><td>规则：资格·额度·限行·年龄·健康</td></tr>
+<tr><td>元</td><td>设定点</td><td>先给「够了」定一个不随收入与他人上移的定义；过去 3 年这句「够了」上移了多少？</td><td></td><td>过去 3 年的实际清单</td></tr>
+</tbody>
+</table><table>
+<thead><tr><th>步</th><th>摩旅的读数（自测例）</th><th>对判决的作用</th></tr></thead>
+<tbody>
+<tr><td>0</td><td>是欲望（「这条路线走完」能指出够了）；但若标准变成里程／装备不落后，它滑成棘轮式</td><td>通过；且已指出形态修正方向</td></tr>
+<tr><td>Q1</td><td>以「走完这条具体路线」为标准 ⇒ 可饱和；以骑行圈的里程·装备为标准 ⇒ 棘轮式</td><td>把「够了」写成一条路线，不写成里程</td></tr>
+<tr><td>Q2</td><td>自发（无人提醒也想去）；但持续看骑行内容会持续生产欲望</td><td>实验：停看两周后再定路线</td></tr>
+<tr><td>Q3</td><td>钱＝流量（可接受）；十一假期与年假＝不可再生存量；身体＝净消耗；产出＝事件（体验）＋部分存量（技能·路线经验·关系）</td><td>不是纯消费，但用最稀缺的时间存量买事件 ⇒ 须证明存量产出</td></tr>
+<tr><td>Q4</td><td>本案关键：十一高峰的单位代价最高（价·人·路况·部分城市禁限摩）⇒ 用年假换时点，比省钱更能降低单位代价</td><td>判决重心从「花多少钱」移到「哪个时点」</td></tr>
+<tr><td>Q5</td><td>含不可逆尾部项（事故／健康）；十一车流＋夜间＋疲劳把概率抬高</td><td>门槛：保险＋同伴＋白天行进＋车况检查；否则门槛不过</td></tr>
+<tr><td>Q6</td><td>若「无人知晓」会显著减少满足 ⇒ 比较性成分高（打卡点·装备展示）</td><td>形态修正：摘掉展示成分</td></tr>
+<tr><td>Q7</td><td>钱与时间都落在自己身上（合理）；不可逆项＝假期用完不可逆＋事故</td><td>可接受的前提是 Q5 已降</td></tr>
+<tr><td>Q8</td><td>路线不贬值（体验私有）；装备贬值快（新款／换代）</td><td>投入放在路上，不放在装备升级</td></tr>
+<tr><td>Q9</td><td>十一的选项约束：住宿与路况、景区限流、部分城市禁限摩（C 类处境直接删选项）</td><td>用规则核对路线，而不是靠努力</td></tr>
+<tr><td>元</td><td>若「每年必须更远／更长」⇒ 棘轮；若「这几年想走的一条路」⇒ 一次性可结项</td><td>先把结项标准写下来</td></tr>
+<tr><td>判决</td><td>投，但换形态：①用年假换时点避峰 ②缩短单程、减少夜间 ③「够了」定为一条路线 ④装备按需不按圈 ⑤尾部门槛五件套</td><td>并先定价：上限｜期限｜退出条件</td></tr>
+</tbody>
+</table><table>
+<thead><tr><th>族</th><th>范畴</th><th>取值</th><th>来源</th><th>证据从哪来</th></tr></thead>
+<tbody>
+<tr><td>① 饱和性</td><td>饱和性</td><td>可饱和 ／ 棘轮式</td><td>R1 ＋ B1</td><td>想象实验：得到之后下一步是什么</td></tr>
+<tr><td>② 承认</td><td>承认类型</td><td>比较性 ／ 非比较性</td><td>R2 ＋ V23</td><td>反事实一问：无人知晓时满足感少多少</td></tr>
+<tr><td>③ 来源</td><td>欲望来源</td><td>内生 ／ 被生产</td><td>R3</td><td>实验：撤出刺激源两周</td></tr>
+<tr><td></td><td>符号半衰期</td><td>长 ／ 短（会被模仿掉）</td><td>B4</td><td>历史：同类物过去多久普及</td></tr>
+<tr><td>④ 代价结构</td><td>支付物性质</td><td>流量 ／ 存量（可再生 ／ 不可再生）</td><td>B2·B3·B6</td><td>账本：流水·排期·负债</td></tr>
+<tr><td></td><td>产出物性质</td><td>事件 ／ 存量·能力</td><td>R★ 是唯一存量</td><td>账本：投完之后手里留下什么</td></tr>
+<tr><td></td><td>承担者</td><td>现在的我／未来的我／家庭／无处可去</td><td>B2 ＋ V38</td><td>账本：谁还款</td></tr>
+<tr><td></td><td>可逆性</td><td>可撤（退／赎／复原）／不可逆</td><td>B5</td><td>条款：退货·退课·解约</td></tr>
+<tr><td>⑤ 处境</td><td>处境可行性</td><td>选项存在 ／ 不存在</td><td>V39 C 类</td><td>规则：资格·额度·限行·年龄·健康</td></tr>
+<tr><td>⑥ 补入（自测例暴露）</td><td>替代与时机</td><td>有更便宜的形态／时点 ／ 没有</td><td>新增 ⑩</td><td>价格史·政策·日历</td></tr>
+<tr><td></td><td>尾部风险</td><td>可逆 ／ 不可逆的极值项</td><td>新增 ⑪</td><td>条款·保险·路线·车况</td></tr>
+<tr><td>元范畴</td><td>设定点归属与漂移速度</td><td>谁给的 ／ 多快被搬走</td><td>V42 ＋ V43</td><td>过去 3 年你的「够了」上移多少</td></tr>
+</tbody>
+</table><table>
+<thead><tr><th>定价项（填写）</th><th>内容</th></tr></thead>
+<tbody>
+<tr><td>判决（三选一）</td><td></td></tr>
+<tr><td>上限（花到多少就停）</td><td></td></tr>
+<tr><td>期限（到哪天为止）</td><td></td></tr>
+<tr><td>退出条件（什么情况立刻撤）</td><td></td></tr>
+<tr><td>尾部门槛（保险／同伴／时段／车况）</td><td></td></tr>
+<tr><td>「够了」的绝对定义</td><td></td></tr>
+</tbody>
+</table>
+</div>
+<footer><b>三条边界</b>：① 本框架只覆盖<b>可比较</b>的部分——「亲情／创造／信仰值不值」属断口①（不可通约），必须由<b>选择</b>而非计算来定；② 不得用于审判别人（把「被生产的欲望」归因给个体＝科目记错，V39）；③ <b>它允许消费，只反对把消费记成投资</b>——不是禁欲主义的许可证。<br><b>来源</b>：框架由七条调节回路 B1–B7（<code>图_欲望的生产_调节回路.html</code>）与 V42／V43 反推；自测例＝十一假期中短途摩旅（用户实案），该案暴露的两处缺口已补为范畴 ⑩ 替代与时机、⑪ 尾部风险。<br>生成器 <code>工具/图形/desire_eval.py</code>；数字纪律：全表无数字、非经验预测。</footer>
+</body>
+</html>
