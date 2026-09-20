@@ -12,5 +12,6 @@ Thumbs.db
 .DS_Store
 desktop.ini
 
-# ── 临时（如确需保留大临时产物可自行移除本行）──
-# _tmp/
+# ── 临时工作区（scratch）：不入库，磁盘保留 ──
+# 见 docs/infra-audit.md：校验能力已收进 工具/校验/，_tmp/ 只作临时工作区
+_tmp/
