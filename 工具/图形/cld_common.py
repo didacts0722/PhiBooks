@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 """因果回路图（CLD）共用机件：回路环面板／表头两栏／箭头标记／图例。
 
-为什么抽：第二个 CLD（欲望的生产）出现时，`ch19_cld.py` 的回路几何被整体复用
+为什么抽：第二个 CLD（想要的生产）出现时，`ch19_cld.py` 的回路几何被整体复用
 （rect_extent／ring_positions／loop_panel／header／markers）⇒ 按「同一份代码被复制
 第二次之前就该抽」收为共用件。见 docs/infra-audit.md 契约。
 

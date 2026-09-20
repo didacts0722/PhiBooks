@@ -63,7 +63,8 @@ WHITELIST = (
 
 # 义项 → (被检词, 视为"已限定"的邻近线索)
 RULES = {
-    "欲望": ["Begierde", "需要", "需求", "想要", "欲求", "自我意识"],
+    "欲望": ["Begierde", "需要", "需求", "想要", "欲求", "自我意识",
+             "否定对象", "满足即空虚"],   # 后两个是 Begierde 专属标记
     "承认": ["Anerkennung", "相互", "制度化", "自我意识", "承认学说",
              "认可", "接受", "确认", "认同", "识别", "辨认", "不予支持"],
 }
@@ -91,8 +92,12 @@ def count_file(path) -> dict:
     out = {}
     for i, ln in enumerate(lines):
         window = " ".join(lines[max(0, i - 1):i + 2])
+        # 书名内的字不归我们管（如《欲望与利益》《消费社会》）
+        titled = [(m.start(), m.end()) for m in re.finditer(r"《[^》]*》", ln)]
         for term, clues in RULES.items():
-            n = len(re.findall(term, ln))
+            hits = [m for m in re.finditer(term, ln)
+                    if not any(a <= m.start() < b for a, b in titled)]
+            n = len(hits)
             if not n:
                 continue
             if any(c in window for c in clues):

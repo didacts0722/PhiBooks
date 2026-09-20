@@ -1,21 +1,21 @@
 # -*- coding: utf-8 -*-
-"""生成「欲望的生产」因果回路图（自包含 HTML + 内联 SVG）。
+"""生成「想要的生产」因果回路图（自包含 HTML + 内联 SVG）。
 
-命题：**欲望不是外生常数，是回路的输出** —— 三个增强回路（R1/R2/R3）＋两个弱平衡回路（B1/B2）。
+命题：**想要不是外生常数，是回路的输出** —— 三个增强回路（R1/R2/R3）＋两个弱平衡回路（B1/B2）。
 叙事类型：**陷阱型**（自增强默认入阱，无外力则螺旋上升）。
 支配性判据：R★ 是存量且棘轮不回退（满足只上移基线、不回落）；B1 的刹车带延迟；B2 只在
 流动性约束处咬合 ⇒ R 压过 B，不是靠"非理性"，是靠**时滞与存量**。
 
-形式选型：定为 CLD（而非纵向管道/表格）——本模型的主体是**闭合回路**（欲望自我生产），
+形式选型：定为 CLD（而非纵向管道/表格）——本模型的主体是**闭合回路**（想要自我生产），
 只有一处非回路项（快乐），故按 MARGIN 六格面板布局，与 图_通论第19章_因果回路.html 同族。
 回路几何走共用件 cld_common.py；配色取自 viz_common 的验证色槽（红=R、蓝=B）。
 
-来源纪律：**本地锚** = 项目/现象学/承认学说.md（欲望=否定对象／满足即空虚／对象必须是
-另一个自我意识）＋ viewpoints/base.json 的 V23/V24/V28/V38；非本地材料（Girard 模仿欲望、
+来源纪律：**本地锚** = 项目/现象学/承认学说.md（欲望 Begierde=否定对象／满足即空虚／对象必须是
+另一个自我意识）＋ viewpoints/base.json 的 V23/V24/V28/V38；非本地材料（Girard 模仿欲求（mimetic desire）、
 鲍德里亚、Hirschman、拉康原文）一律标「对照锚（待补）」，不混入判据。
 
-用法：python 工具/图形/desire_production_cld.py
-产物：项目/政治经济学/图_欲望的生产_因果回路.html
+用法：python 工具/图形/want_production_cld.py
+产物：项目/政治经济学/图_想要的生产_因果回路.html
 """
 import sys
 from pathlib import Path
@@ -26,7 +26,7 @@ from viz_common import (FONT, INK, PALETTE, ROOT, css_vars, esc,  # noqa: E402
 from cld_common import (CLD_CSS, assert_loops, header_boxes,  # noqa: E402
                         legend_html, loop_panel, markers)
 
-OUT = str(ROOT / "项目" / "政治经济学" / "图_欲望的生产_因果回路.html")
+OUT = str(ROOT / "项目" / "政治经济学" / "图_想要的生产_因果回路.html")
 
 # ---------- 几何参数 ----------
 MARGIN = 28
@@ -95,22 +95,22 @@ LOOPS = [
     dict(id="R1", family="R", title="R1 · 参照点棘轮环（满足侧）",
          sub="满足即空虚：S 不留存，只把基线顶上去",
          verdict="负号 0 → R（增强）", pill="V28 个体层",
-         nodes=["欲望 D", "获取行为 A", "满足 S", "参照点 R★", "匮乏感 G"],
+         nodes=["想要 D", "获取行为 A", "满足 S", "参照点 R★", "匮乏感 G"],
          pol=["+", "+", "+", "+", "+"], stocks=RATCHET),
     dict(id="R2", family="R", title="R2 · 承认／模仿环（他者侧）",
-         sub="欲望=大他者的欲望：展示改基线，再回到自身",
+         sub="承认（Anerkennung）＝大他者的欲求",
          verdict="负号 0 → R（增强）", pill="V23 承认制度化",
-         nodes=["欲望 D", "展示 V", "他人欲望 O", "参照点 R★", "匮乏感 G"],
+         nodes=["想要 D", "展示 V", "他人欲求 O", "参照点 R★", "匮乏感 G"],
          pol=["+", "+", "+", "+", "+"], stocks=RATCHET),
-    dict(id="R3", family="R", title="R3 · 供给方生产欲望环",
-         sub="营销／新品／信贷可得性：欲望是被造出来的",
+    dict(id="R3", family="R", title="R3 · 供给方生产想要环",
+         sub="营销／新品／信贷可得性：想要是被造出来的",
          verdict="负号 0 → R（增强）", pill="V38 消费信贷",
-         nodes=["供给推力 P", "欲望 D", "获取行为 A", "支出 E", "利润 Π"],
+         nodes=["供给推力 P", "想要 D", "获取行为 A", "支出 E", "利润 Π"],
          pol=["+", "+", "+", "+", "+"], stocks=["利润 Π"], delay_at=0),
     dict(id="B1", family="B", title="B1 · 生理饱和环",
          sub="唯一的刹车：饱和滞后于获取",
          verdict="负号 1 → B（平衡）", pill="弱 · 带延迟", ghost=True,
-         nodes=["欲望 D", "获取行为 A", "满足 S"],
+         nodes=["想要 D", "获取行为 A", "满足 S"],
          pol=["+", "+", "−"], delay_at=1),
     dict(id="B2", family="B", title="B2 · 支付能力环",
          sub="只在流动性约束处咬合（富人可借贷）",
@@ -119,16 +119,16 @@ LOOPS = [
          pol=["+", "−", "+"], stocks=["可用资源"]),
 ]
 
-HEADER_TITLE = "欲望不是给定，是被生产的 —— 三个入口都通向同一个棘轮"
+HEADER_TITLE = "想要不是给定，是被生产的 —— 三个入口都通向同一个棘轮"
 HEADER_COLS = [
     ("① 常识／古典的立足点",
-     [("欲望 = 外生给定的心理常数 ⇒ 需求可当参数代入", False),
+     [("想要 = 外生给定的心理常数 ⇒ 需求可当参数代入", False),
       ("《通论》也把消费倾向列为三个心理因素之一", False),
-      ("于是「欲望正在被生产」这件事在模型里消失", False),
+      ("于是「想要正在被生产」这件事在模型里消失", False),
       ("V39 判据：这是把 B 类（行为）冒充 A 类（记账）", True)]),
-    ("② 本图的立足点（欲望 = 回路的输出）",
+    ("② 本图的立足点（想要 = 回路的输出）",
      [("R1 抬高基线：满足不留下，只上移参照点", False),
-      ("R2 由他者供给：欲望=大他者的欲望", False),
+      ("R2 由他者供给：欲求=大他者的欲求（désir）", False),
       ("R3 由供给方制造：营销／新品／消费信贷", False),
       ("⇒ 三个入口都不由个体掌握，故不可外生", True)]),
 ]
@@ -147,7 +147,7 @@ TABLE_ROWS = [
     ("R1", "增强", "0", "D→A→S→R★→G→D",
      "满足即空虚（S 不入存量，只抬基线）；V28 个体层"),
     ("R2", "增强", "0", "D→V→O→R★→G→D",
-     "欲望=大他者的欲望（ch4：对象必须是另一个自我意识）；V23 承认制度化"),
+     "欲求=大他者的欲求（désir）（ch4：对象必须是另一个自我意识）；V23 承认制度化"),
     ("R3", "增强", "0", "P→D→A→E→Π→P",
      "字面的「被生产」：营销／计划性淘汰／消费信贷；V38（接《通论》有效需求＝B 推论）"),
     ("B1", "平衡（弱）", "1", "D→A→S→D",
@@ -162,7 +162,7 @@ TABLE_ROWS = [
 def build():
     assert_loops(LOOPS)  # 极性奇偶律/重叠/溢出/出处 —— 生成前自检
     parts = []
-    parts.append(svg_open(W, H, "欲望的生产因果回路图：三个增强回路与两个弱平衡回路"))
+    parts.append(svg_open(W, H, "想要的生产因果回路图：三个增强回路与两个弱平衡回路"))
     parts.append(markers({"R": "var(--rloop)", "B": "var(--bloop)", "n": "var(--ring)"}))
     parts.append(svg_bg(W, H))
     parts.append(header_boxes(MARGIN, MARGIN, W - 2 * MARGIN, HEADER_H, HEADER_TITLE,
@@ -177,9 +177,9 @@ def build():
     parts.append("</svg>")
 
     html = shell(
-        title="欲望的生产 · 因果回路图",
-        h1="欲望不是给定，是被生产的 · 因果回路图",
-        subtitle="欲望不是外生常数，是回路的输出：三个<b>增强</b>回路（红）与两个<b>弱</b>平衡回路（蓝）。<br>"
+        title="想要的生产 · 因果回路图",
+        h1="想要不是给定，是被生产的 · 因果回路图",
+        subtitle="想要不是外生常数，是回路的输出：三个<b>增强</b>回路（红）与两个<b>弱</b>平衡回路（蓝）。<br>"
                  "负号数偶数为 R、奇数为 B；实线 = +，虚线 = −；▤ 是存量。<br>"
                  "支配性判据：R★ 是存量且棘轮不回退（B1 的刹车带延迟），B2 只在流动性约束处咬合。",
         svg="\n".join(parts),
@@ -189,10 +189,10 @@ def build():
         table_html=mk_table(["回路", "类型", "负号数", "环路", "判据与锚点"], TABLE_ROWS),
         footer="诠释性演示：本图只刻画结构关系（无实测数据，非经验预测）。\n"
                "配色取自 dataviz 验证色槽（红 = 增强 / 蓝 = 平衡），六查通过；颜色跟随实体，同实体同色。\n"
-               "本地锚：<code>项目/现象学/承认学说.md</code>（欲望=否定对象／满足即空虚／对象必须是另一个自我意识）；"
+               "本地锚：<code>项目/现象学/承认学说.md</code>（欲望 Begierde=否定对象／满足即空虚／对象必须是另一个自我意识）；"
                "<code>viewpoints/base.json</code> V23 承认制度化 · V24 尚且→已经是 · V28 欲望再生产机制 · V38 消费信贷。\n"
-               "对照锚（待补，非本地文献、未逐字对拍）：René Girard 模仿欲望、鲍德里亚《消费社会》、"
-               "Hirschman《欲望与利益》、拉康「欲望是大他者的欲望」原文出处。",
+               "对照锚（待补，非本地文献、未逐字对拍）：René Girard 模仿欲求（mimetic desire）、鲍德里亚《消费社会》、"
+               "Hirschman《欲望与利益》、拉康「欲求是大他者的欲求」（désir）原文出处。",
     )
     Path(OUT).parent.mkdir(parents=True, exist_ok=True)
     Path(OUT).write_text(html, encoding="utf-8")

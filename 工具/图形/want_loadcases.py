@@ -1,9 +1,9 @@
 # -*- coding: utf-8 -*-
-"""生成「欲望的生产」两张图（一个生成器、两个产物；数据同源）。
+"""生成「想要的生产」两张图（一个生成器、两个产物；数据同源）。
 
-① `图_欲望的生产_衡量骨架.html` —— 纵向脊：14 行的不可逆顺序，四条横贯带
+① `图_想要的生产_衡量骨架.html` —— 纵向脊：14 行的不可逆顺序，四条横贯带
    （⊘①不可通约／⊘②支付能力截断／R★存量／⊘③测量扰动）＋右侧逐行展开＋供能环徽标。
-② `图_欲望的生产_三工况矩阵.html` —— 同一骨架 × 三个事件（双十一／婚礼／凑首付·学区房），
+② `图_想要的生产_三工况矩阵.html` —— 同一骨架 × 三个事件（双十一／婚礼／凑首付·学区房），
    每格只放**机制名**；四条横贯带跨满三列。
 
 为什么拆两张（用户裁定"走两张"）：
@@ -18,7 +18,7 @@
 - 来源分层：引擎层＝A 本地锚；骨架层＝B 结构推论；格子里的机制名＝C 外部（页脚列对照锚待补）；
   **所有数字留空**（本地库无此类数据）。
 
-用法：python 工具/图形/desire_loadcases.py
+用法：python 工具/图形/want_loadcases.py
 """
 import sys
 from pathlib import Path
@@ -28,8 +28,8 @@ from viz_common import (FONT, INK, PALETTE, ROOT, esc, shell,  # noqa: E402
                         svg_open, table as mk_table)
 from cld_common import CLD_CSS, est_width, legend_html, wrap  # noqa: E402
 
-OUT_SPINE = str(ROOT / "项目" / "政治经济学" / "图_欲望的生产_衡量骨架.html")
-OUT_MATRIX = str(ROOT / "项目" / "政治经济学" / "图_欲望的生产_三工况矩阵.html")
+OUT_SPINE = str(ROOT / "项目" / "政治经济学" / "图_想要的生产_衡量骨架.html")
+OUT_MATRIX = str(ROOT / "项目" / "政治经济学" / "图_想要的生产_三工况矩阵.html")
 
 MARGIN = 26
 VARS = {**INK, "rloop": PALETTE["red"], "bloop": PALETTE["blue"],
@@ -57,13 +57,13 @@ ROWS = [
     dict(n=9, name="时间贴现", short="未来折成现在", layer="衡量", power="R3／B2",
          note="倒计时、定金、按揭都是把「以后」搬到「现在」的装置。"),
     dict(n=10, name="社会校准", short="他者入口", layer="衡量", power="R2",
-         note="他人的欲望成为我的输入（R2 的入口）——也是测量扰动最重的一行。"),
+         note="他人的欲求成为我的输入（R2 的入口）——也是测量扰动最重的一行。"),
     dict(n=11, name="表达为价格", short="WTP／影子价格", layer="价格", power="读数",
          note="快乐第一次有了数字：WTP（愿意且能够）／影子价格（从真实选择反推）。"),
     dict(n=12, name="制度读出", short="价格参数／选项表", layer="制度", power="C 类",
          note="数字读成制度：价格、利率、比例、划分。有些制度的作用就是让选项不存在。"),
     dict(n=13, band="break", name="断口③ 测量扰动",
-         note="你测的时候，被测的东西在变。此处不可直通——只能承认它变，并把它画进链路。"),
+         note="你测的时候，被测的东西在变。此处不可直通——只能接受它变，并把它画进链路。"),
     dict(n=14, name="反馈", short="R★ 更高 → 回到 1", layer="反馈", power="R1",
          note="闭环：这一轮的终点抬高下一轮的起点（R★ 上移）——回到第 1 行时，处境已经变了。"),
 ]
@@ -71,11 +71,11 @@ ROWS = [
 # ---------- 数据：三个工况 ----------
 CASES = [
     dict(key="I", name="Ⅰ · 脉冲", event="双十一", span="一天（预热约三周）",
-         loop="R3", loop_name="供给方生产欲望环",
+         loop="R3", loop_name="供给方生产想要环",
          constraint="约束被制度性绕开", b2="花呗／白条／分期——外置给未来的自己",
          b3="最强：榜单与直播改写偏好"),
     dict(key="II", name="Ⅱ · 仪式", event="一场婚礼", span="数月～一年",
-         loop="R2", loop_name="承认／模仿环",
+         loop="R2", loop_name="承认（Anerkennung）／模仿环",
          constraint="社会约束（行情／面子）", b2="六个钱包——外置给父母（V38 跨代转移）",
          b3="强：行情公布即抬价"),
     dict(key="III", name="Ⅲ · 长周期", event="凑首付·学区房", span="十年",
@@ -179,7 +179,7 @@ def fig_spine():
     H = int(y_bottom + MARGIN)
     n = len(ROWS)
     cx = S_NODE_X + S_NODE_W / 2
-    s = [svg_open(S_W, H, "欲望的生产·衡量骨架：14 行的不可逆顺序与四处横贯带")]
+    s = [svg_open(S_W, H, "想要的生产·衡量骨架：14 行的不可逆顺序与四处横贯带")]
 
     # 标题
     s.append(f'<text x="{MARGIN}" y="{MARGIN + 26}" font-size="19" font-weight="700" '
@@ -289,7 +289,7 @@ def fig_matrix():
     top = MARGIN + MATRIX_HEAD_H + MATRIX_COLHEAD_H + MATRIX_ROWHEAD_H
     shift = top - (MARGIN + S_HEAD_H)
     H = int(y_bottom + shift + MARGIN + 24)
-    s = [svg_open(M_W, H, "欲望的生产·三工况矩阵：同一骨架在三个事件上的读数")]
+    s = [svg_open(M_W, H, "想要的生产·三工况矩阵：同一骨架在三个事件上的读数")]
 
     s.append(f'<text x="{MARGIN}" y="{MARGIN + 26}" font-size="19" font-weight="700" '
              f'fill="var(--ink)" font-family=\'{FONT}\'>三工况矩阵 · 同一台机器，三种载荷</text>')
@@ -383,38 +383,38 @@ def build():
 
     svg1, h1, rows1 = fig_spine()
     html1 = shell(
-        title="欲望的生产 · 衡量骨架",
+        title="想要的生产 · 衡量骨架",
         h1="衡量的骨架 · 14 行的不可逆顺序",
         subtitle="快乐怎样变成价格：<b>14 行的不可逆顺序</b>＋<b>四条横贯带</b>（三处断口 ＋ 一个存量）。<br>"
                  "断口处不可直通，只能绕——绕法见《三工况矩阵》。",
         svg=svg1, vars_map=VARS, extra_css=CLD_CSS, legend=legend_html(LEGEND[:2] + LEGEND[4:]),
         table_html=mk_table(["行", "名称", "短语", "供能环", "类型", "说明"], rows1),
         footer="本图是**骨架层（B 结构推论）**：衡量动作的顺序与断口位置来自本地模型，非实测数据、非经验预测。<br>"
-               "本地锚（A）：<code>项目/现象学/承认学说.md</code>（欲望=否定对象／满足即空虚）、"
+               "本地锚（A）：<code>项目/现象学/承认学说.md</code>（欲望 Begierde=否定对象／满足即空虚）、"
                "<code>viewpoints/base.json</code> V23/V24/V28/V38、<code>项目/现象学/notes/ch4.json</code>。<br>"
-               "引擎详版：<code>图_欲望的生产_因果回路.html</code>；三工况读数：<code>图_欲望的生产_三工况矩阵.html</code>。",
+               "引擎详版：<code>图_想要的生产_因果回路.html</code>；三工况读数：<code>图_想要的生产_三工况矩阵.html</code>。",
     )
     Path(OUT_SPINE).write_text(html1, encoding="utf-8")
 
     svg2, h2, rows2 = fig_matrix()
     judge = [
-        ("Ⅰ 脉冲 · 双十一", "R3 供给方生产欲望环", "约束被制度性绕开（花呗／白条／分期）", "断口③最强"),
-        ("Ⅱ 仪式 · 一场婚礼", "R2 承认／模仿环", "社会约束（行情／面子）；六个钱包消化②", "断口①最锋利"),
+        ("Ⅰ 脉冲 · 双十一", "R3 供给方生产想要环", "约束被制度性绕开（花呗／白条／分期）", "断口③最强"),
+        ("Ⅱ 仪式 · 一场婚礼", "R2 承认（Anerkennung）／模仿环", "社会约束（行情／面子）；六个钱包消化②", "断口①最锋利"),
         ("Ⅲ 长周期 · 凑首付·学区房", "B2 支付能力环 ＋ C 类处境", "硬约束（限购／首付／户籍）", "断口②硬截断"),
         ("结构项（三列同有）", "R1 参照点棘轮环", "参照点只上不下——棘轮在全图横贯", "断口位置不变"),
     ]
     drawers = [
-        ("A 记账", "定义与恒等式", "换个写法仍成立 ⇒ 不是理论", "「欲望」被当成外生常数写进模型时，它被当成了 A 类"),
+        ("A 记账", "定义与恒等式", "换个写法仍成立 ⇒ 不是理论", "「想要」被当成外生常数写进模型时，它被当成了 A 类"),
         ("B 行为", "函数形状（可错，战场）", "有斜率、有阈值、有符号", "本图 14 行里凡是「会被外部接管」的行都属这里（满减即一例）"),
         ("C 处境", "约束：决定哪些选择不存在", "删选项，不改偏好", "限购／首付比例／户籍；也是「穷人标价更低」的上游"),
     ]
     irre = [
         ("① 不一致", "前后偏好矛盾／算错", "是（可用「更理性」治）", "回路之外——排序与估量步骤出错"),
         ("② 不可通约", "快乐无法与别的东西换算", "不是", "断口①；A→S 与 R★→G 之间没有共同单位"),
-        ("③ 被生产", "欲望来自他者与供给方", "不是个体缺陷", "R2 ＋ R3；把③记在个体账上＝科目记错（V39）"),
+        ("③ 被生产", "想要来自他者与供给方", "不是个体缺陷", "R2 ＋ R3；把③记在个体账上＝科目记错（V39）"),
     ]
     html2 = shell(
-        title="欲望的生产 · 三工况矩阵",
+        title="想要的生产 · 三工况矩阵",
         h1="三工况矩阵 · 同一台机器，三种载荷",
         subtitle="同一副骨架（14 行）× 三个事件（双十一／一场婚礼／凑首付·学区房）。<br>"
                  "变的是事件与绕法；<b>不变的是断口的位置</b>——它随结构走，不随事件走。",
@@ -428,8 +428,8 @@ def build():
                "<b>格子里的机制名＝C 外部</b>（非本地材料、未逐字对拍）。<br>"
                "数字纪律：全图无数字，不作经验预测——本地库没有这类数据，有据再填。<br>"
                "对照锚（待补）：双十一活动规则与分期产品条款、彩礼／份子钱行情统计、限购与首付比例政策、"
-               "学区划分与学区溢价研究、Girard 模仿欲望、鲍德里亚《消费社会》、Hirschman《欲望与利益》、"
-               "拉康「欲望是大他者的欲望」原文出处。",
+               "学区划分与学区溢价研究、Girard 模仿欲求（mimetic desire）、鲍德里亚《消费社会》、Hirschman《欲望与利益》、"
+               "拉康「欲求是大他者的欲求」（désir）原文出处。",
     )
     Path(OUT_MATRIX).write_text(html2, encoding="utf-8")
     print("wrote", OUT_SPINE, len(html1), "chars")
