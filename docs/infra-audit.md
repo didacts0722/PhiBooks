@@ -105,10 +105,11 @@ notes + extracted（只读）                 入：只读
 ```
 工具/                        ← ③ 工具（按能力分，不按作品分）
 ├── 文献/    （暂缓：pdf_toc.py · keynes_gt_text.py · fetch_zhihu.py 暂不搬）
-├── 图形/    viz_common.py ← **本次新建**：CSS 变量生成／验证色槽／esc·clip／无障碍表格／页面外壳
-│            ch19_cld.py · pheno_ch4_chain.py ← 改为 import viz_common（自 工具/ 移入）
-├── 校验/    ← **本次新建**（一等公民，进 git，可复跑）
-│            引文对拍.py · 图结构.py · 全跑.py
+├── 图形/    ✅ viz_common.py：CSS 变量生成（css_vars）／验证色槽（PALETTE·INK）／esc·clip／
+│            svg_open·svg_bg／无障碍表格（table）／页面外壳（shell）
+│            ✅ ch19_cld.py · pheno_ch4_chain.py：已改为 import viz_common，并自 工具/ 移入
+├── 校验/    ✅ 一等公民，进 git，可复跑
+│            引文对拍.py · 图结构.py · 产物对拍.py · 全跑.py
 └── 一次性/  （保持现状：归档但保留可用，已带数据源状态表）
 ```
 
@@ -142,7 +143,7 @@ notes + extracted（只读）                 入：只读
 |---|---|---|---|
 | 1 | 链路图可画 | 见第三节（四流） | ✅ |
 | 2 | 引文对拍一键跑通四个构建器 | `python 工具/校验/全跑.py`；源不在时 SKIP 不崩 | ✅ **PASS 9 ｜ SKIP 0 ｜ FAIL 0**（现象学 182/182、小逻辑 86/86、法哲学 67/67、巴门尼德 17/17；图结构 2/2；术语 550 条通过；观点库 PASS；注释版结构 标签配平 PASS＋未命中 0） |
-| 3 | 图形两个生成器共用 `viz_common.py` | 前后产物 diff | ⏳ **未做**（本轮范围外，见暂缓项 A） |
+| 3 | 图形两个生成器共用 `viz_common.py` | `python 工具/校验/产物对拍.py <基线> <新>` | ✅ **SVG 子串逐字一致**（ch19 33111／ch4 16713 字符）；外壳仅 CSS 逐行化＋ch4 表格 padding 7→8px 统一 |
 | 4 | `_tmp/` 不再入库 | `git ls-files _tmp` 为空；磁盘保留 | ✅ 0 入库／61 文件仍在磁盘 |
 | 5 | 默认策略标注 | 审计 C 的 7/8 项 | ✅ 见第八节（本仓库无根 README，暂以契约第八节为准；建根 README 列暂缓项 B） |
 
@@ -163,7 +164,7 @@ notes + extracted（只读）                 入：只读
 
 | # | 项 | 理由 | 触发条件 |
 |---|---|---|---|
-| A | 抽 `工具/图形/viz_common.py`，两个生成器改为 import | 本轮已完成校验层（F1 优先）；图形去重属第二优先 | 写第三个图形生成器之前（ch5/ch6 阶梯图已在计划内） |
+| ~~A~~ | ~~抽 `工具/图形/viz_common.py`，两生成器改为 import~~ | **已完成** 2026-09-06（见验收 3；腾出的公共层：色槽／`esc`·`clip`／`css_vars`／`svg_open`·`svg_bg`／`table`／`shell`） | — |
 | B | 建仓库根 `README.md` | 本仓库无根 README；默认策略暂以契约第八节为准 | 下次需要"新人入口"时 |
 | C | 拆 `verify_ch123.py` 内部对 `validate_viewpoints.py` 的重复调用 | 根目录脚本本轮不动（最小侵入），已在 `全跑.py` 注释记录 | 搬根目录脚本时 |
 | D | 图形生成器的**引文对拍**（图内引文 vs 原文） | 需各生成器自带 `--check`；本轮图结构校验只覆盖 SVG/HTML | 契约 A 项同批 |

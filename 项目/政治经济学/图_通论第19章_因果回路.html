@@ -5,25 +5,41 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>《通论》第19章 · 因果回路图</title>
 <style>
-
 :root{
-  --page:#f9f9f7; --surface:#fcfcfb; --ink:#0b0b0b; --ink2:#52514e;
-  --muted:#898781; --hair:#e1e0d9; --ring:#c3c2b7;
-  --rloop:#e34948; --bloop:#2a78d6;
+  --page:#f9f9f7;
+  --surface:#fcfcfb;
+  --ink:#0b0b0b;
+  --ink2:#52514e;
+  --muted:#898781;
+  --hair:#e1e0d9;
+  --ring:#c3c2b7;
+  --rloop:#e34948;
+  --bloop:#2a78d6;
 }
 @media (prefers-color-scheme: dark){
   :root:not([data-theme="light"]){
-    --page:#0d0d0d; --surface:#1a1a19; --ink:#ffffff; --ink2:#c3c2b7;
-    --muted:#898781; --hair:#2c2c2a; --ring:#383835;
-    --rloop:#e66767; --bloop:#3987e5;
+    --page:#0d0d0d;
+    --surface:#1a1a19;
+    --ink:#ffffff;
+    --ink2:#c3c2b7;
+    --muted:#898781;
+    --hair:#2c2c2a;
+    --ring:#383835;
+    --rloop:#e66767;
+    --bloop:#3987e5;
   }
 }
 :root[data-theme="dark"]{
-  --page:#0d0d0d; --surface:#1a1a19; --ink:#ffffff; --ink2:#c3c2b7;
-  --muted:#898781; --hair:#2c2c2a; --ring:#383835;
-  --rloop:#e66767; --bloop:#3987e5;
+  --page:#0d0d0d;
+  --surface:#1a1a19;
+  --ink:#ffffff;
+  --ink2:#c3c2b7;
+  --muted:#898781;
+  --hair:#2c2c2a;
+  --ring:#383835;
+  --rloop:#e66767;
+  --bloop:#3987e5;
 }
-
 *{box-sizing:border-box}
 body{margin:0;padding:24px;background:var(--page);color:var(--ink);
   font-family:system-ui, -apple-system, "Segoe UI", "Microsoft YaHei", sans-serif;font-size:14px;line-height:1.6}
@@ -31,14 +47,15 @@ h1{font-size:20px;margin:0 0 6px}
 .sub{color:var(--ink2);font-size:13px;margin:0 0 18px}
 .card{background:var(--surface);border:1px solid var(--hair);border-radius:12px;
   padding:16px;margin:18px 0;overflow-x:auto}
-.legend{display:flex;flex-wrap:wrap;gap:18px;align-items:center;font-size:12.5px;color:var(--ink2)}
-.key{display:inline-flex;align-items:center;gap:7px}
-.sw{width:22px;height:0;border-top-width:3px;border-top-style:solid;display:inline-block}
 table{border-collapse:collapse;width:100%;font-size:12.5px}
 th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--hair);vertical-align:top}
 th{color:var(--muted);font-weight:600}
-td:first-child{font-weight:700;white-space:nowrap}
 footer{color:var(--muted);font-size:12px;margin-top:18px}
+code{font-size:12px}
+.legend{display:flex;flex-wrap:wrap;gap:18px;align-items:center;font-size:12.5px;color:var(--ink2)}
+.key{display:inline-flex;align-items:center;gap:7px}
+.sw{width:22px;height:0;border-top-width:3px;border-top-style:solid;display:inline-block}
+td:first-child{font-weight:700;white-space:nowrap}
 </style>
 </head>
 <body>

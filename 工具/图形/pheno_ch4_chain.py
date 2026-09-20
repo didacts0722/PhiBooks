@@ -17,8 +17,14 @@
 产物：项目/现象学/图_第四章_概念链与演绎链.html
 """
 import os
+import sys
+from pathlib import Path
 
-OUT = os.path.join("项目", "现象学", "图_第四章_概念链与演绎链.html")
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from viz_common import (FONT, INK, PALETTE, ROOT, clip, css_vars, esc,  # noqa: E402
+                        shell, svg_bg, svg_open, table as mk_table)
+
+OUT = str(ROOT / "项目" / "现象学" / "图_第四章_概念链与演绎链.html")
 
 # ---------------- 几何 ----------------
 MARGIN = 28
@@ -80,29 +86,14 @@ BANDS = [
      "斯多亚 → 怀疑 → 苦恼意识｜场所＝自身内二重化（in sich gedoppelt）", "var(--eng-fail)"),
 ]
 
-CSS = """
-:root{
-  --page:#f9f9f7; --surface:#fcfcfb; --ink:#0b0b0b; --ink2:#52514e;
-  --muted:#898781; --hair:#e1e0d9; --ring:#c3c2b7;
-  --eng-set:#2a78d6; --eng-judge:#eb6834; --eng-syll:#1baf7a; --eng-fail:#d03b3b;
+# 颜色角色 → 验证色槽（蓝=设定／橙=判断／青=推论；收束失败用状态色 critical，语义独立）
+VARS = {
+    **INK,
+    "eng-set": PALETTE["blue"],
+    "eng-judge": PALETTE["orange"],
+    "eng-syll": PALETTE["aqua"],
+    "eng-fail": PALETTE["critical"],
 }
-@media (prefers-color-scheme: dark){
-  :root:not([data-theme="light"]){
-    --page:#0d0d0d; --surface:#1a1a19; --ink:#ffffff; --ink2:#c3c2b7;
-    --muted:#898781; --hair:#2c2c2a; --ring:#383835;
-    --eng-set:#3987e5; --eng-judge:#d95926; --eng-syll:#199e70; --eng-fail:#e66767;
-  }
-}
-:root[data-theme="dark"]{
-  --page:#0d0d0d; --surface:#1a1a19; --ink:#ffffff; --ink2:#c3c2b7;
-  --muted:#898781; --hair:#2c2c2a; --ring:#383835;
-  --eng-set:#3987e5; --eng-judge:#d95926; --eng-syll:#199e70; --eng-fail:#e66767;
-}
-"""
-
-
-def esc(s):
-    return s.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")
 
 
 def ecolor(code):
@@ -118,11 +109,9 @@ def build():
     band_h = [(b - a) * ROW_H + BAND_PAD * 2 for a, b, *_ in BANDS]
     H = MARGIN * 2 + HEADER_H + sum(band_h) + TRANS_H
     s = []
-    s.append(
-        f'<svg viewBox="0 0 {W} {H}" width="100%" role="img" '
-        f'aria-label="《精神现象学》第四章概念链与演绎链：11 个形态按原文顺序排列，标注引擎环节与分裂的场所" '
-        f'xmlns="http://www.w3.org/2000/svg" font-family=\'{FONT}\'>')
-    s.append(f'<rect x="0" y="0" width="{W}" height="{H}" fill="var(--page)"/>')
+    s.append(svg_open(
+        W, H, "《精神现象学》第四章概念链与演绎链：11 个形态按原文顺序排列，标注引擎环节与分裂的场所"))
+    s.append(svg_bg(W, H))
 
     # ---------- 顶栏 ----------
     hy = MARGIN
@@ -222,60 +211,35 @@ def build():
     s.append("</svg>")
 
     rows_html = "\n".join(
-        "<tr><td>%d</td><td>%s</td><td>%s</td><td>%s</td><td>%s<br><span style='color:#898781'>%s</span></td>"
+        "<tr><td>%d</td><td>%s</td><td>%s</td><td>%s</td>"
+        "<td>%s<br><span style='color:var(--muted)'>%s</span></td>"
         "<td style='font-style:italic'>“%s”</td></tr>"
         % (i + 1, esc(n), esc(p), esc(e), esc(cn), esc(l), esc(q))
         for i, (n, p, q, code, e, (cn, l)) in enumerate(ROWS))
+    table_html = (
+        "<table>\n"
+        "<thead><tr><th>#</th><th>形态</th><th>页</th><th>引擎环节</th>"
+        "<th>分裂的场所</th><th>下规定句</th></tr></thead>\n"
+        "<tbody>\n%s\n</tbody>\n</table>" % rows_html)
 
-    html = f"""<!DOCTYPE html>
-<html lang="zh-CN" data-theme="dark">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>《精神现象学》第四章 · 概念链与演绎链</title>
-<style>
-{CSS}
-*{{box-sizing:border-box}}
-body{{margin:0;padding:24px;background:var(--page);color:var(--ink);
-  font-family:{FONT};font-size:14px;line-height:1.6}}
-h1{{font-size:20px;margin:0 0 6px}}
-.sub{{color:var(--ink2);font-size:13px;margin:0 0 18px}}
-.card{{background:var(--surface);border:1px solid var(--hair);border-radius:12px;
-  padding:16px;margin:18px 0;overflow-x:auto}}
-table{{border-collapse:collapse;width:100%;font-size:12.5px}}
-th,td{{text-align:left;padding:7px 10px;border-bottom:1px solid var(--hair);vertical-align:top}}
-th{{color:var(--muted);font-weight:600}}
-td:first-child{{color:var(--muted)}}
-footer{{color:var(--muted);font-size:12px;margin-top:18px}}
-code{{font-size:12px}}
-</style>
-</head>
-<body>
-<h1>《精神现象学》第四章 · 概念链与演绎链</h1>
-<p class="sub">纵轴＝概念链（11 个形态，原文顺序）；横向两轨＝引擎环节（演绎链）与分裂的场所。
-引文取<strong>下规定句</strong>而非修辞句；分裂的场所用黑格尔自己的词
-（Gegensatz → Verdopplung → in sich gedoppelt）。数据源 <code>项目/现象学/notes/ch4.json</code>。</p>
-<div class="card">
-{chr(10).join(s)}
-</div>
-<div class="card">
-<table>
-<thead><tr><th>#</th><th>形态</th><th>页</th><th>引擎环节</th><th>分裂的场所</th><th>下规定句</th></tr></thead>
-<tbody>
-{rows_html}
-</tbody>
-</table>
-</div>
-<footer>诠释性演示：只刻画结构关系，无实测数据，非经验预测。
-配色取自 dataviz 验证色槽（蓝=设定／橙=判断／青=推论；收束失败用状态色 critical 语义独立），
-<code>--pairs all</code> 双模式六查通过；浅色下 aqua 对比度触发 relief 规则 ⇒ 徽标均带文字标签并另附本表。
-引文逐字对拍本地德文本（<code>原文/黑格尔/Phänomenologie_des_Geistes/extracted/</code>）。</footer>
-</body>
-</html>
-"""
-    os.makedirs(os.path.dirname(OUT), exist_ok=True)
-    with open(OUT, "w", encoding="utf-8", newline="\n") as f:
-        f.write(html)
+    html = shell(
+        title="《精神现象学》第四章 · 概念链与演绎链",
+        h1="《精神现象学》第四章 · 概念链与演绎链",
+        subtitle="纵轴＝概念链（11 个形态，原文顺序）；横向两轨＝引擎环节（演绎链）与分裂的场所。\n"
+                 "引文取<strong>下规定句</strong>而非修辞句；分裂的场所用黑格尔自己的词\n"
+                 "（Gegensatz → Verdopplung → in sich gedoppelt）。数据源 "
+                 "<code>项目/现象学/notes/ch4.json</code>。",
+        svg="\n".join(s),
+        vars_map=VARS,
+        extra_css="td:first-child{color:var(--muted)}",
+        table_html=table_html,
+        footer="诠释性演示：只刻画结构关系，无实测数据，非经验预测。\n"
+               "配色取自 dataviz 验证色槽（蓝=设定／橙=判断／青=推论；收束失败用状态色 critical 语义独立），\n"
+               "<code>--pairs all</code> 双模式六查通过；浅色下 aqua 对比度触发 relief 规则 ⇒ 徽标均带文字标签并另附本表。\n"
+               "引文逐字对拍本地德文本（<code>原文/黑格尔/Phänomenologie_des_Geistes/extracted/</code>）。",
+    )
+    Path(OUT).parent.mkdir(parents=True, exist_ok=True)
+    Path(OUT).write_text(html, encoding="utf-8")
     print("wrote %s  %d chars; canvas %dx%d" % (OUT, len(html), W, H))
 
 
