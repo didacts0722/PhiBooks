@@ -55,6 +55,32 @@ def est_width(s: str, size: float) -> float:
     return sum(size if ord(c) > 0x2E80 else size * 0.55 for c in s)
 
 
+def wrap(text: str, size: float, maxw: float, max_lines: int = None) -> list:
+    """按粗估宽度折行（CJK 全宽）；优先在标点处断。给定 max_lines 则超行即报错。
+
+    与 `est_width` **共用同一把尺子**：折行宽度与断言宽度同源，否则会出现
+    「断言说放得下、图上却溢出」——这类不一致在无头环境里看不见。
+    """
+    lines, cur = [], ""
+    for ch in text:
+        if cur and est_width(cur + ch, size) > maxw:
+            cut = -1
+            for p in ("；", "，", "、", "／", "：", "（", " "):
+                cut = max(cut, cur.rfind(p))
+            if cut >= len(cur) * 0.55:
+                lines.append(cur[:cut + 1])
+                cur = cur[cut + 1:]
+            else:
+                lines.append(cur)
+                cur = ""
+        cur += ch
+    if cur:
+        lines.append(cur)
+    if max_lines is not None and len(lines) > max_lines:
+        raise ValueError("文本需 %d 行 > 上限 %d 行：%s" % (len(lines), max_lines, text))
+    return lines
+
+
 def assert_loops(loops, geo=None) -> None:
     """模型层自检：生成前跑，错在生成时炸，不靠人眼看图。
 

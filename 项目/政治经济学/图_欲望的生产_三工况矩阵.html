@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>欲望的生产 · 三工况矩阵</title>
+<style>
+:root{
+  --page:#f9f9f7;
+  --surface:#fcfcfb;
+  --ink:#0b0b0b;
+  --ink2:#52514e;
+  --muted:#898781;
+  --hair:#e1e0d9;
+  --ring:#c3c2b7;
+  --rloop:#e34948;
+  --bloop:#2a78d6;
+  --brk:#d03b3b;
+  --stock:#4a3aa7;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --page:#0d0d0d;
+    --surface:#1a1a19;
+    --ink:#ffffff;
+    --ink2:#c3c2b7;
+    --muted:#898781;
+    --hair:#2c2c2a;
+    --ring:#383835;
+    --rloop:#e66767;
+    --bloop:#3987e5;
+    --brk:#d03b3b;
+    --stock:#9085e9;
+  }
+}
+:root[data-theme="dark"]{
+  --page:#0d0d0d;
+  --surface:#1a1a19;
+  --ink:#ffffff;
+  --ink2:#c3c2b7;
+  --muted:#898781;
+  --hair:#2c2c2a;
+  --ring:#383835;
+  --rloop:#e66767;
+  --bloop:#3987e5;
+  --brk:#d03b3b;
+  --stock:#9085e9;
+}
+*{box-sizing:border-box}
+body{margin:0;padding:24px;background:var(--page);color:var(--ink);
+  font-family:system-ui, -apple-system, "Segoe UI", "Microsoft YaHei", sans-serif;font-size:14px;line-height:1.6}
+h1{font-size:20px;margin:0 0 6px}
+.sub{color:var(--ink2);font-size:13px;margin:0 0 18px}
+.card{background:var(--surface);border:1px solid var(--hair);border-radius:12px;
+  padding:16px;margin:18px 0;overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:12.5px}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--hair);vertical-align:top}
+th{color:var(--muted);font-weight:600}
+footer{color:var(--muted);font-size:12px;margin-top:18px}
+code{font-size:12px}
+.legend{display:flex;flex-wrap:wrap;gap:18px;align-items:center;font-size:12.5px;color:var(--ink2)}
+.key{display:inline-flex;align-items:center;gap:7px}
+.sw{width:22px;height:0;border-top-width:3px;border-top-style:solid;display:inline-block}
+td:first-child{font-weight:700;white-space:nowrap}
+</style>
+</head>
+<body>
+<h1>三工况矩阵 · 同一台机器，三种载荷</h1>
+<p class="sub">同一副骨架（14 行）× 三个事件（双十一／一场婚礼／凑首付·学区房）。<br>变的是事件与绕法；<b>不变的是断口的位置</b>——它随结构走，不随事件走。</p>
+<div class="card">
+<svg viewBox="0 0 1484 1318" width="100%" role="img" aria-label="欲望的生产·三工况矩阵：同一骨架在三个事件上的读数" xmlns="http://www.w3.org/2000/svg" font-family='system-ui, -apple-system, "Segoe UI", "Microsoft YaHei", sans-serif'>
+<text x="26" y="52" font-size="19" font-weight="700" fill="var(--ink)" font-family='system-ui, -apple-system, "Segoe UI", "Microsoft YaHei", sans-serif'>三工况矩阵 · 同一台机器，三种载荷</text>
+<text x="26" y="76" font-size="11.5" fill="var(--ink2)" font-family='system-ui, -apple-system, "Segoe UI", "Microsoft YaHei", sans-serif'>行＝衡量的骨架（顺序同《衡量骨架》图）；列＝三个事件。格子里只放机制名，不放情绪。</text>
+<text x="26" y="93" font-size="11.5" fill="var(--ink2)" font-family='system-ui, -apple-system, "Segoe UI", "Microsoft YaHei", sans-serif'>四个工况问题：Ⅰ 由 R3 承力（供给方生产）｜Ⅱ 由 R2 承力（他者供给）｜Ⅲ 由 B2 承力（硬约束）。</text>
+<text x="26" y="110" font-size="11.5" fill="var(--ink2)" font-family='system-ui, -apple-system, "Segoe UI", "Microsoft YaHei", sans-serif'>四条横向带跨满三列＝结构项：断口的位置不随事件变，只随结构变；变的只是绕法。</text>
+<rect x="272" y="118" width="390" height="132" rx="10" fill="var(--surface)" stroke="var(--hair)" stroke-width="1.4"/>
+<text x="284" y="142" font-size="13" font-weight="700" fill="var(--ink)" font-family='system-ui, -apple-system, "Segoe UI", "Microsoft YaHei", sans-serif'>Ⅰ · 脉冲 · 双十一</text>
+<text x="284" y="160" font-size="11" fill="var(--muted)" font-family='system-ui, -apple-system, "Segoe UI", "Microsoft YaHei", sans-serif'>时相尺度：一天（预热约三周）</text>
+<rect x="284" y="168" width="124" height="20" rx="10" fill="none" stroke="var(--rloop)" stroke-width="1.2"/><text x="346" y="182" font-size="11" fill="var(--rloop)" text-anchor="middle" font-family='system-ui, -apple-system, "Segoe UI", "Microsoft YaHei", sans-serif'>R3 供给方生产欲望环</text>
+<text x="284" y="204" font-size="10.5" fill="var(--ink2)" font-family='system-ui, -apple-system, "Segoe UI", "Microsoft YaHei", sans-serif'>约束：约束被制度性绕开</text>
+<text x="284" y="219" font-size="10.5" fill="var(--ink2)" font-family='system-ui, -apple-system, "Segoe UI", "Microsoft YaHei", sans-serif'>断口②绕法：花呗／白条／分期——外置给未来的自己</text>
+<text x="284" y="234" font-size="10.5" fill="var(--ink2)" font-family='system-ui, -apple-system, "Segoe UI", "Microsoft YaHei", sans-serif'>断口③强度：最强：榜单与直播改写偏好</text>
+<rect x="670" y="118" width="390" height="132" rx="10" fill="var(--surface)" stroke="var(--hair)" stroke-width="1.4"/>
+<text x="682" y="142" font-size="13" font-weight="700" fill="var(--ink)" font-family='system-ui, -apple-system, "Segoe UI", "Microsoft YaHei", sans-serif'>Ⅱ · 仪式 · 一场婚礼</text>
+<text x="682" y="160" font-size="11" fill="var(--muted)" font-family='system-ui, -apple-system, "Segoe UI", "Microsoft YaHei", sans-serif'>时相尺度：数月～一年</text>
+<rect x="682" y="168" width="102" height="20" rx="10" fill="none" stroke="var(--rloop)" stroke-width="1.2"/><text x="733" y="182" font-size="11" fill="var(--rloop)" text-anchor="middle" font-family='system-ui, -apple-system, "Segoe UI", "Microsoft YaHei", sans-serif'>R2 承认／模仿环</text>
+<text x="682" y="204" font-size="10.5" fill="var(--ink2)" font-family='system-ui, -apple-system, "Segoe UI", "Microsoft YaHei", sans-serif'>约束：社会约束（行情／面子）</text>
+<text x="682" y="219" font-size="10.5" fill="var(--ink2)" font-family='system-ui, -apple-system, "Segoe UI", "Microsoft YaHei", sans-serif'>断口②绕法：六个钱包——外置给父母（V38 跨代转移）</text>
+<text x="682" y="234" font-size="10.5" fill="var(--ink2)" font-family='system-ui, -apple-system, "Segoe UI", "Microsoft YaHei", sans-serif'>断口③强度：强：行情公布即抬价</text>
+<rect x="1068" y="118" width="390" height="132" rx="10" fill="var(--surface)" stroke="var(--hair)" stroke-width="1.4"/>
+<text x="1080" y="142" font-size="13" font-weight="700" fill="var(--ink)" font-family='system-ui, -apple-system, "Segoe UI", "Microsoft YaHei", sans-serif'>Ⅲ · 长周期 · 凑首付·学区房</text>
+<text x="1080" y="160" font-size="11" fill="var(--muted)" font-family='system-ui, -apple-system, "Segoe UI", "Microsoft YaHei", sans-serif'>时相尺度：十年</text>
+<rect x="1080" y="168" width="159" height="20" rx="10" fill="none" stroke="var(--bloop)" stroke-width="1.2"/><text x="1160" y="182" font-size="11" fill="var(--bloop)" text-anchor="middle" font-family='system-ui, -apple-system, "Segoe UI", "Microsoft YaHei", sans-serif'>B2 支付能力环 ＋ C 类处境</text>
+<text x="1080" y="204" font-size="10.5" fill="var(--ink2)" font-family='system-ui, -apple-system, "Segoe UI", "Microsoft YaHei", sans-serif'>约束：硬约束（限购／首付／户籍）</text>
+<text x="1080" y="219" font-size="10.5" fill="var(--ink2)" font-family='system-ui, -apple-system, "Segoe UI", "Microsoft YaHei", sans-serif'>断口②绕法：无处可去——直接掉出局</text>
+<text x="1080" y="234" font-size="10.5" fill="var(--ink2)" font-family='system-ui, -apple-system, "Segoe UI", "Microsoft YaHei", sans-serif'>断口③强度：中：价格指数改写预期</text>
+<text x="282" y="271" font-size="11" fill="var(--muted)" font-family='system-ui, -apple-system, "Segoe UI", "Microsoft YaHei", sans-serif'>工况 I</text>
+<text x="680" y="271" font-size="11" fill="var(--muted)" font-family='system-ui, -apple-system, "Segoe UI", "Microsoft YaHei", sans-serif'>工况 II</text>
+<text x="1078" y="271" font-size="11" fill="var(--muted)" font-family='system-ui, -apple-system, "Segoe UI", "Microsoft YaHei", sans-serif'>工况 III</text>
+<text x="26" y="271" font-size="11" fill="var(--muted)" font-family='system-ui, -apple-system, "Segoe UI", "Microsoft YaHei", sans-serif'>行（自上而下不可逆）</text>
+<text x="38" y="306" font-size="12.5" font-weight="700" fill="var(--ink)" font-family='system-ui, -apple-system, "Segoe UI", "Microsoft YaHei", sans-serif'>1 处境</text>
+<text x="38" y="324" font-size="10.5" fill="var(--muted)" font-family='system-ui, -apple-system, "Segoe UI", "Microsoft YaHei", sans-serif'>哪些选择不存在</text>
+<rect x="272" y="284" width="390" height="63" rx="6" fill="var(--page)" stroke="var(--hair)" stroke-width="1"/>
+<text x="282" y="320" font-size="11.5" fill="var(--ink2)" font-family='system-ui, -apple-system, "Segoe UI", "Microsoft YaHei", sans-serif'>预售只此一日；规则给定不可议价；「不买就等一年」</text>
+<rect x="670" y="284" width="390" height="63" rx="6" fill="var(--page)" stroke="var(--hair)" stroke-width="1"/>
+<text x="680" y="320" font-size="11.5" fill="var(--ink2)" font-family='system-ui, -apple-system, "Segoe UI", "Microsoft YaHei", sans-serif'>办不办不由一人定（父母／单位／风俗）；行情既定</text>
+<rect x="1068" y="284" width="390" height="63" rx="6" fill="var(--page)" stroke="var(--hair)" stroke-width="1"/>
+<text x="1078" y="320" font-size="11.5" fill="var(--ink2)" font-family='system-ui, -apple-system, "Segoe UI", "Microsoft YaHei", sans-serif'>限购／首付比例／户籍＝让选项不存在（C 类教科书）</text>
+<line x1="272" y1="349" x2="662" y2="349" stroke="var(--hair)" stroke-width="1"/>
+<line x1="670" y1="349" x2="1060" y2="349" stroke="var(--hair)" stroke-width="1"/>
+<line x1="1068" y1="349" x2="1458" y2="349" stroke="var(--hair)" stroke-width="1"/>
+<text x="38" y="380" font-size="12.5" font-weight="700" fill="var(--ink)" font-family='system-ui, -apple-system, "Segoe UI", "Microsoft YaHei", sans-serif'>2 需要的形成</text>
+<text x="38" y="398" font-size="10.5" fill="var(--muted)" font-family='system-ui, -apple-system, "Segoe UI", "Microsoft YaHei", sans-serif'>生理 × 社会</text>
+<rect x="272" y="358" width="390" height="63" rx="6" fill="var(--page)" stroke="var(--hair)" stroke-width="1"/>
+<text x="282" y="394" font-size="11.5" fill="var(--ink2)" font-family='system-ui, -apple-system, "Segoe UI", "Microsoft YaHei", sans-serif'>生理需要极少；几乎全是社会需要（送人／囤货／怕错过）</text>
+<rect x="670" y="358" width="390" height="63" rx="6" fill="var(--page)" stroke="var(--hair)" stroke-width="1"/>
+<text x="680" y="394" font-size="11.5" fill="var(--ink2)" font-family='system-ui, -apple-system, "Segoe UI", "Microsoft YaHei", sans-serif'>社会需要为主：被看见、不能比别人差</text>
+<rect x="1068" y="358" width="390" height="63" rx="6" fill="var(--page)" stroke="var(--hair)" stroke-width="1"/>
+<text x="1078" y="394" font-size="11.5" fill="var(--ink2)" font-family='system-ui, -apple-system, "Segoe UI", "Microsoft YaHei", sans-serif'>婚姻／学区／落户：需要被制度定义，不是生理</text>
+<rect x="26" y="428" width="1432" height="62" rx="6" fill="var(--brk)" fill-opacity="0.09" stroke="var(--brk)" stroke-width="1"/>
+<text x="38" y="454" font-size="12.5" font-weight="700" fill="var(--brk)" font-family='system-ui, -apple-system, "Segoe UI", "Microsoft YaHei", sans-serif'>3 ⊘ 断口① 不可通约</text>
+<text x="38" y="472" font-size="10.5" fill="var(--muted)" font-family='system-ui, -apple-system, "Segoe UI", "Microsoft YaHei", sans-serif'>结构项</text>
+<text x="282" y="463" font-size="11.5" fill="var(--ink2)" font-family='system-ui, -apple-system, "Segoe UI", "Microsoft YaHei", sans-serif'>省下的钱与得到的快乐之间没有共同单位</text>
+<text x="680" y="463" font-size="11.5" fill="var(--ink2)" font-family='system-ui, -apple-system, "Segoe UI", "Microsoft YaHei", sans-serif'>感情与行情不可换算——断口①最锋利处</text>
+<text x="1078" y="463" font-size="11.5" fill="var(--ink2)" font-family='system-ui, -apple-system, "Segoe UI", "Microsoft YaHei", sans-serif'>「有个家」的意义无法与月供换算</text>
+<text x="38" y="516" font-size="12.5" font-weight="700" fill="var(--ink)" font-family='system-ui, -apple-system, "Segoe UI", "Microsoft YaHei", sans-serif'>4 感知</text>
+<text x="38" y="534" font-size="10.5" fill="var(--muted)" font-family='system-ui, -apple-system, "Segoe UI", "Microsoft YaHei", sans-serif'>看见（被安排）</text>
+<rect x="272" y="494" width="390" height="63" rx="6" fill="var(--page)" stroke="var(--hair)" stroke-width="1"/>
+<text x="282" y="530" font-size="11.5" fill="var(--ink2)" font-family='system-ui, -apple-system, "Segoe UI", "Microsoft YaHei", sans-serif'>首页瀑布／推送／短信／直播间——感知被平台安排</text>
+<rect x="670" y="494" width="390" height="63" rx="6" fill="var(--page)" stroke="var(--hair)" stroke-width="1"/>
+<text x="680" y="530" font-size="11.5" fill="var(--ink2)" font-family='system-ui, -apple-system, "Segoe UI", "Microsoft YaHei", sans-serif'>别人的婚礼、朋友圈九宫格、婚庆样片</text>
+<rect x="1068" y="494" width="390" height="63" rx="6" fill="var(--page)" stroke="var(--hair)" stroke-width="1"/>
+<text x="1078" y="530" font-size="11.5" fill="var(--ink2)" font-family='system-ui, -apple-system, "Segoe UI", "Microsoft YaHei", sans-serif'>中介带看、房价 App、家长群</text>
+<line x1="272" y1="559" x2="662" y2="559" stroke="var(--hair)" stroke-width="1"/>
+<line x1="670" y1="559" x2="1060" y2="559" stroke="var(--hair)" stroke-width="1"/>
+<line x1="1068" y1="559" x2="1458" y2="559" stroke="var(--hair)" stroke-width="1"/>
+<text x="38" y="590" font-size="12.5" font-weight="700" fill="var(--ink)" font-family='system-ui, -apple-system, "Segoe UI", "Microsoft YaHei", sans-serif'>5 排序</text>
+<text x="38" y="608" font-size="10.5" fill="var(--muted)" font-family='system-ui, -apple-system, "Segoe UI", "Microsoft YaHei", sans-serif'>要哪个（可被代劳）</text>
+<rect x="272" y="568" width="390" height="63" rx="6" fill="var(--page)" stroke="var(--hair)" stroke-width="1"/>
+<text x="282" y="604" font-size="11.5" fill="var(--ink2)" font-family='system-ui, -apple-system, "Segoe UI", "Microsoft YaHei", sans-serif'>榜单、爆款、「猜你喜欢」替你排</text>
+<rect x="670" y="568" width="390" height="63" rx="6" fill="var(--page)" stroke="var(--hair)" stroke-width="1"/>
+<text x="680" y="604" font-size="11.5" fill="var(--ink2)" font-family='system-ui, -apple-system, "Segoe UI", "Microsoft YaHei", sans-serif'>三金／彩礼／酒席／跟拍／婚纱照——排序由「别人都有」决定</text>
+<rect x="1068" y="568" width="390" height="63" rx="6" fill="var(--page)" stroke="var(--hair)" stroke-width="1"/>
+<text x="1078" y="604" font-size="11.5" fill="var(--ink2)" font-family='system-ui, -apple-system, "Segoe UI", "Microsoft YaHei", sans-serif'>学区／通勤／面积／楼龄——被「能不能上车」压扁</text>
+<line x1="272" y1="633" x2="662" y2="633" stroke="var(--hair)" stroke-width="1"/>
+<line x1="670" y1="633" x2="1060" y2="633" stroke="var(--hair)" stroke-width="1"/>
+<line x1="1068" y1="633" x2="1458" y2="633" stroke="var(--hair)" stroke-width="1"/>
+<text x="38" y="664" font-size="12.5" font-weight="700" fill="var(--ink)" font-family='system-ui, -apple-system, "Segoe UI", "Microsoft YaHei", sans-serif'>6 估量 → MRS 诞生</text>
+<text x="38" y="682" font-size="10.5" fill="var(--muted)" font-family='system-ui, -apple-system, "Segoe UI", "Microsoft YaHei", sans-serif'>边际替代率在此诞生</text>
+<rect x="272" y="642" width="390" height="63" rx="6" fill="var(--page)" stroke="var(--hair)" stroke-width="1"/>
+<text x="282" y="678" font-size="11.5" fill="var(--ink2)" font-family='system-ui, -apple-system, "Segoe UI", "Microsoft YaHei", sans-serif'>满减替你设定边际替代率（满 300 减 50）；划线价＝参照点预制</text>
+<rect x="670" y="642" width="390" height="63" rx="6" fill="var(--page)" stroke="var(--hair)" stroke-width="1"/>
+<text x="680" y="678" font-size="11.5" fill="var(--ink2)" font-family='system-ui, -apple-system, "Segoe UI", "Microsoft YaHei", sans-serif'>愿意为「跟拍」放弃多少桌酒席（真实的 MRS 诞生处）</text>
+<rect x="1068" y="642" width="390" height="63" rx="6" fill="var(--page)" stroke="var(--hair)" stroke-width="1"/>
+<text x="1078" y="678" font-size="11.5" fill="var(--ink2)" font-family='system-ui, -apple-system, "Segoe UI", "Microsoft YaHei", sans-serif'>愿意为学区放弃多少面积与通勤（三十年的 MRS）</text>
+<rect x="26" y="712" width="1432" height="62" rx="6" fill="var(--brk)" fill-opacity="0.09" stroke="var(--brk)" stroke-width="1"/>
+<text x="38" y="738" font-size="12.5" font-weight="700" fill="var(--brk)" font-family='system-ui, -apple-system, "Segoe UI", "Microsoft YaHei", sans-serif'>7 ⊘ 断口② 支付能力截断</text>
+<text x="38" y="756" font-size="10.5" fill="var(--muted)" font-family='system-ui, -apple-system, "Segoe UI", "Microsoft YaHei", sans-serif'>结构项</text>
+<text x="282" y="747" font-size="11.5" fill="var(--ink2)" font-family='system-ui, -apple-system, "Segoe UI", "Microsoft YaHei", sans-serif'>花呗／白条／分期把截断绕开（B2 被制度性失效）</text>
+<text x="680" y="747" font-size="11.5" fill="var(--ink2)" font-family='system-ui, -apple-system, "Segoe UI", "Microsoft YaHei", sans-serif'>六个钱包：家庭内消化（V38 跨代转移）</text>
+<text x="1078" y="747" font-size="11.5" fill="var(--ink2)" font-family='system-ui, -apple-system, "Segoe UI", "Microsoft YaHei", sans-serif'>硬截断：首付拿不出来就掉出局，无制度绕开</text>
+<rect x="26" y="774" width="1432" height="62" rx="6" fill="var(--stock)" fill-opacity="0.09" stroke="var(--stock)" stroke-width="1"/>
+<text x="38" y="800" font-size="12.5" font-weight="700" fill="var(--stock)" font-family='system-ui, -apple-system, "Segoe UI", "Microsoft YaHei", sans-serif'>8 ▤ 参照点 R★</text>
+<text x="38" y="818" font-size="10.5" fill="var(--muted)" font-family='system-ui, -apple-system, "Segoe UI", "Microsoft YaHei", sans-serif'>结构项</text>
+<text x="282" y="809" font-size="11.5" fill="var(--ink2)" font-family='system-ui, -apple-system, "Segoe UI", "Microsoft YaHei", sans-serif'>到手价 vs 划线价：参照点由商家直接生产</text>
+<text x="680" y="809" font-size="11.5" fill="var(--ink2)" font-family='system-ui, -apple-system, "Segoe UI", "Microsoft YaHei", sans-serif'>行情表：当地彩礼／份子钱均价</text>
+<text x="1078" y="809" font-size="11.5" fill="var(--ink2)" font-family='system-ui, -apple-system, "Segoe UI", "Microsoft YaHei", sans-serif'>邻居买在哪、同龄人是否上车：棘轮最慢也最重</text>
+<text x="38" y="862" font-size="12.5" font-weight="700" fill="var(--ink)" font-family='system-ui, -apple-system, "Segoe UI", "Microsoft YaHei", sans-serif'>9 时间贴现</text>
+<text x="38" y="880" font-size="10.5" fill="var(--muted)" font-family='system-ui, -apple-system, "Segoe UI", "Microsoft YaHei", sans-serif'>未来折成现在</text>
+<rect x="272" y="840" width="390" height="63" rx="6" fill="var(--page)" stroke="var(--hair)" stroke-width="1"/>
+<text x="282" y="876" font-size="11.5" fill="var(--ink2)" font-family='system-ui, -apple-system, "Segoe UI", "Microsoft YaHei", sans-serif'>倒计时／限量／秒杀：把「以后再买」折成「现在必须」</text>
+<rect x="670" y="840" width="390" height="63" rx="6" fill="var(--page)" stroke="var(--hair)" stroke-width="1"/>
+<text x="680" y="876" font-size="11.5" fill="var(--ink2)" font-family='system-ui, -apple-system, "Segoe UI", "Microsoft YaHei", sans-serif'>先锁酒店（明年涨价）、定金锁价</text>
+<rect x="1068" y="840" width="390" height="63" rx="6" fill="var(--page)" stroke="var(--hair)" stroke-width="1"/>
+<text x="1078" y="876" font-size="11.5" fill="var(--ink2)" font-family='system-ui, -apple-system, "Segoe UI", "Microsoft YaHei", sans-serif'>三十年按揭＝把未来收入贴现到现在（贴现率＝利率）</text>
+<line x1="272" y1="905" x2="662" y2="905" stroke="var(--hair)" stroke-width="1"/>
+<line x1="670" y1="905" x2="1060" y2="905" stroke="var(--hair)" stroke-width="1"/>
+<line x1="1068" y1="905" x2="1458" y2="905" stroke="var(--hair)" stroke-width="1"/>
+<text x="38" y="936" font-size="12.5" font-weight="700" fill="var(--ink)" font-family='system-ui, -apple-system, "Segoe UI", "Microsoft YaHei", sans-serif'>10 社会校准</text>
+<text x="38" y="954" font-size="10.5" fill="var(--muted)" font-family='system-ui, -apple-system, "Segoe UI", "Microsoft YaHei", sans-serif'>他者入口</text>
+<rect x="272" y="914" width="390" height="63" rx="6" fill="var(--page)" stroke="var(--hair)" stroke-width="1"/>
+<text x="282" y="950" font-size="11.5" fill="var(--ink2)" font-family='system-ui, -apple-system, "Segoe UI", "Microsoft YaHei", sans-serif'>「已售 10 万+」／评价数／直播间人数</text>
+<rect x="670" y="914" width="390" height="63" rx="6" fill="var(--page)" stroke="var(--hair)" stroke-width="1"/>
+<text x="680" y="950" font-size="11.5" fill="var(--ink2)" font-family='system-ui, -apple-system, "Segoe UI", "Microsoft YaHei", sans-serif'>行情公布即抬价——测量扰动的最佳样本</text>
+<rect x="1068" y="914" width="390" height="63" rx="6" fill="var(--page)" stroke="var(--hair)" stroke-width="1"/>
+<text x="1078" y="950" font-size="11.5" fill="var(--ink2)" font-family='system-ui, -apple-system, "Segoe UI", "Microsoft YaHei", sans-serif'>家长群、学区排位、中介话术</text>
+<line x1="272" y1="979" x2="662" y2="979" stroke="var(--hair)" stroke-width="1"/>
+<line x1="670" y1="979" x2="1060" y2="979" stroke="var(--hair)" stroke-width="1"/>
+<line x1="1068" y1="979" x2="1458" y2="979" stroke="var(--hair)" stroke-width="1"/>
+<text x="38" y="1010" font-size="12.5" font-weight="700" fill="var(--ink)" font-family='system-ui, -apple-system, "Segoe UI", "Microsoft YaHei", sans-serif'>11 表达为价格</text>
+<text x="38" y="1028" font-size="10.5" fill="var(--muted)" font-family='system-ui, -apple-system, "Segoe UI", "Microsoft YaHei", sans-serif'>WTP／影子价格</text>
+<rect x="272" y="988" width="390" height="63" rx="6" fill="var(--page)" stroke="var(--hair)" stroke-width="1"/>
+<text x="282" y="1024" font-size="11.5" fill="var(--ink2)" font-family='system-ui, -apple-system, "Segoe UI", "Microsoft YaHei", sans-serif'>到手价＝WTP 的即时读数</text>
+<rect x="670" y="988" width="390" height="63" rx="6" fill="var(--page)" stroke="var(--hair)" stroke-width="1"/>
+<text x="680" y="1024" font-size="11.5" fill="var(--ink2)" font-family='system-ui, -apple-system, "Segoe UI", "Microsoft YaHei", sans-serif'>彩礼／份子钱＝公开的社会记账价格</text>
+<rect x="1068" y="988" width="390" height="63" rx="6" fill="var(--page)" stroke="var(--hair)" stroke-width="1"/>
+<text x="1078" y="1024" font-size="11.5" fill="var(--ink2)" font-family='system-ui, -apple-system, "Segoe UI", "Microsoft YaHei", sans-serif'>成交价／学区溢价／影子价格（租售比）</text>
+<line x1="272" y1="1053" x2="662" y2="1053" stroke="var(--hair)" stroke-width="1"/>
+<line x1="670" y1="1053" x2="1060" y2="1053" stroke="var(--hair)" stroke-width="1"/>
+<line x1="1068" y1="1053" x2="1458" y2="1053" stroke="var(--hair)" stroke-width="1"/>
+<text x="38" y="1084" font-size="12.5" font-weight="700" fill="var(--ink)" font-family='system-ui, -apple-system, "Segoe UI", "Microsoft YaHei", sans-serif'>12 制度读出</text>
+<text x="38" y="1102" font-size="10.5" fill="var(--muted)" font-family='system-ui, -apple-system, "Segoe UI", "Microsoft YaHei", sans-serif'>价格参数／选项表</text>
+<rect x="272" y="1062" width="390" height="63" rx="6" fill="var(--page)" stroke="var(--hair)" stroke-width="1"/>
+<text x="282" y="1098" font-size="11.5" fill="var(--ink2)" font-family='system-ui, -apple-system, "Segoe UI", "Microsoft YaHei", sans-serif'>定金不退、跨店满减、分期手续费（＝隐含利率）</text>
+<rect x="670" y="1062" width="390" height="63" rx="6" fill="var(--page)" stroke="var(--hair)" stroke-width="1"/>
+<text x="680" y="1098" font-size="11.5" fill="var(--ink2)" font-family='system-ui, -apple-system, "Segoe UI", "Microsoft YaHei", sans-serif'>份子钱记账、婚姻财产规则、婚庆套餐定价</text>
+<rect x="1068" y="1062" width="390" height="63" rx="6" fill="var(--page)" stroke="var(--hair)" stroke-width="1"/>
+<text x="1078" y="1098" font-size="11.5" fill="var(--ink2)" font-family='system-ui, -apple-system, "Segoe UI", "Microsoft YaHei", sans-serif'>按揭利率、公积金、限购、学区划分（制度参数最硬）</text>
+<rect x="26" y="1132" width="1432" height="62" rx="6" fill="var(--brk)" fill-opacity="0.09" stroke="var(--brk)" stroke-width="1"/>
+<text x="38" y="1158" font-size="12.5" font-weight="700" fill="var(--brk)" font-family='system-ui, -apple-system, "Segoe UI", "Microsoft YaHei", sans-serif'>13 ⊘ 断口③ 测量扰动</text>
+<text x="38" y="1176" font-size="10.5" fill="var(--muted)" font-family='system-ui, -apple-system, "Segoe UI", "Microsoft YaHei", sans-serif'>结构项</text>
+<text x="282" y="1167" font-size="11.5" fill="var(--ink2)" font-family='system-ui, -apple-system, "Segoe UI", "Microsoft YaHei", sans-serif'>榜单与直播改写偏好；退货＝事后修正</text>
+<text x="680" y="1167" font-size="11.5" fill="var(--ink2)" font-family='system-ui, -apple-system, "Segoe UI", "Microsoft YaHei", sans-serif'>行情表改变报价（测的人与被测的人互相抬）</text>
+<text x="1078" y="1167" font-size="11.5" fill="var(--ink2)" font-family='system-ui, -apple-system, "Segoe UI", "Microsoft YaHei", sans-serif'>价格指数公布改写买卖双方报价</text>
+<text x="38" y="1220" font-size="12.5" font-weight="700" fill="var(--ink)" font-family='system-ui, -apple-system, "Segoe UI", "Microsoft YaHei", sans-serif'>14 反馈</text>
+<text x="38" y="1238" font-size="10.5" fill="var(--muted)" font-family='system-ui, -apple-system, "Segoe UI", "Microsoft YaHei", sans-serif'>R★ 更高 → 回到 1</text>
+<rect x="272" y="1198" width="390" height="63" rx="6" fill="var(--page)" stroke="var(--hair)" stroke-width="1"/>
+<text x="282" y="1234" font-size="11.5" fill="var(--ink2)" font-family='system-ui, -apple-system, "Segoe UI", "Microsoft YaHei", sans-serif'>次年预售起步价更高（R★ 上移）</text>
+<rect x="670" y="1198" width="390" height="63" rx="6" fill="var(--page)" stroke="var(--hair)" stroke-width="1"/>
+<text x="680" y="1234" font-size="11.5" fill="var(--ink2)" font-family='system-ui, -apple-system, "Segoe UI", "Microsoft YaHei", sans-serif'>下一场按新行情办（R★ 上移）</text>
+<rect x="1068" y="1198" width="390" height="63" rx="6" fill="var(--page)" stroke="var(--hair)" stroke-width="1"/>
+<text x="1078" y="1234" font-size="11.5" fill="var(--ink2)" font-family='system-ui, -apple-system, "Segoe UI", "Microsoft YaHei", sans-serif'>上车后 R★＝「月供不能断」：棘轮变成枷锁</text>
+</svg>
+</div>
+<div class="card legend">
+  <span class="key"><span class="sw" style="border-color:var(--brk)"></span>⊘ 断口（此处不可直通，只能绕）</span>
+  <span class="key"><span class="sw" style="border-color:var(--stock)"></span>▤ 存量（只上不下）</span>
+  <span class="key"><span class="sw" style="border-color:var(--rloop)"></span>R 增强回路（承力环）</span>
+  <span class="key"><span class="sw" style="border-color:var(--bloop)"></span>B 平衡回路（承力环）</span>
+  <span class="key">①不可通约／②支付能力截断／③测量扰动</span>
+</div>
+<div class="card">
+<table>
+<thead><tr><th>行</th><th>骨架</th><th>Ⅰ 双十一</th><th>Ⅱ 一场婚礼</th><th>Ⅲ 凑首付·学区房</th></tr></thead>
+<tbody>
+<tr><td>1</td><td>处境</td><td>预售只此一日；规则给定不可议价；「不买就等一年」</td><td>办不办不由一人定（父母／单位／风俗）；行情既定</td><td>限购／首付比例／户籍＝让选项不存在（C 类教科书）</td></tr>
+<tr><td>2</td><td>需要的形成</td><td>生理需要极少；几乎全是社会需要（送人／囤货／怕错过）</td><td>社会需要为主：被看见、不能比别人差</td><td>婚姻／学区／落户：需要被制度定义，不是生理</td></tr>
+<tr><td>3</td><td>⊘ 断口① 不可通约</td><td>省下的钱与得到的快乐之间没有共同单位</td><td>感情与行情不可换算——断口①最锋利处</td><td>「有个家」的意义无法与月供换算</td></tr>
+<tr><td>4</td><td>感知</td><td>首页瀑布／推送／短信／直播间——感知被平台安排</td><td>别人的婚礼、朋友圈九宫格、婚庆样片</td><td>中介带看、房价 App、家长群</td></tr>
+<tr><td>5</td><td>排序</td><td>榜单、爆款、「猜你喜欢」替你排</td><td>三金／彩礼／酒席／跟拍／婚纱照——排序由「别人都有」决定</td><td>学区／通勤／面积／楼龄——被「能不能上车」压扁</td></tr>
+<tr><td>6</td><td>估量 → MRS 诞生</td><td>满减替你设定边际替代率（满 300 减 50）；划线价＝参照点预制</td><td>愿意为「跟拍」放弃多少桌酒席（真实的 MRS 诞生处）</td><td>愿意为学区放弃多少面积与通勤（三十年的 MRS）</td></tr>
+<tr><td>7</td><td>⊘ 断口② 支付能力截断</td><td>花呗／白条／分期把截断绕开（B2 被制度性失效）</td><td>六个钱包：家庭内消化（V38 跨代转移）</td><td>硬截断：首付拿不出来就掉出局，无制度绕开</td></tr>
+<tr><td>8</td><td>▤ 参照点 R★</td><td>到手价 vs 划线价：参照点由商家直接生产</td><td>行情表：当地彩礼／份子钱均价</td><td>邻居买在哪、同龄人是否上车：棘轮最慢也最重</td></tr>
+<tr><td>9</td><td>时间贴现</td><td>倒计时／限量／秒杀：把「以后再买」折成「现在必须」</td><td>先锁酒店（明年涨价）、定金锁价</td><td>三十年按揭＝把未来收入贴现到现在（贴现率＝利率）</td></tr>
+<tr><td>10</td><td>社会校准</td><td>「已售 10 万+」／评价数／直播间人数</td><td>行情公布即抬价——测量扰动的最佳样本</td><td>家长群、学区排位、中介话术</td></tr>
+<tr><td>11</td><td>表达为价格</td><td>到手价＝WTP 的即时读数</td><td>彩礼／份子钱＝公开的社会记账价格</td><td>成交价／学区溢价／影子价格（租售比）</td></tr>
+<tr><td>12</td><td>制度读出</td><td>定金不退、跨店满减、分期手续费（＝隐含利率）</td><td>份子钱记账、婚姻财产规则、婚庆套餐定价</td><td>按揭利率、公积金、限购、学区划分（制度参数最硬）</td></tr>
+<tr><td>13</td><td>⊘ 断口③ 测量扰动</td><td>榜单与直播改写偏好；退货＝事后修正</td><td>行情表改变报价（测的人与被测的人互相抬）</td><td>价格指数公布改写买卖双方报价</td></tr>
+<tr><td>14</td><td>反馈</td><td>次年预售起步价更高（R★ 上移）</td><td>下一场按新行情办（R★ 上移）</td><td>上车后 R★＝「月供不能断」：棘轮变成枷锁</td></tr>
+</tbody>
+</table><table>
+<thead><tr><th>工况</th><th>承力环</th><th>约束类型</th><th>断口特征</th></tr></thead>
+<tbody>
+<tr><td>Ⅰ 脉冲 · 双十一</td><td>R3 供给方生产欲望环</td><td>约束被制度性绕开（花呗／白条／分期）</td><td>断口③最强</td></tr>
+<tr><td>Ⅱ 仪式 · 一场婚礼</td><td>R2 承认／模仿环</td><td>社会约束（行情／面子）；六个钱包消化②</td><td>断口①最锋利</td></tr>
+<tr><td>Ⅲ 长周期 · 凑首付·学区房</td><td>B2 支付能力环 ＋ C 类处境</td><td>硬约束（限购／首付／户籍）</td><td>断口②硬截断</td></tr>
+<tr><td>结构项（三列同有）</td><td>R1 参照点棘轮环</td><td>参照点只上不下——棘轮在全图横贯</td><td>断口位置不变</td></tr>
+</tbody>
+</table><table>
+<thead><tr><th>抽屉</th><th>是什么</th><th>判据</th><th>本图哪里用</th></tr></thead>
+<tbody>
+<tr><td>A 记账</td><td>定义与恒等式</td><td>换个写法仍成立 ⇒ 不是理论</td><td>「欲望」被当成外生常数写进模型时，它被当成了 A 类</td></tr>
+<tr><td>B 行为</td><td>函数形状（可错，战场）</td><td>有斜率、有阈值、有符号</td><td>本图 14 行里凡是「会被外部接管」的行都属这里（满减即一例）</td></tr>
+<tr><td>C 处境</td><td>约束：决定哪些选择不存在</td><td>删选项，不改偏好</td><td>限购／首付比例／户籍；也是「穷人标价更低」的上游</td></tr>
+</tbody>
+</table><table>
+<thead><tr><th>型</th><th>表现</th><th>是不是非理性</th><th>在本骨架里的位置</th></tr></thead>
+<tbody>
+<tr><td>① 不一致</td><td>前后偏好矛盾／算错</td><td>是（可用「更理性」治）</td><td>回路之外——排序与估量步骤出错</td></tr>
+<tr><td>② 不可通约</td><td>快乐无法与别的东西换算</td><td>不是</td><td>断口①；A→S 与 R★→G 之间没有共同单位</td></tr>
+<tr><td>③ 被生产</td><td>欲望来自他者与供给方</td><td>不是个体缺陷</td><td>R2 ＋ R3；把③记在个体账上＝科目记错（V39）</td></tr>
+</tbody>
+</table>
+</div>
+<footer>来源分层：<b>引擎层＝A 本地锚</b>（V23/V24/V28/V38、承认学说.md）；<b>骨架层＝B 结构推论</b>（衡量顺序与断口位置）；<b>格子里的机制名＝C 外部</b>（非本地材料、未逐字对拍）。<br>数字纪律：全图无数字，不作经验预测——本地库没有这类数据，有据再填。<br>对照锚（待补）：双十一活动规则与分期产品条款、彩礼／份子钱行情统计、限购与首付比例政策、学区划分与学区溢价研究、Girard 模仿欲望、鲍德里亚《消费社会》、Hirschman《欲望与利益》、拉康「欲望是大他者的欲望」原文出处。</footer>
+</body>
+</html>
