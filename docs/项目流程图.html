@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>项目流程图与说明</title>
+<style>
+:root{
+  --ink:#1a1a1a; --sub:#57534c; --rule:#d6d0c6; --bg:#fbf9f5;
+  --accent:#7a3b2e; --band:#f1ece2; --box:#fffdf9; --warn:#8a5a1a;
+}
+*{box-sizing:border-box}
+body{
+  margin:0; padding:3rem 1.1rem 6rem; background:var(--bg); color:var(--ink);
+  font-family:"Source Serif 4","Source Serif Pro",Georgia,"Noto Serif SC","Songti SC","SimSun",serif;
+  font-size:16.5px; line-height:1.9;
+}
+main{max-width:56rem; margin:0 auto}
+h1{font-size:1.6rem; font-weight:600; margin:0 0 .3em; letter-spacing:.02em}
+h2{font-size:1.2rem; font-weight:600; margin:3rem 0 .8em; padding-left:.6em; border-left:4px solid var(--accent)}
+h3{font-size:1.02rem; font-weight:600; margin:2rem 0 .5em; color:var(--sub)}
+p{margin:.8em 0}
+code{font-family:Consolas,Menlo,monospace; font-size:.88em; background:#efeadf; padding:.08em .3em; border-radius:3px}
+.lead{color:var(--sub); font-size:.97em; margin:0 0 1.2em; padding-bottom:1.2em; border-bottom:1px solid var(--rule)}
+.note{background:var(--band); border-left:3px solid var(--warn); padding:.7em 1em; font-size:.93em; margin:1.2em 0; border-radius:0 4px 4px 0}
+
+/* 三种身份 */
+.roles{display:grid; grid-template-columns:repeat(3,1fr); gap:.8rem; margin:1.5rem 0}
+.role{border:1px solid var(--rule); background:var(--box); padding:.9rem 1rem; border-radius:5px}
+.role b{display:block; font-size:.95rem; margin-bottom:.35em; color:var(--accent)}
+.role span{font-size:.9rem; color:var(--sub); line-height:1.7}
+
+/* 主流程 */
+.flow{margin:1.6rem 0; border:1px solid var(--rule); border-radius:6px; overflow:hidden; background:var(--box)}
+.stage{display:grid; grid-template-columns:3rem 8.5rem 1fr 11rem; align-items:stretch; border-top:1px solid var(--rule)}
+.stage:first-child{border-top:0}
+.stage .num{
+  display:flex; align-items:center; justify-content:center;
+  background:var(--band); border-right:1px solid var(--rule);
+  font-weight:600; font-size:.92rem; color:var(--accent);
+}
+.stage .name{
+  padding:.7rem .8rem; border-right:1px solid var(--rule);
+  font-weight:600; font-size:.93rem; display:flex; align-items:center;
+}
+.stage .desc{padding:.7rem .9rem; font-size:.9rem; color:#2b2925}
+.stage .io{
+  padding:.7rem .8rem; border-left:1px solid var(--rule); background:#faf7f1;
+  font-size:.82rem; color:var(--sub); line-height:1.65;
+}
+.stage .io b{color:var(--ink); font-weight:600}
+.back{
+  margin:1rem 0 0; padding:.8rem 1rem; border:1px dashed var(--accent);
+  border-radius:5px; font-size:.9rem; background:#fdf8f2;
+}
+
+/* 四层 */
+.layers{display:grid; gap:.55rem; margin:1.4rem 0}
+.layer{display:grid; grid-template-columns:9rem 1fr; border:1px solid var(--rule); border-radius:5px; overflow:hidden; background:var(--box)}
+.layer b{background:var(--band); padding:.65rem .9rem; font-size:.9rem; border-right:1px solid var(--rule); display:flex; align-items:center}
+.layer span{padding:.65rem .9rem; font-size:.88rem; color:#2b2925}
+
+/* 沉淀 */
+.sed{display:grid; grid-template-columns:repeat(2,1fr); gap:.8rem; margin:1.4rem 0}
+.sed div{border:1px solid var(--rule); border-radius:5px; padding:.8rem .95rem; background:var(--box)}
+.sed b{display:block; font-size:.9rem; color:var(--accent); margin-bottom:.3em}
+.sed span{font-size:.87rem; color:var(--sub); line-height:1.7}
+
+/* 表 */
+table{border-collapse:collapse; width:100%; margin:1.2rem 0; font-size:.9em}
+th,td{border:1px solid var(--rule); padding:.5em .7em; text-align:left; vertical-align:top}
+th{background:var(--band); font-weight:600; white-space:nowrap}
+tbody tr:nth-child(even){background:#f7f3eb}
+
+/* 原则 */
+ol.pr{padding-left:1.5em; margin:1.2rem 0}
+ol.pr li{margin:.55em 0; font-size:.94rem}
+ol.pr li b{color:var(--accent)}
+
+@media (max-width:760px){
+  body{padding:2rem .9rem 4rem; font-size:16px}
+  .roles{grid-template-columns:1fr}
+  .sed{grid-template-columns:1fr}
+  .stage{grid-template-columns:2.6rem 6.6rem 1fr}
+  .stage .io{grid-column:1/-1; border-left:0; border-top:1px solid var(--rule)}
+  .layer{grid-template-columns:6.6rem 1fr}
+}
+@media print{body{background:#fff; padding:0} .stage,.layer,.sed div{break-inside:avoid}}
+</style>
+</head>
+<body>
+<main>
+
+<h1>项目流程图与说明</h1>
+<p class="lead">本文件描述该工作区从「对话」到「产物」再到「修订」的完整路径，标明每一步读什么、写什么、由谁决定、通过什么检查。文中不使用比喻，所有名称按其在项目中的实际作用书写。</p>
+
+<div class="note">
+<b>体例说明：</b>本文原稿内部使用过若干比喻性说法（如以机械结构称呼校验环节）。本版一律改为直述：校验环节称「校验」，可复用的规定称「判据」，本地无原文的引文称「待补」，基线的单向收紧称「只减不增」。
+</div>
+
+<h2>一 三种身份及其权限</h2>
+
+<div class="roles">
+  <div class="role">
+    <b>对话者（人）</b>
+    <span>提出判断与问题；裁定模型层面的取舍；推翻已入档的结论；决定某条内容是否入库；提供本地没有的材料。除材料采集外，一切判断的最终决定权在此。</span>
+  </div>
+  <div class="role">
+    <b>执行者（AI）</b>
+    <span>取原文并逐字核对；建立结构（环节、观点、术语）；写作与重写；运行全部校验并如实报告结果。不代替对话者作裁定。</span>
+  </div>
+  <div class="role">
+    <b>校验（脚本）</b>
+    <span>只判断可计算的项目：引文是否逐字出现在原文、术语是否按规定限定、表格与标签是否配平、基线是否被突破。不判断内容是否正确。</span>
+  </div>
+</div>
+
+<h2>二 主流程（九步）</h2>
+
+<div class="flow">
+
+  <div class="stage">
+    <div class="num">①</div>
+    <div class="name">广采</div>
+    <div class="desc">收集与议题相关的任何来源：学术文本、日常说法、流行表述、他人的判断。此步不设门槛，目的不是采信，而是把「已知的说法」全部摆出来，作为待检验的材料。</div>
+    <div class="io"><b>读自</b>　对话者提供的任何来源<br><b>写入</b>　讨论稿（临时，不入正式库）</div>
+  </div>
+
+  <div class="stage">
+    <div class="num">②</div>
+    <div class="name">定判据</div>
+    <div class="desc">判断所处理的东西属于哪一类：是范畴，还是操作概念，还是日常用语。凡层级提问，必须先落到一个可检验的判据上，否则不予处理。此步决定后面三步的写法。</div>
+    <div class="io"><b>读自</b>　已有判据、术语主表<br><b>写入</b>　判据（可复用）</div>
+  </div>
+
+  <div class="stage">
+    <div class="num">③</div>
+    <div class="name">取文本</div>
+    <div class="desc">凡正文推演、引文、对照判断，一律回到本地文献库取逐字原文，不凭记忆、不引网络。取不到即标「待补」，并写明缺的是哪一部。</div>
+    <div class="io"><b>读自</b>　<code>原文/</code>、<code>二手材料/</code>、<code>extracted/</code><br><b>写入</b>　逐字引文（暂存）</div>
+  </div>
+
+  <div class="stage">
+    <div class="num">④</div>
+    <div class="name">分层</div>
+    <div class="desc">把一段内容拆成三栏并分别标注：哪句是原文、哪句是解释、哪句是本文的推断。引文另标等级（见第七节）。三栏不得混写在同一段里。</div>
+    <div class="io"><b>读自</b>　上一步的逐字引文<br><b>写入</b>　带等级标记的分层文本</div>
+  </div>
+
+  <div class="stage">
+    <div class="num">⑤</div>
+    <div class="name">入档</div>
+    <div class="desc">按项目体例写成条目：注释版以「环节」为单位（一条原文、一条判读），观点库以「命题＋失效条件」为单位，术语表以「规定译法＋归属」为单位。此步产生的内容可被引用。</div>
+    <div class="io"><b>读自</b>　分层文本<br><b>写入</b>　<code>notes/*.json</code>、观点库、术语表</div>
+  </div>
+
+  <div class="stage">
+    <div class="num">⑥</div>
+    <div class="name">校验</div>
+    <div class="desc">运行五段校验：引文逐字比对、图形产物结构、既有校验器（术语表、观点库、标签配平）、用词分层、层级提问是否落判据。任一段不通过即返回，不得以「大概没问题」放行。</div>
+    <div class="io"><b>读自</b>　入档内容<br><b>写入</b>　通过／不通过及命中数</div>
+  </div>
+
+  <div class="stage">
+    <div class="num">⑦</div>
+    <div class="name">出产物</div>
+    <div class="desc">同一份入档数据生成不同形态的产物：供阅读的网页、供手机的电子书、供改写的纯文本。产物由数据重算得出，不手工修改；数据改则产物重出。</div>
+    <div class="io"><b>读自</b>　入档数据<br><b>写入</b>　HTML、EPUB、Markdown、图</div>
+  </div>
+
+  <div class="stage">
+    <div class="num">⑧</div>
+    <div class="name">复盘</div>
+    <div class="desc">每轮结束记录：本轮质量如何、哪一步出过问题、哪些结论被推翻、下一轮从何处开始。复盘记录是跨轮传递的唯一依据。</div>
+    <div class="io"><b>读自</b>　本轮全部过程<br><b>写入</b>　运行简报（只增不改）</div>
+  </div>
+
+  <div class="stage">
+    <div class="num">⑨</div>
+    <div class="name">修订</div>
+    <div class="desc">模型层面与判据层面的改动在此决定：替换描述框架、新增判据、收紧基线。每次修订须写明依据与撤回条件，并回写到②与⑥，使后续所有轮次按新规定执行。</div>
+    <div class="io"><b>读自</b>　复盘结论<br><b>写入</b>　模型裁定、判据、基线</div>
+  </div>
+
+</div>
+
+<div class="back">
+<b>返回路径：</b>⑥不通过 → 返回③（引文对不上）或⑤（写法不合体例）；②判据不足 → 返回①补充材料；⑨修订 → 重新作用于②与⑥，不修改已入档的历史判定，只在其后追加新判定。
+</div>
+
+<h2>三 四个层及其相互关系</h2>
+
+<div class="layers">
+  <div class="layer"><b>文本层</b><span>本地文献库：<code>原文/</code>（九类目，约一百二十部）、<code>二手材料/</code>、各书的 <code>extracted/</code> 提取文本。此层是唯一可作依据的来源。</span></div>
+  <div class="layer"><b>思想层</b><span>从具体判断中提取的可复用规定：判据（如「不可被反驳的立场会滑向默认假定」）、术语主表（规定译法与归属）、观点库（命题及其失效条件）。此层不依附于某一本书，可跨项目使用。</span></div>
+  <div class="layer"><b>规范层</b><span><code>docs/注释规范.md</code>（用词限定、三段纪律、描述框架的措辞规定）、来源纪律（广采不设门槛，广采之外一律回本地库）、目录四类（源／意识层／工具／产物）。此层约束②④⑤⑥的写法。</span></div>
+  <div class="layer"><b>产物层</b><span>网页注释版、电子书、Markdown 笔记、图示、单文件对照文。此层可由数据重算，删除不影响源与记录。</span></div>
+</div>
+
+<p><b>层间关系：</b>文本层只被读取，不被改写；思想层从判断中提取，又被用来判断新内容；规范层约束全过程；产物层只出不进，不构成后续依据。</p>
+
+<h2>四 四条沉淀通道</h2>
+
+<div class="sed">
+  <div><b>一　外来材料转为本地凭据</b><span>任何来源先进入广采，只有在本地文献库中找到逐字对应之后，才可作为依据写入条目；找不到的停在讨论稿，标「待补」。</span></div>
+  <div><b>二　单条判断转为可复用判据</b><span>一次具体判断（如某处用语不当）在重复出现后，提炼为一条规定写进规范，此后所有项目按同一规定执行，不再逐次讨论。</span></div>
+  <div><b>三　一次检查转为单向收紧</b><span>用词分层与层级提问的检查结果被记成基线数字。基线只减不增：新增违规必须改正，不得上调基线以适应现状。</span></div>
+  <div><b>四　一次修订转为记录</b><span>模型层面的替换、判据的新增、基线的变化，都写成带依据与撤回条件的记录，并注明它推翻了此前的哪一条，避免同一位置反复摇摆。</span></div>
+</div>
+
+<h2>五 十项关键原则</h2>
+
+<ol class="pr">
+  <li><b>未执行不得报通过。</b>凡未能实际运行的项目，记「跳过」，不得计入通过。通过必须与当次运行对应。</li>
+  <li><b>广采不设门槛，采信必须有据。</b>收集阶段接纳任何说法；除收集之外的一切判断，只能引用本地文献库。</li>
+  <li><b>本地没有即标待补。</b>并写明缺的是哪一部书，不以转述充作原文。</li>
+  <li><b>引文分级。</b>回原典者为一级，回本地中译提取文本者为二级，无凭据者为三级。二级对拍照不出中译本身的失真，须在文中写明。</li>
+  <li><b>分层不混写。</b>原文、解释、推断三栏分开，读者可辨何者为文本所载、何者为本文所加。</li>
+  <li><b>否定性断言先扫描。</b>凡称「全书未见」「文本中没有」一类，必须先检索并报出命中数，否则不得写入。</li>
+  <li><b>可反驳性。</b>任何立场须能说出在什么条件下撤回；不能撤回的立场按默认假定处理。</li>
+  <li><b>结构不等于执行者。</b>描述过程时不把结构写成某个人或某个主体在做，避免把无主体的运动表述为主体行为。</li>
+  <li><b>目录按可否重算划分。</b>删掉能重算的为产物，删掉不能重算的为源；两者在目录上分开，清理与迁移才有依据。</li>
+  <li><b>产物为单文件。</b>对外交付的文件自带全部样式与资源，不依赖外部链接，可在任意设备打开。</li>
+</ol>
+
+<h2>六 产物形式对照</h2>
+
+<table>
+<thead><tr><th>用途</th><th>形式</th><th>由什么生成</th><th>可否重算</th></tr></thead>
+<tbody>
+<tr><td>逐段阅读与核对</td><td>网页注释版（HTML，含字体与样式）</td><td>各书 <code>notes/*.json</code></td><td>可</td></tr>
+<tr><td>手机或离线阅读</td><td>电子书（EPUB3，含目录）</td><td>同上，经构建脚本</td><td>可</td></tr>
+<tr><td>改写、转贴、投稿</td><td>Markdown 纯文本</td><td>人工撰写，经转换器出单文件网页</td><td>可</td></tr>
+<tr><td>对外展示的短文</td><td>单文件 HTML（无外部依赖）</td><td>Markdown</td><td>可</td></tr>
+<tr><td>过程与结构示意</td><td>图示（HTML 内联样式）</td><td>人工撰写</td><td>可</td></tr>
+<tr><td>跨项目复用</td><td>观点库、术语主表、判据文件</td><td>各项目撰写后提取</td><td>不可，属记录</td></tr>
+<tr><td>跨轮传递</td><td>运行简报</td><td>每轮追加</td><td>不可，属记录</td></tr>
+</tbody>
+</table>
+
+<h2>七 引文等级与验收标准</h2>
+
+<table>
+<thead><tr><th>等级</th><th>含义</th><th>现有范围</th><th>已知缺口</th></tr></thead>
+<tbody>
+<tr><td><b>一级</b></td><td>回德文或希腊文原典逐字比对</td><td>黑格尔四部、亚里士多德、法哲学等</td><td>部分原典提取不全</td></tr>
+<tr><td><b>二级</b></td><td>回本地中译提取文本逐字比对</td><td>阿多诺《辩证法导论》</td><td>对拍照不出中译本身的失真</td></tr>
+<tr><td><b>三级</b></td><td>无凭据，仅标待补</td><td>本地未收的著作</td><td>不得作为依据</td></tr>
+</tbody>
+</table>
+
+<p><b>验收的含义：</b>一级与二级的「逐字比对」只证明该句确实出现在文本中，不证明该句支持引用者用它支持的结论。后者需人工判断，不可由脚本代劳。此项缺口在全部流程中始终存在，故每一条引用都必须同时给出该句所在的节次，供读者回查上下文。</p>
+
+<h2>八 现存边界</h2>
+
+<ul>
+  <li><b>判据是否成立，目前无自动检查。</b>脚本只能查引文是否逐字、用词是否限定、基线是否被突破；判据本身的可靠性依赖复盘与对话者的裁定。</li>
+  <li><b>模型层面没有检查。</b>描述框架的替换（如更换对某一部书的整体读法）不进入任何自动检查，只在修订记录中留痕。其依据与撤回条件须人工书写与核对。</li>
+  <li><b>局部提取不全。</b>部分原典的本地提取只覆盖部分章节，未覆盖的部分不能声称「未见」。</li>
+  <li><b>二级引文的失真不可检出。</b>中译若有误，逐字比对会把错误固定为「已核对」。</li>
+</ul>
+
+<p style="margin-top:2.5rem; padding-top:1.2rem; border-top:1px solid var(--rule); color:var(--sub); font-size:.9em;">
+本图描述的是当前实际运行的路径，不是设想中的路径。凡尚未实现的环节，已在第八节列出。
+</p>
+
+</main>
+</body>
+</html>
