@@ -3,7 +3,7 @@
 
 为什么抽：第二个 CLD（想要的生产）出现时，`ch19_cld.py` 的回路几何被整体复用
 （rect_extent／ring_positions／loop_panel／header／markers）⇒ 按「同一份代码被复制
-第二次之前就该抽」收为共用件。见 docs/infra-audit.md 契约。
+第二次之前就该抽」收为共用件。见 docs/契约.md 契约。
 
 抽取的硬门禁：重构后**旧产物 SVG 必须逐字一致**（工具/校验/产物对拍.py）——
 只减代码，不改产物。

@@ -6,7 +6,7 @@
 
 `build_docs_epub.py` 是给 `docs/` 的中文工作笔记用的（按 BOOKS 配置拼多文件、层级=部分>文件）。
 本书是**单文件 + 原生德文标题层级**的形态，且上一轮踩过的三个坑必须在这一版里一次性堵住
-（见 `docs/infra-audit.md` 与全局 AGENTS「电子书/文档打包（EPUB）」条）：
+（见 `docs/契约.md` 与全局 AGENTS「电子书/文档打包（EPUB）」条）：
 
 1. **EPUB3 nav.xhtml 必须存在**（现代阅读器只认它；EPUB2 只有 NCX ⇒「目录显示但点不动」）；
 2. **打包文件名与目录 href 必须同源**（`ch{idx}.xhtml` 一套命名，防全断链静默失败）；

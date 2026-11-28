@@ -70,7 +70,8 @@ WHITELIST = (
     "工具/校验/默认假定.py",          # 同批立规的姊妹校验器
     "工具/校验/默认假定_基线.json",
     "工具/校验/全跑.py",
-    "docs/infra-audit.md",
+    "docs/契约.md",
+    "docs/history/",
     "docs/运行简报.md",
 )
 

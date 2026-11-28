@@ -7,7 +7,7 @@
   python 工具/归档/archive_unconscious.py --all      归档全部会话（~/.dsh/sessions 所有项目）
 
 与构建（build_recht/build_lp）解耦——独立功能，需要时手动运行。
-注意：--all 的产物 对话归档/原始/全部会话/ **不入 git**（体量过大，见 docs/infra-audit.md）；
+注意：--all 的产物 对话归档/原始/全部会话/ **不入 git**（体量过大，见 docs/契约.md）；
       单会话档 对话归档/原始/session.jsonl.zstd 仍是入库的覆盖式档案。
 """
 import json

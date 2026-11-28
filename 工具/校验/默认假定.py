@@ -52,7 +52,8 @@ WHITELIST = (
     "docs/注释规范.md",
     "工具/校验/默认假定.py",
     "工具/校验/默认假定_基线.json",
-    "docs/infra-audit.md",
+    "docs/契约.md",
+    "docs/history/",
     "docs/运行简报.md",
     "工具/校验/全跑.py",
 )

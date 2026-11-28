@@ -8,7 +8,7 @@
 HTML 外壳差异只做摘要展示（允许格式化与样式统一，但必须可解释）。
 退出码：任一 SVG 不一致 ⇒ 1。
 
-背景：见 docs/infra-audit.md——抽 viz_common.py 的去重重构，靠这条对拍证明"只减代码、不改产物"。
+背景：见 docs/契约.md——抽 viz_common.py 的去重重构，靠这条对拍证明"只减代码、不改产物"。
 """
 import difflib
 import sys
