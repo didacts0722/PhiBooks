@@ -18,8 +18,7 @@
   · 因**源缺失/崩溃**没跑成 ⇒ SKIP（对应审计发现 F2：原文/ 与 extracted/ 不入 git）
   · 只看**该脚本自己的标记行**，不看它内部调用别人时混进 stdout 的输出
 
-已知暂缓项（见 docs/契约.md）：`verify_ch123.py` 内部会再调一次
-`validate_viewpoints.py`，故本套件里观点库校验会被跑两次。去重属暂缓。
+去重（2026-11-28）：`verify_ch123.py` 不再内调 `validate_viewpoints.py`；观点库校验由本套件单独跑一次。
 命名（2026-11-28 用户裁定）：第 4 段标签与 `术语限定.py` 保留「欲望」，不改「想要」。
 
 退出码：任一 FAIL ⇒ 1；全 PASS/SKIP ⇒ 0。
@@ -47,7 +46,7 @@ def judge_marker(text, ok_marker, fail_marker):
 
 
 def judge_html_structure(text):
-    """注释版结构：只看 标签配平 与 引文未命中标记，忽略内部子调用混入的输出。"""
+    """注释版结构：只看 标签配平 与 引文未命中标记（只认自己的标记行，防将来输出污染）。"""
     if "标签配平: FAIL" in text:
         return FAIL, "标签配平失败"
     m = re.search(r"引文未命中标记:\s*(\d+)", text)
