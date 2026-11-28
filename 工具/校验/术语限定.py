@@ -62,6 +62,7 @@ WHITELIST = (
     "docs/讨论分段索引.md",
     "add_chain.py", "brief_pheno.py", "build_pheno_ch123.py", "engine_marks.py",
     "insert_batch.py", "insert_supps.py", "revise_supps.py", "rewrite_colloquial.py",
+    "工具/",                      # 工具代码不是知识库正文（2026-11-28 重构：脚本归拢后统一豁免）
     # ③ 规范自身
     "docs/注释规范.md",
     "docs/存在论_术语规范化草案.md",

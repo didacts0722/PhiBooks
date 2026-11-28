@@ -59,9 +59,9 @@ def judge_html_structure(text):
 
 
 LEGACY = [
-    ("术语主表校验", "validate_glossary.py", None, "全部通过", "[FAIL]"),
-    ("观点库校验", "validate_viewpoints.py", None, "观点库校验：PASS", "观点库校验：FAIL"),
-    ("注释版结构", "verify_ch123.py", judge_html_structure, None, None),
+    ("术语主表校验", "工具/校验/validate_glossary.py", None, "全部通过", "[FAIL]"),
+    ("观点库校验", "工具/校验/validate_viewpoints.py", None, "观点库校验：PASS", "观点库校验：FAIL"),
+    ("注释版结构", "工具/校验/verify_ch123.py", judge_html_structure, None, None),
 ]
 
 
@@ -76,7 +76,7 @@ def main() -> int:
         if not (ROOT / script).exists():
             rep.add(name, SKIP, "脚本不存在")
             continue
-        log = "chk_%s.log" % script.replace(".py", "")
+        log = "chk_%s.log" % Path(script).stem
         rc, text = run([script], log)
         status, note = judge(text) if judge else judge_marker(text, ok_m, fail_m)
         if status == SKIP:

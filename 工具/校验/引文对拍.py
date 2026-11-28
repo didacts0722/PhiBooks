@@ -18,10 +18,10 @@ from _common import PASS, FAIL, SKIP, ROOT, Report, run  # noqa: E402
 
 # 四个构建器 → (显示名, 脚本, 产物)
 BUILDERS = [
-    ("现象学", "build_pheno_ch123.py", "笔记/精神现象学_注释版.html"),
-    ("小逻辑", "build_lp.py", "笔记/小逻辑_注释版.html"),
-    ("法哲学", "build_recht.py", "笔记/法哲学_注释版.html"),
-    ("巴门尼德", "build_plato.py", "笔记/巴门尼德篇_注释版.html"),
+    ("现象学", "工具/构建/build_pheno_ch123.py", "笔记/精神现象学_注释版.html"),
+    ("小逻辑", "工具/构建/build_lp.py", "笔记/小逻辑_注释版.html"),
+    ("法哲学", "工具/构建/build_recht.py", "笔记/法哲学_注释版.html"),
+    ("巴门尼德", "工具/构建/build_plato.py", "笔记/巴门尼德篇_注释版.html"),
 ]
 
 PAT = re.compile(r"引文对拍：(\d+)/(\d+)")
@@ -34,7 +34,7 @@ def check(report: Report = None) -> Report:
         if not (ROOT / script).exists():
             report.add(name, SKIP, "构建器不存在")
             continue
-        rc, text = run([script], "chk_cite_%s.log" % script.replace(".py", ""))
+        rc, text = run([script], "chk_cite_%s.log" % Path(script).stem)
         m = PAT.search(text)
         if not m:
             why = "无对拍输出"
