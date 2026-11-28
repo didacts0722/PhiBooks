@@ -9,8 +9,9 @@
   3. 既有永久校验器 （根目录 validate_glossary.py / validate_viewpoints.py / verify_ch123.py）
                      —— 以子进程调用，不重复实现（契约：暂不搬迁）
   4. 用词分层      （「欲望 Begierde／承认 Anerkennung／觉察」的未限定用法，基线棘轮；
-                     见 docs/注释规范.md 二·8／二·9）
-  5. 默认假定      （层级提问须落判据；见 docs/注释规范.md 二·10）
+                     见 docs/规范.md 二·8／二·9）
+  5. 默认假定      （层级提问须落判据；见 docs/规范.md 二·10）
+  6. 观点库镜像    （docs/*观点库.md 必须等于 views_sync.py 渲染结果；JSON 是唯一源）
 
 判定纪律（本脚本的核心逻辑）：
   · 跑到了并报 FAIL ⇒ FAIL（这是真问题）
@@ -34,6 +35,7 @@ import 图结构  # noqa: E402
 import 引文对拍  # noqa: E402
 import 术语限定  # noqa: E402
 import 默认假定  # noqa: E402
+import 观点镜像  # noqa: E402
 
 
 def judge_marker(text, ok_marker, fail_marker):
@@ -67,11 +69,11 @@ LEGACY = [
 
 def main() -> int:
     rep = Report()
-    print("== 1/5 引文对拍 ==")
+    print("\n== 1/6 引文对拍 ==")
     引文对拍.check(rep)
-    print("\n== 2/5 图形产物结构 ==")
+    print("\n== 2/6 图形产物结构 ==")
     图结构.check(rep)
-    print("\n== 3/5 既有永久校验器（子进程调用，不重复实现） ==")
+    print("\n== 3/6 既有永久校验器（子进程调用，不重复实现） ==")
     for name, script, judge, ok_m, fail_m in LEGACY:
         if not (ROOT / script).exists():
             rep.add(name, SKIP, "脚本不存在")
@@ -91,10 +93,12 @@ def main() -> int:
                 status = FAIL
                 note = "校验器异常退出 rc=%d 且无标记行 —— 看 _tmp/%s" % (rc, log)
         rep.add(name, status, note)
-    print("\n== 4/5 用词分层（欲望／承认／觉察） ==")
+    print("\n== 4/6 用词分层（欲望／承认／觉察） ==")
     术语限定.check(rep)
-    print("\n== 5/5 默认假定（层级提问须落判据） ==")
+    print("\n== 5/6 默认假定（层级提问须落判据） ==")
     默认假定.check(rep)
+    print("\n== 6/6 观点库镜像（JSON → MD） ==")
+    观点镜像.check(rep)
     return rep.summary()
 
 

@@ -577,6 +577,7 @@ class ContentExtractor(HTMLParser):
         super().__init__()
         self.parts: list[str] = []
         self.capture = 0
+        self.at_p_start = False
 
     def handle_starttag(self, tag, attrs):
         if tag == "div":
@@ -584,13 +585,22 @@ class ContentExtractor(HTMLParser):
                 self.capture = 1
             elif self.capture > 0:
                 self.capture += 1
+        if self.capture and tag == "p":
+            self.at_p_start = True
 
     def handle_endtag(self, tag):
         if self.capture and tag == "div":
             self.capture -= 1
+        if tag == "p":
+            self.at_p_start = False
 
     def handle_data(self, data):
         if self.capture:
+            if self.at_p_start:
+                # 块内列表项：渲染层保留了 "- "，MD 归一化会剥掉 ⇒ 对拍前同样剥掉
+                data = re.sub(r"^(\s*)([-*]|\d+\.)\s+", "", data, count=1)
+                if data.strip():
+                    self.at_p_start = False
             self.parts.append(data)
 
 

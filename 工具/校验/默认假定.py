@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""默认假定校验：层级提问必须落判据（规则见 docs/注释规范.md 二·10）。
+"""默认假定校验：层级提问必须落判据（规则见 docs/规范.md 二·10）。
 
 ## 为什么需要它
 
@@ -49,7 +49,7 @@ ANCHOR = ["判据", "可检验", "可判", "反驳", "证伪", "差异", "触发
 
 # 白名单：规范自身与校验器自身（这些地方就是在定义判据）
 WHITELIST = (
-    "docs/注释规范.md",
+    "docs/规范.md",
     "工具/校验/默认假定.py",
     "工具/校验/默认假定_基线.json",
     "docs/契约.md",
@@ -116,7 +116,7 @@ def check(report: Report = None) -> Report:
         for rel, n, allowed in sorted(over, key=lambda x: -(x[1] - x[2]))[:8]:
             print("    %-50s %2d 处（上限 %d）" % (rel, n, allowed))
         report.add("默认假定", FAIL,
-                   "%d 处层级提问未落判据（见 docs/注释规范.md 二·10）" % len(over))
+                   "%d 处层级提问未落判据（见 docs/规范.md 二·10）" % len(over))
     else:
         report.add("默认假定", PASS, "层级提问均落判据（可收紧 %d 项）" % len(under))
     return report
