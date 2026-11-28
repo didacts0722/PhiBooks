@@ -15,7 +15,7 @@
 说明：
 - 编号自动分配（base→V{max+1}；lit→T-{文献前缀}{max+1}；phil→S{max+1}）。
 - --refs 引用的 V#/T#/S# 必须已存在（自动校验）。
-- 入库后自动运行 views_sync.py 同步 Markdown 文档。
+- 入库后自动运行 工具/操作/views_sync.py 同步 Markdown 文档。
 """
 import argparse
 import json
@@ -116,7 +116,7 @@ def main():
         print(f"提升：{target['id']} → {new_v['id']}（{target['lit']}·{target['section']}）")
         save("base.json", base)
         save("lit.json", lit)
-        subprocess.run([sys.executable, "views_sync.py"])
+        subprocess.run([sys.executable, str(Path(__file__).resolve().parent / "views_sync.py")])
         sys.exit(0)
 
     if not args.type or not args.text:
@@ -174,7 +174,7 @@ def main():
                     v["applies"].append(new_id)
         save("base.json", base)
 
-    subprocess.run([sys.executable, "views_sync.py"])
+    subprocess.run([sys.executable, str(Path(__file__).resolve().parent / "views_sync.py")])
     print("文档已同步。")
 
 

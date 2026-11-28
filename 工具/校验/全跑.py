@@ -6,7 +6,7 @@
 覆盖：
   1. 引文对拍      （四构建器，唯一权威源＝各构建器自身逻辑）
   2. 图形产物结构   （项目/**/图_*.html）
-  3. 既有永久校验器 （根目录 validate_glossary.py / validate_viewpoints.py / verify_ch123.py）
+  3. 既有永久校验器 （工具/校验/validate_glossary.py / validate_viewpoints.py / verify_ch123.py）
                      —— 以子进程调用，不重复实现（契约：暂不搬迁）
   4. 用词分层      （「欲望 Begierde／承认 Anerkennung／觉察」的未限定用法，基线棘轮；
                      见 docs/规范.md 二·8／二·9）
@@ -19,7 +19,7 @@
   · 只看**该脚本自己的标记行**，不看它内部调用别人时混进 stdout 的输出
 
 已知暂缓项（见 docs/契约.md）：`verify_ch123.py` 内部会再调一次
-`validate_viewpoints.py`，故本套件里观点库校验会被跑两次。去重属暂缓（根目录脚本不搬不改）。
+`validate_viewpoints.py`，故本套件里观点库校验会被跑两次。去重属暂缓。
 另一处技术债：本文件第 4 段标签与 `术语限定.py` 文件名仍写「欲望」，而条目已迁为「想要」
 （2026-09-06 迁移第一批）——改名会牵动引用，留待下次动 工具/校验/ 时一并处理。
 

@@ -17,4 +17,4 @@
 python build.py engine
 ```
 
-校验：`hegel_build.py` 内置文本对拍、标签配平、`node --check`、标题 id 唯一；重建后跑 `python build.py verify`。
+校验：`工具/构建/hegel_build.py` 内置文本对拍、标签配平、`node --check`、标题 id 唯一；重建后跑 `python build.py verify`。

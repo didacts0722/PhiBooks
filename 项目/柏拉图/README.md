@@ -11,7 +11,7 @@
 ## 构建
 
 ```bash
-python build_plato.py   # → 笔记/柏拉图_巴门尼德篇_注释版.html
+python build.py plato    # → 笔记/柏拉图_巴门尼德篇_注释版.html
 ```
 
 ## 对照锚

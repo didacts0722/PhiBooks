@@ -16,7 +16,7 @@
 |---|---|
 | 大纲 | `docs/大纲/小逻辑_大纲.md` |
 | 渲染产物 | `笔记/小逻辑_注释版.html` |
-| 构建器 | `build_lp.py`（`python build_lp.py all`） |
+| 构建器 | `工具/构建/build_lp.py`（`python build.py lp`） |
 | 原文 | `原文/黑格尔/Enzyklopädie_Logik/extracted/` |
 
 ## 核心收获

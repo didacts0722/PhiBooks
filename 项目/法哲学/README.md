@@ -18,7 +18,7 @@
 |---|---|
 | 大纲（核心资产，多份） | `docs/大纲/法哲学_国家_大纲_概念链演绎链.md`、`法哲学_伦理_大纲_家庭市民社会.md`、`法哲学原理_大纲.md`、导言/抽象法/道德 |
 | 渲染产物 | `笔记/法哲学原理_注释版.html` |
-| 构建器 | `build_recht.py`（`python build_recht.py all`） |
+| 构建器 | `工具/构建/build_recht.py`（`python build.py recht all`） |
 | 原文 | `原文/黑格尔/Grundlinien_der_Philosophie_des_Rechts/extracted/` |
 
 ## 核心收获

@@ -238,7 +238,7 @@ def main():
     # 主表有、笔记未扫到（结构性补充词，正常）
     extra = [k for k in have if k not in combined]
     print(f"[主表] 结构性补充/未在行内注释出现: {len(extra)} 条（正常，无需处理）")
-    print("提示：补录术语请直接编辑 viewpoints/glossary/黑格尔.json，然后 python validate_glossary.py")
+    print("提示：补录术语请直接编辑 viewpoints/glossary/黑格尔.json，然后 python 工具/校验/validate_glossary.py")
 
 
 if __name__ == "__main__":

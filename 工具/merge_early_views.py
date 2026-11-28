@@ -71,7 +71,7 @@ ALL = {"法哲学": B_法哲学, "现象学base": B_现象学base, "其余": B_�
 
 
 def run(args, cwd):
-    cmd = [sys.executable, str(ROOT / "add_viewpoint.py")] + args
+    cmd = [sys.executable, str(ROOT / "工具" / "操作" / "add_viewpoint.py")] + args
     r = subprocess.run(cmd, capture_output=True, text=True, encoding="utf-8",
                        errors="replace", cwd=cwd)
     out = (r.stdout or "").strip()

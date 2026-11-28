@@ -61,7 +61,7 @@ def main():
                 sys.exit(0)
             json.dump(data, path.open("w", encoding="utf-8"), ensure_ascii=False, indent=1)
             print(f"已写入 {path.name}，重建 HTML 并校验…")
-            r = subprocess.run([sys.executable, "build_pheno_ch123.py"])
+            r = subprocess.run([sys.executable, str(Path(__file__).resolve().parents[2] / "工具" / "构建" / "build_pheno_ch123.py")])
             sys.exit(r.returncode)
     print(f"第{ch}章未找到标题包含「{keyword}」的环节。可用标题：")
     for it in g["bewegung"]:
