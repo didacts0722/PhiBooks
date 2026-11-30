@@ -13,7 +13,7 @@ from pathlib import Path
 
 sys.stdout.reconfigure(encoding="utf-8", errors="replace")
 
-ROOT = Path(__file__).resolve().parent.parent
+ROOT = Path(__file__).resolve().parents[2]   # 工具/一次性/ → 仓库根
 RAW_DIR = ROOT / "原文"
 PHENO = "Phänomenologie_des_Geistes"
 ENZ = "Enzyklopädie_Logik"

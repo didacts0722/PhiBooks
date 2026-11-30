@@ -9,7 +9,7 @@ from pathlib import Path
 
 sys.stdout.reconfigure(encoding="utf-8", errors="replace")
 
-OUT = Path(__file__).resolve().parent.parent / "原文" / "Phänomenologie_des_Geistes"
+OUT = Path(__file__).resolve().parents[2] / "原文" / "Phänomenologie_des_Geistes"
 BASE = "http://www.zeno.org"
 BOOK = "/Philosophie/M/Hegel,+Georg+Wilhelm+Friedrich/Ph%C3%A4nomenologie+des+Geistes"
 HEADERS = {
@@ -43,7 +43,7 @@ def main():
     seen = set()
     queue = []
     # 种子 1：TOC 页（如存在）
-    toc = Path(__file__).resolve().parent.parent / "原文" / "phaen_toc.html"
+    toc = Path(__file__).resolve().parents[2] / "原文" / "phaen_toc.html"
     if toc.exists():
         for href in extract_nav_links(toc.read_bytes()):
             if href not in seen:

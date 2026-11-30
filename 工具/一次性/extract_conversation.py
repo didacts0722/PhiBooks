@@ -6,7 +6,7 @@ from pathlib import Path
 
 sys.stdout.reconfigure(encoding="utf-8", errors="replace")
 
-ROOT = Path(__file__).parent.parent
+ROOT = Path(__file__).resolve().parents[2]   # 工具/一次性/ → 仓库根
 SRC = ROOT / "对话归档" / "历史" / "conversations.json"
 
 

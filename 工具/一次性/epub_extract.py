@@ -7,7 +7,7 @@ from pathlib import Path
 
 sys.stdout.reconfigure(encoding="utf-8", errors="replace")
 
-ROOT = Path(__file__).resolve().parent.parent
+ROOT = Path(__file__).resolve().parents[2]   # 工具/一次性/ → 仓库根
 EPUB = ROOT / "二手材料" / "庄振华_精神现象学义解_上下卷.epub"
 OUT_DIR = ROOT / "二手材料" / "extracted"
 OUT_DIR.mkdir(exist_ok=True)
