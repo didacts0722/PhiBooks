@@ -5,7 +5,7 @@
 ## 快速开始
 
 ```powershell
-python build.py verify     # 校验（必须 PASS 16 ｜ SKIP 0 ｜ FAIL 0）
+python build.py verify     # 校验（必须 PASS 17 ｜ SKIP 0 ｜ FAIL 0）
 python build.py engine     # 重建单个产物
 python build.py all        # 全部重建
 ```
